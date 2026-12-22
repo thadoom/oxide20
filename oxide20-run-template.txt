@@ -1,0 +1,1009 @@
+# FILL THIS IN / COMPILA QUI
+
+Write after each colon, in any language. Leave blank what you don't care about: the AI decides.
+Scrivi dopo i due punti, in italiano va bene. Lascia vuoto quello che non ti interessa: decide l'IA.
+
+- The idea, in a few lines / L'idea, in poche righe:
+- What the players should remember a month later / Cosa devono ricordarsi i giocatori tra un mese:
+- Tone (funny, dark, sad...) / Tono (comico, cupo, triste...):
+- Number of players and hero level, 1 to 5 / Numero di giocatori e livello dei personaggi, da 1 a 5:
+- How long, in hours / Quante ore dura:
+- More fighting or more talking and exploring / Più combattimento o più dialoghi ed esplorazione:
+- People, creatures or places that must be there / Persone, creature o luoghi che devono esserci:
+- What must NOT be in it / Cosa NON ci deve essere:
+- Author name for the credits / Nome dell'autore per i crediti:
+
+You can stop here. Everything below is for the AI. / Puoi fermarti qui. Il resto è per l'IA.
+
+# What you are asked to do
+
+You are an AI. The person who gave you this file wants a run for Oxide20, a tabletop RPG played over the internet. A run is a story in 3 to 6 scenes that a GM can open tonight without preparing anything. The game reads one JSON file, `pack.json`, and rejects it if a field or an id is wrong, so follow the guide below exactly.
+
+The person's answers are in the section above, or in their message. If something is blank, decide yourself. Do not ask questions first: write the run.
+
+What to deliver:
+
+- One complete `pack.json`. If you can create files, give it as a file to download. Otherwise answer with one ```json code block and nothing before or after it. If you run out of space, stop, and when the person writes "continue" go on from the exact character where you stopped.
+- Every text in English and in Italian: `{"en": "...", "it": "..."}`. Write each language by ear, not as a translation of the other.
+- A new pack id of your own, and every new entry with an id that starts with the same short prefix.
+- `author` with the name given above, if there is one. Otherwise leave the field out.
+- `"license": "CC BY 4.0"`, which lets others share the run if they name the author, unless the person asked for another licence.
+- No `art` and no `side_art` fields. Images are added later by the person who puts the run in the game.
+- Give a `creatures` entry to everyone who may be seen in person on the table. Those who will not fight have the ability `guard` or `hide` of the base world.
+- Original names, places and texts. Nothing taken from D&D books or from other published games.
+- The base world has its own names and people. Use its mechanics, creatures and effects where they fit, but the story is the person's own.
+- Leave out `rules`, `without`, `lang` and new classes unless the person asked for them.
+
+# How to write a good run
+
+Build it in this order:
+
+1. The premise, in one sentence with a problem in it. "The salt tax is late" is a premise. "A mysterious land" is not.
+2. The truth. What really happened, who did it and why they thought they were right. Every clue is a piece of it.
+3. The clock. What happens if the heroes do nothing, and when.
+4. The people. Three to five who want different things: what they want today, what they hide, how they talk.
+5. The scenes. Each is a place with a question, and the players answer it by what they do.
+6. The clues. Everything the players must learn can be found in three places. They will miss two.
+7. The endings. At least three, one of them without a fight. Say what each costs.
+
+A shape that works: open country or a street first, then an inside where they learn who lied, then the place where the villain is. Four scenes, two of them with a fight, fill three to four hours. Vary the scenes and never put two fights in a row.
+
+Each scene has:
+
+- `map`: one of its own. Two scenes may share a map if it has changed.
+- `read_aloud`: 60 to 130 words, to be said out loud. Short sentences. Where they are, what moves, one thing that is wrong, and it ends on something that asks for an answer. No rules, and never what the heroes feel or do.
+- `notes`: only for the GM, 200 to 450 words per language, in blocks separated by an empty line. Each block starts with two or three words in capitals: WHAT IS GOING ON, WHO WANTS WHAT (with a line each would say), WAYS THROUGH (three, with skill and number, and what a failure changes), CLUES, THE FIGHT, IF THEY DO SOMETHING ELSE, HOW IT ENDS. The first scene opens with THE WHOLE TRUTH in about 100 words, and its notes may reach 550 words. The last one has THE ENDINGS.
+- `creatures` and `events`: the ids that fit there.
+
+Easy is 10, fair 13, hard 16. The clue they need is never behind a roll. A failure that only stops the players stops the evening.
+
+Give the run two or three events of its own that the GM can start with one button: the tide comes in, all the lamps turn towards one player. An event has a `narration`, a `vfx`, a `sound` and one consequence in the rules.
+
+Name things exactly: not "an old weapon" but "a bread knife with a judge's name on it". No prophecy, no ancient evil, no chosen one, no tavern with a hooded stranger.
+
+Maps:
+
+- A room for one fight is 16 to 24 cells wide, a building or a street 24 to 40. More than 40 only for `land`.
+- Two ways to anywhere that matters. Something to use: a gap, a bridge, benches as cover, a light that can be put out.
+- No big empty rectangles: in every room of more than 8 by 8 cells put furniture, pillars, rubble, water or light sources every 3 or 4 cells. The first enemy is 6 cells or more from the start. Draw 4 to 6 start cells close together.
+- Draw rows of equal length and count the characters of each one.
+- Every creature and event of the pack is listed in the `creatures` or `events` of a scene. Creatures that are there from the start are drawn on the map too.
+
+Creatures: decide first what each makes the players do (come closer, spread out, look up), then give it one ability that does that and one attack. Say what it does when it is losing. Give every ability a `vfx` and a `sound` from the lists. Copy the way the example is built.
+
+Skill names in Italian: Force = Forzare, Stealth = Furtività, Sleight of hand = Mano lesta, Endurance = Sopportare, Law = Diritto, Records = Archivi, Mechanisms = Meccanismi, Perception = Occhio, Insight = Fiutare le bugie, Persuasion = Persuadere, Intimidation = Intimidire, Deception = Mentire. Stats: Might = Forza, Agility = Agilità, Grit = Tempra, Wits = Ingegno, Instinct = Istinto, Presence = Presenza.
+
+# Guide
+
+## How a pack works
+
+A pack is one JSON object, `pack.json`. The game checks it before use. If anything is wrong it lists every problem with its path, so write carefully and use only what this guide and the schema allow.
+
+No comments in the JSON, no trailing commas.
+
+Top level, always present: `"format": 1`, `"id"`, `"version"` (for example `"1.0.0"`), `"name"`. Everything else is optional: `description`, `author`, `license`, `requires`, and the sections `stats skills damage_types conditions traits abilities items lineages classes origins creatures tiles props maps events stories vfx sounds dice lang`, the list `without` and the object `rules`. Each section maps an id to an entry: `"abilities": {"rust-bolt": {...}}`.
+
+### Ids
+
+An id is lowercase letters, digits and hyphens, 1 to 48 characters: `rust-golem`. All packs share one namespace, and an entry with the same id as an existing one replaces it. Give your own entries a prefix (`rust-`) unless you want to replace something; it can be shorter than the pack id. Resources of a class need no prefix. Every reference must point to an id that exists: in your pack, or in the list of ids given with this guide. Icons are names like `fire-bolt`; any lowercase name is accepted, and one the game does not know shows a default icon.
+
+### Text
+
+Every name and description is either plain text or one text per language: `{"en": "Fire", "it": "Fuoco"}`. Write every text in both English and Italian. English is the fallback.
+
+### Colours
+
+`#rrggbb`, or `#rrggbbaa` with transparency. Always with the `#`.
+
+### Formulas
+
+Anywhere a number is expected you can write a formula in quotes: `"2d6 + @power"`. You get numbers, `+ - * /`, comparisons (`< > <= >= == !=`), `and`, `or`, `not`, parentheses, and the functions `min(a, b, ...)`, `max(a, b, ...)`, `floor(x)`, `ceil(x)`, `abs(x)`, `if(test, then, else)`. Dice are `2d6`, `4d6kh3` (keep the 3 highest), `2d20kl1` (keep the lowest). A true test is 1, a false one is 0. Dividing by zero gives 0.
+
+Variables start with `@`. Without a prefix they read who acts; with `target.` they read who receives: `@target.hp`.
+
+- `@power` (the key stat), `@prof` (proficiency), `@level`, `@hp`, `@maxhp`, `@ap`, `@defense`, `@speed`, `@size`, `@downed` (0 or 1)
+- every stat by id (`@might`) and every resource by id (`@ember`)
+- `@cond.burning`: stacks of a condition, 0 if absent
+- `@var.name`: a number stored with the `set` effect
+- `@foes-near`, `@allies-near`: tokens in the 8 cells around
+- inside `around`, `target.` is each token it reaches in turn, and the distance is measured from the target of the effect. In a trigger about something that happens to its owner (`damaged`, `struck`, `turn-start`, `applied`) it is measured from the owner
+- Without a prefix only: `@distance`, `@targets`, `@amount` and `@stacks` (inside triggers and conditions), `@round`, `@grace`, `@doom`, `@combat`
+
+The game does not check variable names, so a typo silently reads 0. Check them yourself.
+
+### Rules in short
+
+These are the rules of the base world; `rules` in a pack changes them. A round is every token's turn, highest initiative first. A turn has 3 action points (`ap`). Walking costs 1 point per `speed` cells. `prof = 2 + (level - 1) / 4`.
+
+- Attack: `d20 + stat + prof + bonus >= defense`. A natural 20 always hits and doubles the dice of the damage; a natural 1 always misses.
+- Save: the target rolls `d20 + stat` against `dc`, by default `8 + prof + power`.
+- Damage is never below 0. Immune takes 0, resist takes half, vulnerable takes double. Temporary hit points go first.
+- A hero at 0 hit points is downed and rolls death verdicts. A creature at 0 disappears.
+
+### Your own rules
+
+`rules` changes how the table plays. The last loaded pack that has `rules` wins as a whole: what it leaves out goes back to the values below, not to those of the pack before it. So write `common_traits` and `common_abilities` again (the base world has `["opportunity"]` and `["shove", "dash", "guard", "hide", "whisper", "raise-ally"]`).
+
+- `stat_method`: how players get the numbers of their stats. `{"by": "array"}` hands out `stat_array` (3, 2, 2, 1, 0, -1), one value for each stat. `{"by": "points", "budget": 27, "min": 8, "max": 15, "costs": [1, 1, 1, 1, 1, 2, 2]}` sells them: `costs` is the price of each step up from `min`, and the last price goes on. `{"by": "roll", "dice": "4d6kh3"}` throws once for each stat, in front of everyone. `{"by": "free", "min": 0, "max": 5}` leaves it to the player.
+- `modifier` (`"@score"`): what a number on the sheet adds to the dice. With numbers from 3 to 18 write `"floor((@score - 10) / 2)"`. It reads only `@score`. In every other formula `@might` is already the modifier. Lineage, origin and level points add to the number on the sheet. Creatures have no sheet: their stats are modifiers under any rules.
+- `die` (`"1d20"`): thrown for attacks, saves, checks, initiative and verdicts. 1 to 10 dice and no variables. `crit` (20) and `fumble` (1) are the sums that always hit and always miss: with `"3d6"` write 18 and 3. An advantage throws all the dice twice.
+- `crit_damage`: `dice` (twice the dice), `total` (twice the total), `max` (the dice plus the most they could show), `none`.
+- `prof` (`"2 + floor((@level - 1) / 4)"`, reads only `@level`) and `dc` (`"8 + @prof + @power"`), without dice.
+- `turn`: `points` gives `ap` (3) action points. `actions` gives `ap` actions (write 1), `bonus_actions` (1) and `speed` cells of free walking. Then an ability takes one action whatever its `ap`, or a bonus action if it has `"bonus": true`, and with `"ap": 0` it is free. An `ap` effect or modifier of 2 is worth an action and 1 a bonus action. A creature with `ap` 1 to 3 has the turn of a hero, with 4 one more bonus action, with 5 one more action.
+- `death`: `verdicts`, `instant`, or `never` (out of the fight, back with 1 hit point when it ends).
+- `resources`: every hero has them beside those of the class, `{"luck": {"name": "Luck", "color": "#e0b040", "max": "1 + @level"}}`. Formulas read `@luck` and abilities can cost it.
+- `max_level` (5, up to 20), `grace` (3), `initiative` (`"@instinct"`).
+
+`without` puts away what earlier packs offer: a whole section (`"origins"`) or one entry (`"classes.penitent"`, `"stats.presence"`). It works on `stats skills items lineages classes origins creatures maps events stories dice`. A stat put away counts 0 and leaves the sheet, so with the `array` method `stat_array` must have one value for each stat that is left. What your own pack writes is never put away.
+
+To rename a stat, write an entry with the same id: base texts that say "Grit save" follow the new name.
+
+### Dice
+
+`dice` holds sets that players can choose. They change only the look: `{"rust": {"name": "Rust", "material": "metal", "pattern": "marble", "color": "#7a3b1e", "second": "#c0703a", "ink": "#f2e2c4", "numerals": "plain", "glow": 0.2, "inner_glow": 0, "edge": 0.8, "landing": "dust-kick"}}`. `landing` is a visual effect id, played where a die stops. `material`: `bone stone metal glass wood wax`. `pattern`: `plain marble speckled swirl grain halves`. `numerals`: `plain blackletter roman tally`.
+
+### Effects
+
+Abilities, triggers, items, tiles and events run a list of effects in order. Every effect is an object with `"do"`:
+
+`attack` (stat, bonus, advantage, `on_hit`, `on_miss`), `save` (stat, dc, `on_fail`, `on_success`), `check`, `damage` (amount, `type` = a damage type id), `heal`, `shield`, `condition` (id, rounds, stacks, `to`: `"target"` or `"self"`), `cure` (id or `"all"`), `push` (cells), `teleport`, `summon` (creature, count, rounds), `zone` (a lasting area), `resource` (id, amount), `ap`, `revive`, `transform`, `terrain` (tile, radius), `if` (test, then, else), `repeat` (times, effects), `around` (radius, who, max, effects), `set` (var, value), `scale` (grace, doom), `vfx` (id, at), `sound` (id), `say` (text).
+
+An ability has `target` (`kind`: `self`, `token`, `point`, `direction`; `range`; `who`: `any foe ally other`; optional `area` with `shape` `circle square cone line` and `size`), `ap` (0 to 3), optional `bonus` (see `turn` in the rules), `cost` (`{"ember": 2}`), `cooldown`, `uses`, `vfx` (`cast`, `travel`, `impact`), `sound`, `on_cast` (runs once, for summons, zones and terrain) and `effects` (runs once for every token hit).
+
+Passive rules (traits, conditions, equipped items) share these fields: `modifiers` (`{"to": "might", "add": 1}`; `to` is a stat id or one of `defense speed max-hp ap attack damage healing save check dc vision attack-advantage save-advantage check-advantage`), `resist`, `vulnerable`, `immune`, `immune_to`, `flags` (`stunned rooted silenced blind invisible exposed flying ghost taunted`) and `triggers` (`on` a moment such as `turn-start`, `hit`, `struck`, `downed`, with `effects`). In a condition, `@stacks` is how many stacks there are. Put these fields directly in the trait, condition or item object, not in a sub-object.
+
+### Maps
+
+A map is a list of strings, one character per cell, at most 80 rows of 80 characters. Short rows are padded with empty cells. Built in: `#` wall, `.` floor, `+` door, space empty. Any other character must appear in `legend`:
+
+```json
+"maps": {"rust-vault": {
+  "name": {"en": "The Vault"},
+  "grid": ["#########", "#P..g..B#", "#.......#", "####+####"],
+  "legend": {"P": {"start": true}, "g": {"creature": "rust-golem"}, "B": {"prop": "brazier"}},
+  "atmosphere": {"light": 0.3, "music": "tense"}
+}}
+```
+
+A legend entry may have `tile` (default `floor`), `prop`, `creature`, `hidden` (the creature waits unseen) `start` (the party arrives here; draw 4 to 6 start cells close together) and `to` (stairs or a gate to another map, by its id; put one on both maps, and coming back the party arrives there). Keep the map connected, with doors between rooms (a door on the outer wall leads nowhere, use it only as decoration), and put light sources (braziers, candles) where the players walk. `light` runs from 0 (dark) to 1 (day); below 0.35 heroes see only lit cells. Music moods: `none quiet tense sacred battle boss sorrow wonder`.
+
+A map can also be open country. Instead of drawing hills and rivers, describe them in `land` and leave `grid` out: the game grows the terrain, the woods, the roads with their bridges, the houses of a village.
+
+```json
+"maps": {
+  "toll-valley": {
+    "name": {"en": "Toll Valley"},
+    "land": {
+      "seed": 41, "size": 96, "climate": "meadow",
+      "hills": 0.5, "rivers": 0.6, "water": 0.1, "woods": 0.4, "ruins": 0.2,
+      "places": [
+        {"kind": "village", "name": {"en": "Threepenny"}, "note": {"en": "Nobody here admits to having paid."}},
+        {"kind": "cave", "name": {"en": "Collector's Hole"}, "map": "collectors-hole", "creatures": ["rust-golem"], "hidden": true},
+        {"kind": "tower", "name": {"en": "Old Toll"}, "at": [70, 20]}
+      ]
+    },
+    "atmosphere": {"light": 1, "music": "quiet"}
+  },
+  "collectors-hole": {
+    "name": {"en": "Collector's Hole"},
+    "grid": ["#######", "#PP...#", "#<P..g#", "#######"],
+    "legend": {"P": {"start": true}, "<": {"to": "toll-valley"}, "g": {"creature": "rust-golem"}},
+    "atmosphere": {"light": 0.4, "music": "tense"}
+  }
+}
+```
+
+- `size` is 48 to 128 cells per side. `climate` is one of `meadow forest snow desert swamp ash`. `hills rivers water woods ruins` go from 0 to 1. Change `seed` for another valley with the same character.
+- `kind` of a place is one of `village house tower ruin cave camp shrine graveyard`. Leave `at` out unless the position matters: towers go on heights, caves into slopes, villages near water. At most 24 places; 3 to 8 are enough for a session. `name` appears once the party finds the place, `note` is for the GM, `map` is what one enters there.
+- With `"endless": true`, the default, walking off the edge leads to the next region, made on the spot. To write that one yourself, add another map with the same `land` values and `"region": [1, 0]` (east is +x, south is +y): rivers and roads continue across the edge. `"endless": false` closes the world there.
+- `grid` and `land` together put the drawing on the land, with its top left corner at `grid_at`: a castle in the valley. A space draws nothing, but the ground under the whole rectangle is made flat and dry, and rivers go around it: draw the water too if you want a ford or a bridge. `notes` count cells from the corner of the drawing, and the drawing must fit inside the land.
+- A prop may have `size` 1 to 4 (cells per side, all blocked if it blocks). Its `at` is the top left cell.
+
+### Visual effects and sounds
+
+A `vfx` is a list of `layers` played together, plus optional `light`, `shake` (0 to 1) and `sound`. Layer kinds: `particles` (`count` up to 2000, `life`, `from`: `point sphere ring disc sky`, `speed`, `rise`, `swirl`, `gravity`, `size` [start, end], `colors` 1 to 4, `glow`, `look`: `spark smoke flame drop page feather shard star`), `ring`, `column`, `beam`, `rune`, `drop` (needs an image). Most effects need only two or three layers: a burst of particles, a ring on the ground, a flash of light.
+
+A `sound` has up to 16 `layers`, a `reverb` (0 to 1: 0.1 is a blow at the table, 0.3 a room, 0.6 and more a cathedral) and a `volume` (0.5 if missing: steps 0.2, a blow 0.5, the end of the world 0.8). Each layer has either a `sample` of the game or a simple `wave`:
+
+- `sample`: one of the names below. The game has several takes of most of them and never plays the same one twice in a row. Optional: `volume`, `delay` in seconds, `pitch` [start, end] (0.5 is an octave lower and twice as long, 2 an octave higher), `lowpass` [start, end] in hertz to make it duller, `start` and `seconds` to use only a part, `attack` to let it come in slowly, `reverse`.
+- `wave`: `sine triangle square saw noise bell pluck`, with `freq` [start, end] in hertz, `seconds`, `volume`, `attack`, `lowpass`, `delay`.
+
+Samples:
+
+- dice: `dice-bone` `dice-stone` `dice-metal` `dice-glass` `dice-wood` `dice-wax` `dice-tray` `dice-roll`
+- paper: `card-slide` `card-slap` `card-lift` `paper-flick` `paper-tear` `paper-crumple` `page-turn` `page-big`
+- wood: `wood-knock` `wood-thump` `wood-creak` `wood-crack` `door-open` `door-close` `door-iron`
+- steps: `step-heel` `step-stone` `step-wood` `step-earth` `step-snow` `step-water`
+- weapons: `blade-swing` `heavy-swing` `blade-shing` `blade-hit` `armour-hit` `whip-crack` `shears`
+- flesh: `flesh-hit` `flesh-cut` `bone-crack` `blood-splat` `body-fall`
+- metal: `chain` `coin` `metal-moan` `metal-scrape` `anvil`
+- stone: `stone-hit` `stone-debris` `boom` `rumble` `thunderclap`
+- air: `whoosh-soft` `wind-gust` `wing-beat` `moth-flutter` `gasp` `sigh` `whisper`
+- fire: `fire-burst` `fire-crackle` `sizzle`
+- liquid: `drip` `thick-bubble` `splash` `pour`
+- glass: `glass-tick` `glass-break` `glass-song`
+- notes: `lyre` `lyre-low` `bell-small` `bell-low` `bell-great` `bell-cracked` `drum-low` `drum-skin`
+- voices: `choir-low` `choir-high` `choir-dark` `scream` `howl` `growl` `roar` `moan` `dying-breath` `hiss` `magpie`
+- vermin: `skitter` `gnaw` `swarm`
+- magic: `shimmer` `swell` `dark-drone`
+
+Build a sound as things happen: what moves (`blade-swing`), what is hit (`blade-hit`, `flesh-cut`), the weight under it (`wood-thump`, `boom` at a low volume), what is left (`stone-debris`, `chain`). Two to five layers are enough. The first one is the loudest; the others stay between 0.2 and 0.6. Whatever has a note is in D: `pitch` 1.5 is the fifth above, 2 the octave. For something huge, take a small thing and play it at `pitch` 0.5. An axe that bites:
+
+```json
+{"layers": [
+  {"sample": "heavy-swing", "volume": 0.4},
+  {"sample": "flesh-cut", "volume": 0.7, "delay": 0.24},
+  {"sample": "bone-crack", "volume": 0.35, "delay": 0.25}
+], "reverb": 0.15}
+```
+
+### Balance
+
+- A stat is the number added to the d20: from -2 to +6. Heroes start with the values 3, 2, 2, 1, 0, -1.
+- Level 1 creatures: defense 12 or 13, a key stat of 4 or 5, 22 to 30 hit points and one attack a turn of `1d8` or `1d10 + stat`. Those that come in swarms have 18 hit points and a key stat of 3, and hit for `1d4 + stat`. Four of these against four heroes of level 1 cost the party 35 to 50% of its hit points. Level 2: 28 to 45 hit points. Something big that faces the party with a couple of helpers: 60 to 90 at levels 2 and 3. A boss of level 4 or 5 has about 100, `"ap": 4`, and a phase change with a trigger that has `"limit": "once"`. With the classic rules, where heroes act more often, something big needs more: 155 hit points and `"ap": 5` to hold four heroes of level 3 alone. The numbers for small creatures stay the same.
+- Heroes: hit points like `8 + @grit * 2 + @level * 6`, defense like `10 + @agility`.
+- One action point should buy about one `1d6 + @power` of damage. Anything stronger costs a resource, a cooldown or a limited number of `uses`. Area damage is lower than single target damage.
+- Conditions last 1 to 3 rounds. Stunning, rooting and blinding are strong: give them a save and a short cooldown.
+- Limits per request: 500 effects, nesting depth 8, 12 summoned creatures per summoner, 200 tokens on a map, `range` from 0 to 40 cells. Limits of a pack: 100 dice in a formula, 100 items in a list, 500 effects in an entry, 20,000 characters in a text, images up to 4096 pixels per side. Every class needs at least one level, and a level gives abilities, traits or choices.
+- Say what an ability does with numbers in its description, in the same words the formulas use.
+
+### Before you answer
+
+Check that every id you reference exists, every colour has its `#`, every map character is in the legend or built in, every formula has balanced parentheses, and the JSON parses.
+
+
+# Ids you can use without defining them
+
+Stats: agility (Agility), grit (Grit), instinct (Instinct), might (Might), presence (Presence), wits (Wits)
+Skills: deception (Deception), endurance (Endurance), force (Force), insight (Insight), intimidation (Intimidation), law (Law), mechanisms (Mechanisms), perception (Perception), persuasion (Persuasion), records (Records), sleight (Sleight of hand), stealth (Stealth)
+Damage types: blade (Blade), fire (Fire), gold (Gold), hunger (Hunger), ink (Ink), sound (Sound), weight (Weight)
+Creatures: bell-echo (Echo of the bell), blind-witness (Blind witness), chandelier (Chandelier), clerk (Clerk), headless-judge (Headless Judge), iron-mother (Iron mother), juror (Juror), moth-swarm (Moths), paper-double (Paper double), pillory-hound (Pillory hound), prosecution-witness (Prosecution witness), seized-angel (Seized angel), silverfish (Silverfish), the-reader (The Reader), usher (Usher)
+Visual effects: amnesty, angel-fall, bell-drop, bite, blade-from-above, blood-price, blood-thread, called, chain-snap, chain-sweep, chandelier-crash, coin-rain, confession, contempt-mark, dawn-burst, dawn-ring, drum-roll, dust-kick, echo-ring, eclipse-disc, ember-bolt, ember-line, ember-puff, feather-lance, feather-puff, fire-burst, fire-ring, fold-in, fold-out, gavel-fall, gavel-slam, gold-bolt, gold-burst, gold-ring, great-bell-sky, guillotine, heavy-cut, howl, hunger-bite, ink-bolt, ink-cloudburst, ink-lines, ink-splash, iron-close, jury-runes, k-angel, k-candles, k-echo, k-moths, k-neck, k-silver, lash-hit, lift-off, lullaby, mend, mistrial, moth-dust, needle-throw, objection, on-adjourned, on-blindfolded, on-burning, on-coached, on-contempt, on-cracked, on-dangling, on-deafened, on-gagged, on-gilded, on-guarded, on-half-erased, on-in-the-dock, on-inked, on-off-record, on-overruled, on-pardoned, on-sentenced, on-shackled, on-unstitched, on-waxed, on-weightless, on-zeal, order-wave, p-candles, p-flame, p-leaves, page-erase, page-tilt, page-turn, paper-burst, paper-fly, revive, rope-throw, scream, sentence-mark, shatter, shield-up, shove-dust, silver-flood, silver-scatter, silver-throw, slash, sound-bolt, sound-hit, sound-pull, spotlight, stamp-fly, stamp-hit, strike-line, summon-echo, summon-paper, summon-witness, the-debt, toll-cone, toll-wave, trap-snap, vanish, verdict-column, void-big, void-open, w-ash, w-dust, w-embers, w-feathers, w-gold, w-ink-rain, w-pages, wax-splash, wax-throw, wax-tide, weight-hit, whisper-lines, word-cone, z-blank, z-crease, z-eye, z-order, z-pages, z-scaffold
+Sounds: angel-crash, axe, bell-alarm, bell-crash, bell-high, bell-low, bell-sour, breath, chain, choir-big, choir-low, choir-short, coins, dawn, door-creak, drone, drum, earth-tear, fire-whoosh, fold, gavel, gavel-huge, gavel-small, glass, glass-crash, gold-hit, great-bell, growl, guillotine, howl, ink-drip, ink-wave, iron-door, lava, lift, lullaby, magpie, metal-clink, moth-wings, name-called, needle, objection, order, page-eat, page-turn, paper-crumple, paper-flick, paper-tear, paper-unfold, quill, scream, skitter, skitter-many, snip, stamp, swap, thud, whip, whisper, wind, wing-beat, wood-slam
+Tiles: ash (Ash), bench (Bench), books-wall (Wall of files), bridge (Bridge), carpet (Red carpet), coals (Hot coals), cobbles (Cobbles), deep-snow (Deep snow), dirt (Bare earth), door (Door), door-locked (Locked door), door-open (Open door), door-secret (Secret door), door-secret-books (Secret door among the files), field (Ploughed field), floor (Court floor), floor-paper (Paper ground), floor-wood (Floorboards), flowers (Meadow), forest-floor (Forest floor), grass (Grass), gravel (Gravel bank), ice (Ice), ink (Deep ink), ink-shallow (Puddle of ink), lava (Molten wax), marsh (Marsh), mud (Mud), paper-wall (Paper relief), platform (Dais), river (Deep water), road (Road), rock (Bare rock), rubble (Rubble), sand (Sand), scorched (Burnt ground), shallows (Ford), snow (Snow), stairs (Steps), tall-grass (Tall grass), trap (Loose slab), trap-books (Unstable pile), void (Nothing), wall (Wall), water (Water)
+Props: blind-statue (Blind statue), boat (Boat), book-pile (Pile of files), boulder (Boulder), brazier (Brazier), broken-wall (Broken wall), bush (Bush), cactus (Cactus), cage (Cage), campfire (Campfire), candelabrum (Candelabrum), cave-mouth (Cave mouth), dead-tree (Dead tree), fence (Fence), gravestone (Gravestone), house (House), hut (Hut), mill (Windmill), oak (Oak), paper-tree (Paper tree), pine (Pine), reeds (Reeds), signpost (Signpost), snow-pine (Pine under snow), standing-stone (Standing stone), stump (Stump), tent (Tent), tower (Tower), wayside-shrine (Wayside shrine), well (Well)
+Conditions:
+- adjourned: Adjourned. Skips its turn. The hearing resumes without it.
+- blindfolded: Blindfolded. Sees only the cells around it and attacks with disadvantage.
+- burning: Burning. At the start of its turn: 2 fire damage per stack, plus 4 if it is Inked. Water puts it out.
+- bursting: Bursting. Paper everywhere.
+- chains-off: The chains are off. Damage +2, defense -2. It is free and does not know where to go.
+- coached: Coached. Advantage on attacks and checks.
+- contempt: Contempt of court. Can only attack whoever provoked it.
+- court-in-session: The court is in session. Two jurors have come in, the floor around him is broken, and nobody within 3 cells of him dares to speak.
+- cracked: Cracked. Defense -1 per stack. At 3 stacks it shatters: the stacks go and it is Adjourned for 1 round.
+- dangling: Dangling. Holding on to the edge: speed -3, attacks with disadvantage, attacks against it have advantage.
+- deafened: Deafened. 1 action point less and disadvantage on saves.
+- extra-time: Extra time. 1 action point more.
+- floor-overruled: The floor is overruled. He floats over a hole that was the courtroom. 1 more action point, damage +2, defense -1.
+- gagged: Gagged. Can only use abilities that cost no resource.
+- gilded: Gilded. Speed -2 and double damage from Weight. Gold leaf is beautiful and brittle.
+- grave-goods: Grave goods. Gains 5 temporary hit points.
+- guarded: On guard. Defense +2.
+- half-erased: Half erased. Per stack: maximum hit points -2, damage -1, checks -1. Someone is eating your page.
+- hurried: Hurried. Speed +4 this turn.
+- in-the-dock: In the dock. Attacks against it have advantage. Everyone is looking.
+- inked: Inked. Speed -1, cannot go Off the record. Ink burns well: fire over time does 4 more damage.
+- last-chapter: Last chapter. The floor under her has been eaten. 1 more action point, and the brood is here.
+- off-record: Off the record. Foes do not see it. Attacking ends it.
+- overruled: Overruled. Attacks with disadvantage. If it misses, it ends up In the dock.
+- pardoned: Pardoned. Heals 3 at the start of its turn, +2 to saves.
+- robbed: Robbed. 1 action point less. Where did it go?
+- sentenced: Sentenced. Defense -1 every 2 stacks. The Executioner and the jurors hit harder for every stack.
+- shackled: Shackled. Cannot walk. It can still be pushed, pulled and swapped.
+- spectacles-off: Spectacles off. She has stopped reading and started eating. The middle of the room is a blank page that nobody can see through.
+- unstitched: Unstitched. After it moves: 1 blade damage per cell, 6 at most. Standing still is free.
+- waxed: Waxed. Speed -3 and double damage from Fire.
+- weightless: Weightless. Flies over any terrain. Speed +2.
+- well-fed: Well fed. Heals 4 at once.
+- zeal: Zeal. Damage +2, defense -1.
+Items:
+- headsmans-axe: Headsman's axe. The handle is worn where the hands go. The hands were not yours.
+- silver-cane: Silver-tipped cane. You tap it on the floor and people stop talking. If they do not, you point it at them.
+- clapper-mace: Bell clapper. Out of the great bell of a city that is not on any map now. It still hums at noon.
+- forgers-quill: Forger's quill. It has seventeen handwritings and a preference for the third.
+- knotted-scourge: Knotted scourge. One knot for every thing you are sorry about. There is not much rope left.
+- surveyors-compass: Surveyor's compass. It points at whatever wants to hurt you. For navigation it is useless.
+- censors-shears: Censor's shears. They cut words first and people only if there is no other way to make them shorter.
+- paschal-lance: Easter candle. Two metres of holy wax with a very sharp idea at one end. It burns down a little every time.
+- stamp-crossbow: Registry crossbow. Fires iron stamps. Whoever is hit is, for administrative purposes, received.
+- talking-scepter: Scepter with an opinion. The head on top belonged to a king. He still gives orders. Sometimes they are good.
+- hooded-apron: Hooded apron. Defense +2. Washes well.
+- moth-eaten-gown: Moth-eaten gown. +1 to saves. The holes let the arguments breathe.
+- belfry-coat: Belfry coat. Defense +2. Lined with pigeon.
+- inkproof-waistcoat: Ink-proof waistcoat. Defense +1, half damage from Ink. Eleven pockets, nine of them false.
+- used-bandages: Used bandages. Whatever you heal, you heal 1 more. Whose they were is written inside.
+- map-lined-coat: Map-lined coat. Defense +1, speed +1. When it rains, the rivers in the lining rise.
+- breastplate-of-minutes: Breastplate of minutes. Defense +4, speed -1, Fire damage is doubled. Six hundred pages, all signed.
+- borrowed-wings: Wings on loan. Defense +1. Once per round, if a blow leaves you at half hit points or less, you fly for 2 rounds. The receipt says "return clean".
+- false-beard: Notarised beard. +2 to checks. It is false, but there is a document that says otherwise.
+- gravediggers-lamp: Gravedigger's lamp. You see 4 cells further in the dark. It gives no light: it just asks the dark to move over.
+- kings-tooth: King's tooth. +1 to damage. It clicks when somebody lies about being important.
+- glass-eye: Glass eye. Still follows its former owner around the room, wherever they are buried.
+- silverfish-jar: Jar of silverfish. They were four when you closed it. Now they are three and the label is gone.
+- counterfeit-halo: Counterfeit halo. Brass, held up by a wire. From ten steps away God himself was fooled, and that is in the records.
+- second-signature: Somebody else's signature. +2 to saves. If something terrible happens, it happens to him first.
+- red-wax-seal: Red wax seal. Pressed on a wound, it certifies that the wound is closed.
+- full-inkwell: Full inkwell. Do not put it in the same pocket as your clean shirt.
+- angry-stub: Angry candle stub. It burned through a whole night of prayers nobody answered. It remembers.
+- pardon-form: Pardon form 7-B. Already stamped. The name is blank and so is the reason.
+- bottled-scream: Bottled scream. Vintage of the year the bells stopped. Shake it and it complains.
+- your-own-file: Your own file. A grey folder with your name spelled right. The last page is missing. The pages before it are about you, and not all of them are lies.
+- ticket-zero: Ticket number zero. The machine at the entrance starts from one. This one was printed before the machine existed.
+- pawn-ticket: Pawn ticket for an angel. "One (1) angel, used, some feathers missing. Redeemable by paying what it owes or by proving it owes nothing."
+- spectacle-lens: Lens from a pair of spectacles. As big as a plate. Through it you can read pages that have already been eaten.
+- judges-head: Head of a judge. Heavier than it looks and in a very bad mood. It knows one line by heart and refuses to say it to you.
+- blank-verdict: Blank verdict. A sheet with a seal at the bottom and room for one word. The pen that goes with it is any pen.
+Abilities:
+- shove: Shove. Next to you: Might save or it is pushed 2 cells. Aim at braziers, ink, holes.
+- dash: Dash. Speed +4 until the end of this turn.
+- guard: Guard. Defense +2 until the end of your next turn.
+- hide: Hide. Agility check against 13. On a success you are Off the record until the end of your next turn.
+- whisper: Whisper a tip. An ally within 3 cells is Coached until the end of their next turn: advantage on attacks and checks.
+- raise-ally: On your feet. A downed ally next to you stands up with 1d4 + 1 hit points.
+- read-charges: Read the charges. A foe within 6 cells gets 1 stack of Sentenced. You gain 1 Gravity.
+- test-cut: Test cut. Melee attack: 1d10 + Might blade damage, +1 per stack of Sentenced. Adds 1 stack.
+- carry-out: Carry it out. Melee attack at +2: 1d8 + Might blade damage, plus 1d8 for every stack of Sentenced. The stacks are spent.
+- long-rope: The long rope. A foe within 6 cells makes a Might save. On a failure it is dragged 5 cells towards you and Shackled for 1 round.
+- public-example: Make an example. Foes within 3 cells make a Presence save. On a failure: 1d6 + Might sound damage and pushed 2 cells. The Sentenced ones are Deafened for 1 round too.
+- the-scaffold: Raise the scaffold. For 3 rounds an area of radius 1 within 5 cells is a scaffold. Foes who enter it or start their turn there are In the dock and gain 1 stack of Sentenced.
+- final-sentence: Final sentence. A foe within 8 cells gets 3 stacks of Sentenced and makes a Grit save: 3d8 + Might blade damage, half on a success.
+- call-witness: Call a witness. A witness for the prosecution appears within 5 cells for 3 rounds. It accuses foes from a distance and puts them In the dock.
+- objection: Objection!. A foe within 8 cells is Overruled until the end of its next turn: it attacks with disadvantage, and if it misses it ends up In the dock.
+- cross-examine: Cross-examine. A foe within 8 cells makes a Wits save: 1d8 + Presence ink damage, +2 for each of its enemies standing next to it. Half on a success.
+- leading-question: Leading question. A foe within 6 cells makes a Presence save or is in Contempt of court for 1 round: it can only attack you. Either way you are On guard until the end of your next turn.
+- character-reference: Character reference. An ally within 8 cells gains 1d8 + Presence temporary hit points. In the dock and Sentenced are removed from them.
+- closing-argument: Closing argument. Cone of 5 cells: foes make a Wits save or take 2d6 + Presence ink damage and are Inked. Half damage on a success.
+- plea-bargain: Plea bargain. Every bad condition leaves an ally within 6 cells. The foe closest to them, within 4 cells, is Shackled and Gagged for 1 round.
+- mistrial: Mistrial. Once per rest. Foes within 5 cells make a Wits save or are Adjourned for 1 round: they skip their turn. You and allies in the area lose every bad condition.
+- knell: Death knell. Cone of 4 cells: foes make a Might save or take 1d8 + Instinct sound damage and are pushed 2 cells. Half damage and no push on a success.
+- vespers: Vespers. Call an ally within 7 cells: they are pulled 4 cells towards you and spend nothing.
+- leave-an-echo: Leave an echo. An echo of the bell hangs within 6 cells for 3 rounds. On its turns it rings: foes next to it take damage and are pushed.
+- matins: Matins. You and allies within 3 cells heal 1d6 + Instinct. Adjourned and Deafened are removed.
+- sour-note: Sour note. A foe within 8 cells makes a Grit save: 2d6 + Instinct sound damage, 1 stack of Cracked and Deafened for 1 round. Half damage on a success.
+- tocsin: Tocsin. You and allies within 4 cells gain 1 action point and Zeal for 1 round: damage +2, defense -1.
+- drop-the-bell: Drop the bell. Once per rest. The big one falls within 8 cells, radius 1. Everyone there makes an Agility save: 4d8 + Instinct weight damage and Shackled for 1 round, or half damage. The ground turns to rubble.
+- paper-double: Paper double. A copy of you appears within 5 cells for 3 rounds. It insults foes until they go for it. Destroyed, it bursts into sharp paper and ink.
+- switch-places: Clerical swap. Swap places with an ally within 8 cells. Your paper doubles count.
+- false-signature: False signature. Ranged attack, 6 cells: 1d6 + Agility ink damage and Inked. If the target was already Inked, 1d8 more and you get 1 Seal back.
+- clerical-error: Clerical error. You go Off the record until the end of your next turn, with speed +4 for this one. Foes do not see you until you attack.
+- mistaken-identity: Mistaken identity. A foe within 6 cells makes a Wits save. On a failure you swap places, it takes 1d8 + Agility ink damage and is Blindfolded for 1 round.
+- in-triplicate: In triplicate. Two paper doubles appear within 5 cells for 3 rounds.
+- burn-after-reading: Burn after reading. Choose an ally or a double within 8 cells: it takes 6 fire damage, foes next to it take 2d8 + Agility and are Burning.
+- reissue: Reissued as paper. Once per rest. A foe within 6 cells makes a Presence save. On a failure it is a paper double for 2 rounds, then turns back. On a success it is Inked and Overruled for 1 round.
+- lash: The lash. Pay 3 hit points. Melee attack: 2d8 + Grit blade damage and Unstitched for 2 rounds.
+- let-me-carry-it: Let me carry it. Pay 4 hit points. An ally within 5 cells heals 1d8 + Grit and is no longer Burning, Unstitched or Sentenced.
+- it-was-me: It was me. Foes within 2 cells make a Presence save or are in Contempt for 1 round: they can only attack you. You gain 1d6 + Grit temporary hit points.
+- ash-cross: Ash cross. Pay 5 hit points. Foes within 2 cells make an Agility save: 2d6 + Grit fire damage, plus 1 for every 5 hit points you are missing, and Burning. On a success half of 2d6 + Grit.
+- blood-for-ink: Blood for ink. You and allies within 3 cells heal 1d6 + 1 and have Zeal for 2 rounds: damage +2, defense -1.
+- last-rites: Last rites. Pay 8 hit points. A downed ally within 6 cells stands up with 2d6 + Grit hit points and is Pardoned for 3 rounds.
+- the-whole-debt: The whole debt. Once per rest. You heal half the hit points you are missing. Foes within 3 cells make a Grit save and take the same amount as fire damage, 30 at most. Half on a success.
+- fold-space: Fold. You cross up to 5 cells without passing through them. You must see where you land.
+- crease: Crease. Within 8 cells, radius 1, for 3 rounds the ground crumples: double movement cost, and foes who enter or start their turn there take 1d4 + Wits blade damage.
+- tilt: Tilt the page. Line of 6 cells, 3 wide: foes make an Agility save or take 1d6 weight damage and slide 3 cells away from you. Best with a hole behind them.
+- open-gap: Tear. One cell within 6 becomes a hole, for good. Whoever stands on it makes an Agility save: 1d8 + Wits weight damage and Dangling, or jumps back 1 cell.
+- draw-bridge: Draw a way through. A cell within 6 and those around it become a bridge: over ink, over holes, through a wall if you can see it.
+- raise-relief: Raise the relief. One free cell within 7 rises into a paper wall that blocks steps and sight. It stays.
+- shared-map: Shared map. Swap places with an ally within 10 cells. You both end up On guard: defense +2 until the end of your next turn.
+- off-the-map: Off the map. Once per rest. Within 8 cells, radius 2, a piece of the world is cut out. Everyone there makes an Agility save: 4d6 + Wits weight damage, or half. A hole stays in its place.
+- hot-wax: Hot wax. A foe within 3 cells makes an Agility save or is Waxed for 2 rounds: speed -3, double damage from Fire.
+- saints-finger: A saint's finger. Once per rest: an ally within 4 cells heals 1d8 + level and is Pardoned for 2 rounds. The finger grows back.
+- mine-now: Mine now. A foe next to you makes an Agility save. On a failure it is Robbed for 1 round, 1 action point less, and you gain 1 right away.
+- flutter: Flutter. Twice per rest. You fly until the end of your next turn: ink, holes and rubble do not stop you.
+- open-valve: Open the valve. Ink floods a circle of radius 1 within 3 cells, for good. Whoever steps in it is Inked, except those like you.
+- pocket-dawn: A bit of dawn. Once per rest, open your fist: foes within 3 cells make a Grit save or are Blindfolded for 1 round. Allies there heal 1d6.
+- saw-it-coming: I saw this. Twice per rest: an ally within 6 cells is Coached until the end of their next turn, with advantage on attacks and checks.
+- axe-blow: Axe blow. Melee attack: 1d8 + key stat blade damage.
+- cane-rap: Point of order. Attack within 5 cells: 1d6 + key stat gold damage. Up close it works just as well.
+- clapper-swing: Swing the clapper. Melee attack: 1d8 + key stat weight damage. Gilded targets take double.
+- nib-stab: Nib. Attack within 5 cells: 1d6 + key stat ink damage. Not enough to leave a stain.
+- knot-strike: Knots. Attack within 2 cells: 1d8 + key stat blade damage.
+- compass-throw: Throw the needle. Attack within 7 cells: 1d6 + key stat blade damage. The needle comes back.
+- censor-snip: Snip. Melee attack: 1d6 + key stat blade damage and Unstitched for 2 rounds. A critical hit also Gags for 1 round.
+- wax-lance: Molten thrust. Line of 3 cells: everyone makes an Agility save or takes 1d8 + key stat fire damage and is Waxed for 1 round.
+- return-to-sender: Return to sender. Attack within 9 cells: 1d8 + key stat weight damage and pushed 1 cell.
+- kings-word: The king said so. Attack within 4 cells: 1d6 + key stat gold damage and Gilded for 2 rounds.
+- glass-eye-look: Leave the eye there. Cells within 2 of a point up to 12 away are watched for 3 rounds: hidden foes are no longer Off the record.
+- jar-of-silverfish: Open the jar. A foe within 5 cells makes a Grit save: 1d6 + key stat hunger damage and 1 stack of Half erased, or half damage. You take 1 stack too.
+- halo-flash: Shine. Foes within 2 cells make a Presence save or are Gilded for 2 rounds.
+- press-seal: Press the seal. You or someone next to you heals 2d6 + 2.
+- throw-inkwell: Throw the inkwell. Within 6 cells, radius 1: everyone takes 2d6 ink damage and is Inked. The floor stays wet.
+- light-stub: Light it. Within 5 cells, radius 1: everyone takes 1d6 fire damage and is Burning with 2 stacks.
+- file-pardon: Fill in the form. An ally within 3 cells loses every bad condition and is Pardoned for 3 rounds.
+- uncork-scream: Pull the cork. Foes within 3 cells make a Might save or are Deafened for 1 round and pushed 3 cells.
+- numbered-staff: Numbered staff. Attack within 2 cells: 1d10 + Might weight damage and pushed 1 cell.
+- take-a-number: Take a number. Within 5 cells: Presence save or Shackled for 1 round.
+- nibble: Nibble. Melee attack: 1d4 + Agility hunger damage and 1 stack of Half erased.
+- dust-in-the-eyes: Dust in the eyes. Up to 2 foes within 3 cells: Grit save or 1d6 + Agility hunger damage and Blindfolded for 1 round. Half damage on a success.
+- stocks-bite: Bite and hold. Melee attack: 1d10 + Might weight damage. Might save or Shackled for 1 round.
+- drag-it-home: Howl. Foes within 4 cells that are Shackled go In the dock for 1 round.
+- received-stamp: Received. Attack within 7 cells: 1d8 + Wits ink damage and Inked.
+- in-order: Everything is in order. An ally within 6 cells gains 6 temporary hit points and loses every bad condition.
+- misfile: Misfile. Once: a foe within 6 cells makes a Wits save or swaps places with it.
+- fall-on-them: Fall. Comes down on a point within 6 cells: foes within 1 cell make an Agility save or take 2d6 + Grit weight damage and catch fire. Half damage on a success. Until the end of its next turn it is tangled up and In the dock.
+- drip: Drip. Within 5 cells: Agility save or 2d4 + Grit fire damage and Waxed for 2 rounds. Half damage on a success.
+- vote-guilty: Guilty. Within 7 cells: 1 stack of Sentenced, then a Wits save or 1d8 + Presence ink damage, +1 per stack. Half on a success.
+- unanimous: Unanimous. Someone within 7 cells with 3 stacks of Sentenced or more takes 3d6 + Presence blade damage. The stacks are spent.
+- point-the-finger: That one. Any distance up to 12, even out of sight: In the dock for 2 rounds, and no longer Off the record.
+- tell-everything: Tell everything. Cone of 4 cells: Presence save or 2d6 + Instinct sound damage and pushed 2 cells. Half damage on a success.
+- cane-taps: White cane. Melee attack: 1d8 + Instinct weight damage.
+- come-to-mother: Come here, love. Within 7 cells: Might save or dragged 6 cells towards her.
+- embrace: Embrace. Melee attack: 2d8 + Grit blade damage, Shackled for 2 rounds and 1 stack of Cracked. She closes and is On guard.
+- lullaby: Lullaby. Foes within 3 cells: Instinct save or Deafened for 1 round.
+- coin-rain: Everything must go. Within 7 cells, radius 2: Agility save or 2d6 + Presence gold damage and Gilded for 2 rounds. Half damage on a success.
+- feather-line: What is left of the wings. Line of 7 cells: Agility save or 2d6 + Presence blade damage. Half on a success.
+- chain-sweep: Swing the chains. Foes within 2 cells: Might save or 1d6 + Presence weight damage and pushed 3 cells.
+- testify: Testify. Attack within 6 cells: 1d4 + Presence ink damage.
+- identify: I recognise him. Within 6 cells: Presence save or In the dock for 1 round.
+- paper-insult: Insult. Within 4 cells: Wits save or in Contempt for 1 round: it can only attack the double.
+- paper-cut: Paper cut. Melee attack: 1d4 + Agility blade damage.
+- resound: Resound. Foes within 1 cell: Might save or 1d4 + Instinct sound damage and pushed 2 cells.
+- gavel-blow: Gavel. Within 3 cells, radius 1: Agility save or 2d6 + Might weight damage and 1 stack of Cracked. Half damage on a success.
+- order-order: Order!. Foes within 4 cells: Presence save or pushed 3 cells and Gagged for 1 round.
+- read-verdict: Feels for the verdict. Up to 2 foes within 10 cells: 2 stacks of Sentenced and a Wits save or 1d8 + Might ink damage.
+- headless-throw: Is this it?. Grabs someone within 2 cells: Might save or 1d8 + Might weight damage and thrown 5 cells. He was only checking the head.
+- skim: Skim. Melee attack: 2d6 + Wits hunger damage and 1 stack of Half erased.
+- strike-through: Strike through. Line of 9 cells, 2 wide: Agility save or 2d8 + Wits hunger damage and Unstitched for 2 rounds. Half damage on a success.
+- footnote: Footnote. Two silverfish crawl out of a point within 6 cells.
+- turn-the-page: Turn the page. She is suddenly somewhere else within 8 cells. Where she lands the page is blank for 2 rounds, radius 1: foes there get 1 stack of Half erased.
+Traits:
+- opportunity: Leaving already?. Once per round, when a foe walks away from the cells next to you, attack it: 1d4 + key stat blade damage.
+- heavy-hand: Heavy hand. Once per round, hitting a Sentenced foe gives you 1 Gravity.
+- no-last-words: No last words. When you hit a foe with 3 or more stacks of Sentenced, it is Gagged for 1 round.
+- next-in-line: Next in line. When you bring someone to 0 you gain 3 Gravity and Zeal for 2 rounds: damage +2, defense -1.
+- on-the-clock: On the clock. Once per round, when you are hit you gain 1 Rhetoric. You bill for that too.
+- packed-gallery: Packed gallery. At the start of a fight a witness is already in the room, next to you, for 3 rounds.
+- great-toll: The hour strikes. You gain 1 Toll every turn. If you start your turn with 3, the bell strikes by itself: foes within 3 cells take 1d8 + Instinct sound damage, are pushed 2 cells and get 1 stack of Cracked. Tolls go back to 0.
+- cracked-bronze: Cracked bronze. Once per round, hitting a foe that has two or more enemies next to it adds 1 stack of Cracked. A critical hit always adds one.
+- hollow-inside: Hollow inside. Half damage from Sound. When you are hit you ring: once per round the attacker is pushed 2 cells.
+- good-copy: Good copy. You start every fight with all your Seals and none come back by themselves. Once per round, hitting a foe that has an enemy next to it gives back 1.
+- smile-and-stab: Smile and stab. Once per round, a hit on a foe that is In the dock or in Contempt does 1d8 more ink damage.
+- open-wounds: Open wounds. Every time you are hurt, or pay in hit points, you gain 1 Fervor. At half hit points or less your damage is +3.
+- hair-shirt: Hair shirt. Whoever hits you up close is pricked for 3 blade damage.
+- thirst: Is that all?. At the end of your turn, if you are at half hit points or less, foes next to you take fire damage equal to your Grit.
+- surveyor: Surveyor. Once per round, walking 4 cells or more gives you 1 Fold. Standing still teaches you nothing.
+- shortcut: Shortcut. Speed +2. When you bring someone to 0, 2 Folds come back.
+- lit-wick: Lit wick. You cannot be set on fire: you already are. You light up 4 cells around you. Once per round, a foe that hits you up close catches fire.
+- glass-and-gold: Glass and gold. Half damage from Gold, you cannot be Gilded, defense +1. Glass rings: damage from Sound is doubled.
+- bright-things: Bright things. You see 5 cells in the dark. Once per round, hitting a foe that is Gilded or In the dock does 3 more damage.
+- ink-inside: Ink inside. Half damage from Ink, you cannot be Inked. Once per round, whoever hits you is Inked.
+- aim-high: Aim high. Once per round, hitting someone who has more hit points than you does 1d4 more damage.
+- already-gone: Already gone. Speed +1. At half hit points or less, speed +3 and defense +1.
+- finders-keepers: They won't need it. When you bring someone to 0 you gain 5 temporary hit points.
+- clean-hands: Clean hands. +1 to saves. The first time you drop to 0, the party gains 2 Grace: somebody up there noticed.
+- safety-in-numbers: Page after page. Attacks with advantage while one of its own is next to it. Fire damage is doubled.
+- to-the-flame: To the flame. Flies. Half damage from Blade, double from Fire. If it ends its turn next to someone who is Burning, it catches fire too. It cannot help it.
+- crystal-drops: Crystal drops. Flies. Cannot be set on fire. Damage from Sound is doubled.
+- saw-nothing: Saw nothing, heard everything. Cannot be Blindfolded. Notices anyone within 12 cells even in the dark.
+- cast-iron: Cast iron. Half damage from Blade, double from Sound. Cannot be Shackled or Unstitched.
+- pledged: Pledged goods. Flies. Half damage from Gold. At half hit points its chains snap: foes within 3 cells are thrown 3 cells back, damage +2, defense -2.
+- bursts-into-paper: Bursts into paper. When destroyed, foes within 1 cell take 1d8 blade damage and are Inked. Fire damage is doubled.
+- only-a-sound: Only a sound. Passes through walls and people. Half damage from Blade and Weight. Immune to Sound.
+- presiding: Presiding. At two thirds of his hit points the court comes in: two jurors, broken floor, silence around him. At one third the floor is overruled and he floats over the hole.
+- voracious: Voracious reader. Flies a palm above the floor. Fire damage is doubled. At half hit points the spectacles come off: a blank page nobody sees through, and two silverfish. At a quarter she eats the floor and the brood arrives.
+Events: gavel-falls, ink-rain, eclipse, page-turns, silverfish-arrive, angel-falls, jury-votes, gravity-appeals, general-amnesty, paper-storm, floor-withdrawn, called-to-the-stand, wax-tide, stay-of-execution, death-knell
+
+# Example from a finished run
+
+Pieces of a real pack, to show the shape and the tone. The pieces left out are why some ids here do not exist for you. Do not reuse its ids, names or plot.
+
+```json
+{
+ "creatures": {
+  "dry-parish-crab": {
+   "abilities": [
+    "dry-claw",
+    "dry-toll"
+   ],
+   "color": "#A8763E",
+   "defense": 14,
+   "description": {
+    "en": "A hermit crab as big as a cart, grown into the bell of a drowned church. It has hung the ex-votos of the chapel all over itself, silver legs and silver hearts, and it stops when somebody sings.",
+    "it": "Un paguro grosso come un carro, cresciuto dentro la campana di una chiesa annegata. Si è appeso addosso gli ex voto della cappella, gambe d'argento e cuori d'argento, e si ferma quando qualcuno canta."
+   },
+   "hp": 46,
+   "icon": "crab",
+   "level": 3,
+   "name": {
+    "en": "Parish crab",
+    "it": "Paguro di parrocchia"
+   },
+   "power": "might",
+   "size": 2,
+   "speed": 4,
+   "stats": {
+    "agility": -1,
+    "grit": 3,
+    "instinct": 1,
+    "might": 3,
+    "presence": 0,
+    "wits": -2
+   },
+   "traits": [
+    "dry-lives-in-a-bell"
+   ],
+   "vision": 5
+  }
+ },
+ "items": {
+  "dry-notice": {
+   "description": {
+    "en": "Addressee: the Sea. Last known address: Secca. To be delivered by hand before midnight, against signature. The envelope is dry and a little salty on the fold.",
+    "it": "Destinatario: il Mare. Ultimo indirizzo noto: Secca. Da consegnare a mano entro mezzanotte, con firma per ricevuta. La busta è asciutta e un po' salata sulla piega."
+   },
+   "icon": "envelope",
+   "kind": "story",
+   "name": {
+    "en": "Notice of completed sentence",
+    "it": "Avviso di fine pena"
+   }
+  }
+ },
+ "events": {
+  "dry-first-water": {
+   "description": {
+    "en": "At a point, radius 2: the ground becomes a ford for good. Agility save against 12 or pushed 2 cells and Soaked.",
+    "it": "In un punto, raggio 2: il terreno diventa un guado per sempre. Tiro salvezza su Agilità contro 12 o spinti di 2 celle e Zuppi."
+   },
+   "doom": 1,
+   "effects": [
+    {
+     "dc": 12,
+     "do": "save",
+     "on_fail": [
+      {
+       "cells": 2,
+       "do": "push"
+      },
+      {
+       "do": "condition",
+       "id": "dry-soaked"
+      }
+     ],
+     "stat": "agility"
+    }
+   ],
+   "icon": "big-wave",
+   "name": {
+    "en": "The first water",
+    "it": "La prima acqua"
+   },
+   "narration": {
+    "en": "A tongue of water comes up the valley, stops, and wipes its feet.",
+    "it": "Una lingua d'acqua risale la valle, si ferma e si pulisce i piedi."
+   },
+   "on_cast": [
+    {
+     "do": "terrain",
+     "radius": 2,
+     "tile": "shallows"
+    }
+   ],
+   "sound": "dry-sea",
+   "target": {
+    "area": {
+     "shape": "circle",
+     "size": 2
+    },
+    "kind": "point",
+    "range": 40,
+    "who": "any"
+   },
+   "vfx": "dry-wave"
+  }
+ },
+ "maps": {
+  "dry-valley": {
+   "atmosphere": {
+    "color": "#FFD0A0",
+    "fog": 0.3,
+    "fog_color": "#5A4636",
+    "light": 0.62,
+    "music": "wonder",
+    "weather": "w-dry-salt"
+   },
+   "land": {
+    "climate": "desert",
+    "endless": false,
+    "hills": 0.55,
+    "places": [
+     {
+      "kind": "village",
+      "name": {
+       "en": "Lower Secca",
+       "it": "Secca di Sotto"
+      },
+      "note": {
+       "en": "Four hundred people in houses made of upturned hulls. Mayor Amedeo. Nobody here has ever seen the sea move.",
+       "it": "Quattrocento persone in case fatte di scafi capovolti. Sindaco Amedeo. Qui nessuno ha mai visto muoversi il mare."
+      }
+     },
+     {
+      "kind": "tower",
+      "map": "dry-house",
+      "name": {
+       "en": "The light of Secca",
+       "it": "Il faro di Secca"
+      },
+      "note": {
+       "en": "The rock, the pier that ends in the air, the light. Scene three.",
+       "it": "Lo scoglio, il molo che finisce nel vuoto, il faro. Terza scena."
+      }
+     },
+     {
+      "creatures": [
+       "dry-parish-crab"
+      ],
+      "kind": "shrine",
+      "name": {
+       "en": "Our Lady of the Late",
+       "it": "La Madonna dei Ritardatari"
+      },
+      "note": {
+       "en": "Chapel of the ex-votos. The crab lives in its bell and comes home at dusk.",
+       "it": "Cappella degli ex voto. Il paguro vive nella sua campana e torna al tramonto."
+      },
+      "hidden": true
+     },
+     {
+      "kind": "camp",
+      "name": {
+       "en": "Zita's cave of jars",
+       "it": "I barattoli di Zita"
+      },
+      "note": {
+       "en": "Zita, twelve, sells seconds of sea in jars. Two buttons each. She will give the first one for free.",
+       "it": "Zita, dodici anni, vende secondi di mare in barattolo. Due bottoni l'uno. Il primo lo regala."
+      }
+     },
+     {
+      "creatures": [
+       "dry-nobody",
+       "dry-nobody"
+      ],
+      "hidden": true,
+      "kind": "graveyard",
+      "name": {
+       "en": "The line of shoes",
+       "it": "La fila delle scarpe"
+      },
+      "note": {
+       "en": "Where the drowned came ashore, if they had. Two Nobodies at dusk, looking for a pair that fits.",
+       "it": "Dove sarebbero arrivati a riva gli annegati, se fossero arrivati. Al tramonto due Nessuno, che cercano un paio della misura giusta."
+      }
+     }
+    ],
+    "rivers": 0,
+    "roads": true,
+    "ruins": 0.35,
+    "seed": 77,
+    "size": 72,
+    "water": 0,
+    "woods": 0
+   },
+   "name": {
+    "en": "The seabed of Secca",
+    "it": "Il fondo di Secca"
+   },
+   "notes": [
+    {
+     "x": 3,
+     "y": 5,
+     "text": {
+      "en": "The ferry, on her side in a barley field. One goes in here. Scene two.",
+      "it": "Il traghetto, coricato in un campo d'orzo. Si entra da qui. Seconda scena."
+     }
+    }
+   ],
+   "grid": [
+    "   bbbbbbbbbbbbb    ",
+    " bbbbbbbbbbbbbbbbb  ",
+    "bbb..............bbb",
+    "bb...hhhhhhhhh....bb",
+    "b...hhhhhhhhhhhhh..b",
+    "b..<hhhhhhhhhhhhhh.b",
+    "b...hhhhhhhhhhhhh..b",
+    "bb...hhhhhhhhh....bb",
+    "bbb..............bbb",
+    " bbbbbbb...bbbbbbb  ",
+    "   bbbbb...bbbbb    "
+   ],
+   "legend": {
+    "b": {
+     "tile": "field"
+    },
+    ".": {
+     "tile": "sand"
+    },
+    "h": {
+     "tile": "dry-hull"
+    },
+    "<": {
+     "tile": "sand",
+     "to": "dry-ferry"
+    }
+   },
+   "grid_at": [
+    6,
+    30
+   ]
+  },
+  "dry-ferry": {
+   "atmosphere": {
+    "color": "#E8C79A",
+    "fog": 0.35,
+    "fog_color": "#241C18",
+    "light": 0.42,
+    "music": "sorrow",
+    "weather": "w-dry-salt"
+   },
+   "grid": [
+    "ssssssssssssssssssssssssssssss",
+    "sssss#####################ssss",
+    "ssss##.b.b.b.b#.k..#....###sss",
+    "sss##..b.bNb.bS....#..k...##ss",
+    "sss#..........#..q.#.......#ss",
+    "sss#...........##L##.......#ss",
+    "<PPP....c..........+...t...#ss",
+    "<PPP...............+.......#ss",
+    "sss#...........##+##.......#ss",
+    "sss##.bNb.b.b.#..r..#..k..##ss",
+    "ssss##.b.b.bNb#.....#...###sss",
+    "sssss##########vv=vv######ssss",
+    "ssssssssssssss#vv=vv#sssssssss",
+    "ssssssssssoosss#r.r#ssssssssss",
+    "sssssssssssssssssrssssosssssss",
+    "ssssssssssssssssssssssssssssss",
+    "sssssssossssssssssssKsssssosss",
+    "ssssssssssssssssssssssssssssss"
+   ],
+   "legend": {
+    ".": {
+     "tile": "floor-wood"
+    },
+    "<": {
+     "tile": "sand",
+     "to": "dry-valley"
+    },
+    "=": {
+     "tile": "bridge"
+    },
+    "K": {
+     "creature": "dry-parish-crab",
+     "tile": "sand"
+    },
+    "L": {
+     "tile": "door-locked"
+    },
+    "N": {
+     "creature": "dry-nobody",
+     "tile": "bench"
+    },
+    "P": {
+     "start": true,
+     "tile": "sand"
+    },
+    "S": {
+     "tile": "door-secret"
+    },
+    "b": {
+     "tile": "bench"
+    },
+    "c": {
+     "prop": "candelabrum",
+     "tile": "floor-wood"
+    },
+    "k": {
+     "prop": "candelabrum",
+     "tile": "floor-wood"
+    },
+    "o": {
+     "prop": "boulder",
+     "tile": "sand"
+    },
+    "q": {
+     "prop": "book-pile",
+     "tile": "floor-wood"
+    },
+    "r": {
+     "tile": "rubble"
+    },
+    "s": {
+     "tile": "sand"
+    },
+    "t": {
+     "prop": "book-pile",
+     "tile": "floor-wood"
+    },
+    "v": {
+     "tile": "void"
+    }
+   },
+   "name": {
+    "en": "The Good News",
+    "it": "La Buona Notizia"
+   },
+   "notes": [
+    {
+     "text": {
+      "en": "Purser's desk: the PASSENGER LIST. Give it to whoever takes it, from the panel Party.",
+      "it": "Scrivania del commissario di bordo: la LISTA PASSEGGERI. Dalla a chi la prende, dal pannello Gruppo."
+     },
+     "x": 17,
+     "y": 4
+    },
+    {
+     "text": {
+      "en": "The ship's log. Last line: 23:10, light of Secca out. 23:14, still out. Looking for it.",
+      "it": "Il giornale di bordo. Ultime righe: 23:10, faro di Secca spento. 23:14, ancora spento. Lo cerchiamo."
+     },
+     "x": 23,
+     "y": 6
+    },
+    {
+     "text": {
+      "en": "Panel that slides: Perception 13, or put a hand where the wood is worn.",
+      "it": "Un pannello che scorre: Percezione 13, oppure basta la mano dove il legno è consumato."
+     },
+     "x": 14,
+     "y": 3
+    },
+    {
+     "text": {
+      "en": "The hole that sank her. The edges bend inwards: rock, not wave.",
+      "it": "Il buco che l'ha affondata. I bordi sono piegati in dentro: scoglio, non onda."
+     },
+     "x": 17,
+     "y": 14
+    }
+   ]
+  }
+ },
+ "stories": {
+  "dry-story": {
+   "description": {
+    "en": "You have a letter to deliver before midnight. The addressee is the Sea, which was found guilty eleven years ago and has kept away ever since. In its place there are fields, four hundred people and a lighthouse that has not been out for one night. Four scenes, one evening, heroes of level 2.",
+    "it": "Avete una lettera da consegnare entro mezzanotte. Il destinatario è il Mare, che undici anni fa è stato giudicato colpevole e da allora sta lontano. Al suo posto ci sono campi, quattrocento persone e un faro che non si è spento nemmeno per una notte. Quattro scene, una serata, personaggi di livello 2."
+   },
+   "name": {
+    "en": "Eleven years without the sea",
+    "it": "Undici anni senza mare"
+   },
+   "scenes": [
+    {
+     "creatures": [
+      "dry-bailiff",
+      "dry-parish-crab",
+      "dry-nobody"
+     ],
+     "events": [
+      "dry-first-water",
+      "dry-lamp-is-hungry"
+     ],
+     "map": "dry-valley",
+     "name": {
+      "en": "Addressed to the sea",
+      "it": "Destinatario: il mare"
+     },
+     "notes": {
+      "en": "THE WHOLE TRUTH, FOR YOU. Eleven years ago the ferry Good News broke on the rocks of Secca with 31 people on board. The town sued the sea. The sea pleaded guilty, because nobody had ever asked it a question before, and was sentenced to stay away for eleven years and then for as long as the light of Secca burns. It was not the sea. Orsola, the keeper, had put the lamp out for an hour so that the revenue boat would lose its way. The ferry was early. Her daughter Nina, six years old, was on it. The oil ran out in the second year. Since then Orsola burns what the drowned left behind: every object gives months of light, and its owner is forgotten by everyone. Thirty have gone. Tonight only Nina's red boot is left. If it burns, four hundred people keep their valley and nobody remembers Nina, not even her mother. If it does not, at midnight the sea comes home.\n\nBEFORE YOU START. From the panel Party give one hero the item Notice of completed sentence.\n\nHOW THE VALLEY LIES. They arrive on the road, with the light in front of them to the north, on its rock. The ferry is close by to the west, in the barley. The houses are to the south-east, the chapel to the east. Zita keeps her jars in the north-east corner, the shoes are in the south-west one. The crab and the two Nobodies of the shoes are hidden: reveal them at dusk.\n\nTHE CLOCK. Four steps, one at the end of each scene or whenever they waste time: shoes wet for no reason; a white line on the horizon; water in the wells; midnight. The event \"The first water\" shows it on the map.\n\nWHO WANTS WHAT. Zita, twelve, sells jars with a second of sea inside and wants to see the real one. She gives them the first one (item: Jar of sea). Mayor Amedeo wants the envelope to get lost: \"Here we have four hundred people and one well. Put it in the well.\" The Tide bailiff stands in the barley with a tape measure, polite, soaking the ground: \"Is this wall yours, madam? It will be ours at twelve.\" He cannot sign. Only the sea can.\n\nWAYS THROUGH. Persuasion 13 with Amedeo, or 10 if they say what the envelope is: he admits that the houses are boats, and that with pitch and two hours they would float again. Write down if somebody sets the village to work: it decides the ending. Insight 13 on the bailiff: he is embarrassed, because the thirty objects on his list of things to return do not turn up anywhere. Perception 10 on the lighthouse: the smoke is not oil. It smells of leather and paper.\n\nTHE FIGHT. None is needed. If they go to the chapel at dusk the parish crab comes home: alone it is easy, with five Nobodies it is a real fight. It stops if somebody sings, even badly. If they attack the bailiff he retires with an apology and writes them down.\n\nIF THEY DO SOMETHING ELSE. If they open the envelope, it is a form, and the last line says \"valid only with the light out\". If they walk away from the lighthouse for an hour they find the sea, standing still like an audience, a hand high. It cannot sign from there: the sentence is not over.\n\nHOW IT ENDS. Two places call them: the ferry on her side in the field, the light on its rock. If they go straight to the light, the clues of the ferry arrive with the bailiff. Nobody rests yet.",
+      "it": "TUTTA LA VERITÀ, PER TE. Undici anni fa il traghetto Buona Notizia si è spezzato sugli scogli di Secca con 31 persone a bordo. Il paese ha fatto causa al mare. Il mare si è dichiarato colpevole, perché nessuno gli aveva mai fatto una domanda prima, ed è stato condannato a stare lontano per undici anni e poi finché arde la luce di Secca. Non era stato il mare. Orsola, la guardiana, aveva spento la lampada per un'ora perché la barca della finanza si perdesse. Il traghetto era in anticipo. Sopra c'era sua figlia Nina, sei anni. L'olio è finito il secondo anno. Da allora Orsola brucia quello che è rimasto degli annegati: ogni oggetto dà mesi di luce, e il suo proprietario viene dimenticato da tutti. Trenta sono andati. Stasera resta solo lo stivaletto rosso di Nina. Se brucia, quattrocento persone si tengono la valle e nessuno si ricorda più di Nina, nemmeno sua madre. Se non brucia, a mezzanotte il mare torna a casa.\n\nPRIMA DI COMINCIARE. Dal pannello Gruppo dai a un personaggio l'oggetto Avviso di fine pena.\n\nCOM'È FATTA LA VALLE. Arrivano sulla strada, con il faro davanti a loro, a nord, sul suo scoglio. Il traghetto è lì vicino a ovest, in mezzo all'orzo. Le case sono a sud-est, la cappella a est. Zita tiene i barattoli nell'angolo a nord-est, le scarpe sono in quello a sud-ovest. Il paguro e i due Nessuno delle scarpe sono nascosti: falli apparire al tramonto.\n\nL'OROLOGIO. Quattro passi, uno alla fine di ogni scena o quando perdono tempo: scarpe bagnate senza motivo; una linea bianca all'orizzonte; acqua nei pozzi; mezzanotte. L'evento \"La prima acqua\" lo fa vedere sulla mappa.\n\nCHI VUOLE COSA. Zita, dodici anni, vende barattoli con dentro un secondo di mare e vuole vedere quello vero. Il primo lo regala (oggetto: Barattolo di mare). Il sindaco Amedeo vuole che la busta si perda: \"Qui abbiamo quattrocento persone e un pozzo. Buttatela nel pozzo.\" L'Ufficiale di marea sta in mezzo all'orzo con un metro da sarto, educato, e inzuppa la terra: \"Questo muro è suo, signora? Dalle dodici è nostro.\" Lui non può firmare. Può farlo solo il mare.\n\nLE STRADE. Persuadere 13 con Amedeo, o 10 se gli dicono che cos'è la busta: ammette che le case sono barche, e che con la pece e due ore tornerebbero a galla. Segnati se qualcuno mette il paese al lavoro: decide il finale. Fiutare le bugie 13 sull'ufficiale: è in imbarazzo, perché i trenta oggetti nella sua lista di cose da restituire non si trovano da nessuna parte. Occhio 10 sul faro: il fumo non è di olio. Sa di cuoio e di carta.\n\nLO SCONTRO. Non ne serve nessuno. Se al tramonto vanno alla cappella, il paguro di parrocchia torna a casa: da solo è facile, con cinque Nessuno è uno scontro vero. Si ferma se qualcuno canta, anche male. Se attaccano l'ufficiale, lui si ritira chiedendo scusa e li mette a verbale.\n\nSE FANNO ALTRO. Se aprono la busta, è un modulo, e l'ultima riga dice \"valido solo a luce spenta\". Se camminano un'ora dalla parte opposta al faro trovano il mare, fermo come un pubblico, alto una mano. Da lì non può firmare: la pena non è finita.\n\nCOME FINISCE. Li chiamano due posti: il traghetto coricato nel campo, la luce sul suo scoglio. Se vanno dritti al faro, gli indizi del traghetto arrivano con l'ufficiale. Per ora nessuno riposa."
+     },
+     "read_aloud": {
+      "en": "The clerk gave you an envelope and one instruction: against signature, before midnight. The addressee is the Sea. The address is Secca.\n\nYou are standing in Secca, and there is no sea.\n\nThere is a valley of pale sand, still ribbed by waves nobody has seen for eleven years. Barley grows between the anchors. There are houses, and it takes you a moment to understand them: they are hulls, turned upside down, with a chimney where the keel was.\n\nAt the far end, on its rock, a lighthouse goes round. It is still day. The light is on anyway.\n\nA girl with a necklace of jar lids stops in front of you and looks at the envelope, then at your shoes. \"Yours are wet too,\" she says. \"Since when?\"",
+      "it": "Il cancelliere vi ha dato una busta e un'istruzione sola: con firma per ricevuta, entro mezzanotte. Il destinatario è il Mare. L'indirizzo è Secca.\n\nSiete a Secca, e il mare non c'è.\n\nC'è una valle di sabbia chiara, ancora rigata da onde che nessuno vede da undici anni. Tra le ancore cresce l'orzo. Ci sono delle case, e ci mettete un attimo a capirle: sono scafi, rovesciati, con un camino dove c'era la chiglia.\n\nIn fondo, sul suo scoglio, un faro gira. È ancora giorno. La luce è accesa lo stesso.\n\nUna bambina con una collana di coperchi si ferma davanti a voi e guarda la busta, poi le vostre scarpe. \"Anche le vostre sono bagnate\" dice. \"Da quando?\""
+     }
+    }
+   ]
+  }
+ },
+ "abilities": {
+  "dry-claw": {
+   "ap": 2,
+   "description": {
+    "en": "Attack within 1 cell: 1d10 + Might weight damage. On a hit, Grit save or Shackled for 1 round, held in the claw.",
+    "it": "Attacco entro 1 cella: 1d10 + Forza danni da Peso. Se colpisce, tiro salvezza su Tempra o In ceppi per 1 round, stretto nella chela."
+   },
+   "effects": [
+    {
+     "do": "attack",
+     "on_hit": [
+      {
+       "amount": "1d10 + @power",
+       "do": "damage",
+       "type": "weight"
+      },
+      {
+       "do": "save",
+       "on_fail": [
+        {
+         "do": "condition",
+         "id": "shackled",
+         "rounds": 1
+        }
+       ],
+       "stat": "grit"
+      }
+     ]
+    }
+   ],
+   "icon": "crab-claw",
+   "name": {
+    "en": "Collection",
+    "it": "Questua"
+   },
+   "sound": "chain",
+   "target": {
+    "kind": "token",
+    "range": 1,
+    "who": "foe"
+   },
+   "vfx": {
+    "impact": "weight-hit"
+   }
+  },
+  "dry-toll": {
+   "ap": 1,
+   "cooldown": 3,
+   "description": {
+    "en": "It drops on the ground and the bell strikes. Foes within 2 cells: Grit save or 1d8 + Might sound damage and Deafened for 1 round. Half damage on a success.",
+    "it": "Si lascia cadere e la campana batte. Nemici entro 2 celle: tiro salvezza su Tempra o 1d8 + Forza danni da Suono e Assordati per 1 round. Metà danni se riesce."
+   },
+   "effects": [
+    {
+     "do": "save",
+     "on_fail": [
+      {
+       "amount": "1d8 + @power",
+       "do": "damage",
+       "type": "sound"
+      },
+      {
+       "do": "condition",
+       "id": "deafened",
+       "rounds": 1
+      }
+     ],
+     "on_success": [
+      {
+       "amount": "(1d8 + @power) / 2",
+       "do": "damage",
+       "type": "sound"
+      }
+     ],
+     "stat": "grit"
+    }
+   ],
+   "icon": "ringing-bell",
+   "name": {
+    "en": "Vespers",
+    "it": "Vespro"
+   },
+   "sound": "great-bell",
+   "target": {
+    "area": {
+     "shape": "circle",
+     "size": 2
+    },
+    "kind": "self",
+    "who": "foe"
+   },
+   "vfx": {
+    "cast": "toll-wave"
+   }
+  }
+ }
+}
+```
+
+# Schema (only the parts you need)
+
+{"$defs":{"Ability":{"additionalProperties":false,"description":"Something a token can do on its turn.","properties":{"ap":{"default":1,"description":"Action points, 0 to 3. A turn has 3; walking costs 1 for each `speed` cells. 0 is free under any rules.","format":"int32","type":"integer"},"bonus":{"default":false,"description":"With the rules on `\"turn\": \"actions\"` it takes a bonus action instead of an action.","type":"boolean"},"cooldown":{"default":0,"description":"Rounds before it can be used again.","format":"int32","type":"integer"},"cost":{"additionalProperties":{"format":"int32","type":"integer"},"default":{},"description":"Resources spent: `{\"ember\": 2}`. `hp` is accepted too.","type":"object"},"description":{"$ref":"#/$defs/Text","description":"What the player reads. Say what it does with numbers."},"effects":{"default":[],"description":"Run once for every token hit.","items":{"$ref":"#/$defs/Effect"},"type":"array"},"icon":{"type":"string"},"name":{"$ref":"#/$defs/Text"},"on_cast":{"default":[],"description":"Run once at the chosen point, before `effects`: summons, zones, teleports, terrain.","items":{"$ref":"#/$defs/Effect"},"type":"array"},"sound":{"type":["string","null"]},"target":{"$ref":"#/$defs/Target","default":{"area":null,"blind":false,"count":0,"kind":"self","range":0,"who":"any"}},"uses":{"default":0,"description":"Uses between rests. 0 = no limit.","format":"int32","type":"integer"},"vfx":{"$ref":"#/$defs/AbilityVfx","default":{"cast":null,"impact":null,"travel":null}}},"required":["name","description","icon"],"type":"object"},"AbilityVfx":{"additionalProperties":false,"properties":{"cast":{"default":null,"description":"On who acts.","type":["string","null"]},"impact":{"default":null,"description":"On every target, or on the point if there is an area.","type":["string","null"]},"travel":{"default":null,"description":"Flies to the target or the point.","type":["string","null"]}},"type":"object"},"Area":{"additionalProperties":false,"properties":{"shape":{"$ref":"#/$defs/Shape"},"size":{"description":"Radius of a circle, side of a square, length of a cone or line. In cells.","format":"int32","type":"integer"},"width":{"default":1,"description":"Only for lines.","format":"int32","type":"integer"}},"required":["shape","size"],"type":"object"},"Atmosphere":{"additionalProperties":false,"description":"Light, air and weather of the whole map.","properties":{"color":{"default":"#ffe2b8","description":"Colour of the light, `#rrggbb`.","type":"string"},"fog":{"default":0.25,"description":"0 none, 1 thick.","format":"float","type":"number"},"fog_color":{"default":"#1a1420","type":"string"},"light":{"default":0.5,"description":"0 pitch dark, 1 full day. Below 0.35 heroes only see lit cells and what their vision reaches.","format":"float","type":"number"},"music":{"$ref":"#/$defs/Mood","default":"quiet"},"weather":{"default":null,"description":"Effect that falls or floats over the whole map.","type":["string","null"]}},"type":"object"},"Class":{"additionalProperties":false,"properties":{"art":{"type":["string","null"]},"color":{"description":"`#rrggbb`","type":"string"},"defense":{"$ref":"#/$defs/Formula","description":"Without armor modifiers. Example: `10 + @agility`"},"description":{"$ref":"#/$defs/Text"},"hp":{"$ref":"#/$defs/Formula","description":"Example: `8 + @grit * 2 + @level * 6`"},"icon":{"default":"perspective-dice-six","type":"string"},"items":{"default":[],"description":"Equipped at the start.","items":{"type":"string"},"type":"array"},"levels":{"description":"What each level gives, from level 1.","items":{"$ref":"#/$defs/Level"},"type":"array"},"name":{"$ref":"#/$defs/Text"},"power":{"description":"Key stat, read by `@power`.","type":"string"},"resources":{"additionalProperties":{"$ref":"#/$defs/Resource"},"default":{},"type":"object"},"skills":{"default":[],"items":{"type":"string"},"type":"array"}},"required":["name","description","color","power","hp","defense","levels"],"type":"object"},"Climate":{"oneOf":[{"enum":["meadow","forest","snow","desert","swamp"],"type":"string"},{"const":"ash","description":"Burnt ground, dead trees, lava where the rivers were.","type":"string"}]},"Condition":{"description":"Numbers and reactions that are always on. Shared by traits, conditions and equipped items.","properties":{"bad":{"default":false,"description":"Bad conditions are removed by `cure all`.","type":"boolean"},"color":{"description":"`#rrggbb`","type":"string"},"description":{"$ref":"#/$defs/Text","default":""},"flags":{"default":[],"items":{"$ref":"#/$defs/Flag"},"type":"array"},"icon":{"type":"string"},"immune":{"default":[],"description":"Damage types ignored.","items":{"type":"string"},"type":"array"},"immune_to":{"default":[],"description":"Conditions that cannot be applied.","items":{"type":"string"},"type":"array"},"max_stacks":{"default":1,"description":"1 = a new application only refreshes the duration.","format":"uint32","minimum":0,"type":"integer"},"modifiers":{"default":[],"items":{"$ref":"#/$defs/Modifier"},"type":"array"},"name":{"$ref":"#/$defs/Text"},"resist":{"default":[],"description":"Damage types taken at half.","items":{"type":"string"},"type":"array"},"rounds":{"default":0,"description":"Rounds it lasts when the effect does not say. 0 = until cured.","format":"int32","type":"integer"},"triggers":{"default":[],"items":{"$ref":"#/$defs/Trigger"},"type":"array"},"vfx":{"description":"Effect that keeps playing on the token.","type":["string","null"]},"vulnerable":{"default":[],"description":"Damage types taken double.","items":{"type":"string"},"type":"array"}},"required":["name","icon","color"],"type":"object"},"Creature":{"additionalProperties":false,"properties":{"abilities":{"items":{"type":"string"},"type":"array"},"ap":{"default":3,"description":"Action points per turn. With `\"turn\": \"actions\"`: 1 to 3 = the turn of a hero, 4 = with one more bonus\naction, 5 = with one more action, 0 = no actions.","format":"int32","type":"integer"},"art":{"description":"Standing figure on a transparent background, seen from the front: `art/wolf.webp`.","type":["string","null"]},"boss":{"default":false,"description":"Shows a large health bar for everyone.","type":"boolean"},"color":{"default":"#8a7a5c","type":"string"},"defense":{"format":"int32","type":"integer"},"description":{"$ref":"#/$defs/Text","default":""},"hp":{"$ref":"#/$defs/Formula"},"icon":{"default":"perspective-dice-six","description":"Shown on a coloured cut-out when there is no art.","type":"string"},"level":{"description":"From 1 to 20. Proficiency comes from this.","format":"uint32","minimum":0,"type":"integer"},"light":{"anyOf":[{"$ref":"#/$defs/Light"},{"type":"null"}]},"name":{"$ref":"#/$defs/Text"},"power":{"description":"Key stat, read by `@power`.","type":"string"},"size":{"default":1,"description":"Cells per side: 1 to 4.","format":"int32","type":"integer"},"speed":{"default":6,"format":"int32","type":"integer"},"stats":{"additionalProperties":{"format":"int32","type":"integer"},"type":"object"},"traits":{"default":[],"items":{"type":"string"},"type":"array"},"vfx":{"description":"Effect that keeps playing on it.","type":["string","null"]},"vision":{"default":2,"format":"int32","type":"integer"}},"required":["name","level","hp","defense","stats","power","abilities"],"type":"object"},"CritDamage":{"oneOf":[{"enum":["none"],"type":"string"},{"const":"dice","description":"Twice the dice.","type":"string"},{"const":"total","description":"Twice the total.","type":"string"},{"const":"max","description":"Every die shows its maximum, plus the dice.","type":"string"}]},"DamageType":{"additionalProperties":false,"properties":{"color":{"description":"`#rrggbb`, used for the floating numbers.","type":"string"},"icon":{"default":"perspective-dice-six","type":"string"},"name":{"$ref":"#/$defs/Text"}},"required":["name","color"],"type":"object"},"Death":{"oneOf":[{"const":"verdicts","description":"Three verdicts, passed or failed, as told in the guide.","type":"string"},{"const":"instant","description":"Dead at once.","type":"string"},{"const":"never","description":"Out of the fight, back with 1 hit point when it ends.","type":"string"}]},"DiceMaterial":{"oneOf":[{"enum":["bone","stone","metal","wood","wax"],"type":"string"},{"const":"glass","description":"Light goes through it.","type":"string"}]},"DicePattern":{"oneOf":[{"enum":["plain","speckled"],"type":"string"},{"const":"marble","description":"Veins.","type":"string"},{"const":"swirl","description":"Two colours stirred together.","type":"string"},{"const":"grain","description":"Lines of wood or horn.","type":"string"},{"const":"halves","description":"One colour above, the other below.","type":"string"}]},"DiceSet":{"additionalProperties":false,"description":"How somebody's dice look and sound. They roll the same: numbers come from the table, not from here.","properties":{"color":{"default":"#e9dcbe","description":"`#rrggbb`","type":"string"},"edge":{"default":0.6000000238418579,"description":"0 round as a pebble, 1 sharp as if cut yesterday.","format":"float","type":"number"},"glow":{"default":0.0,"description":"Light coming from the numbers, 0 to 1.","format":"float","type":"number"},"ink":{"default":"#5e1c12","description":"Colour of the numbers.","type":"string"},"inner_glow":{"default":0.0,"description":"Light coming from inside the die, 0 to 1.","format":"float","type":"number"},"landing":{"description":"Played where a die stops.","type":["string","null"]},"material":{"$ref":"#/$defs/DiceMaterial","default":"bone"},"name":{"$ref":"#/$defs/Text","default":""},"numerals":{"$ref":"#/$defs/Numerals","default":"plain"},"pattern":{"$ref":"#/$defs/DicePattern","default":"plain"},"second":{"default":"#b9a884","description":"The other colour of the pattern.","type":"string"}},"type":"object"},"Effect":{"description":"One step of what an ability, trigger, item or event does. Effects run in order.\n`self` is who acts, `target` is who receives. Every formula can read both.","oneOf":[{"additionalProperties":false,"description":"d20 + stat + proficiency + bonus against the target's defense. A natural 20 hits and doubles\nthe dice of `damage` inside `on_hit`; a natural 1 misses.","properties":{"advantage":{"$ref":"#/$defs/Formula","default":0.0,"description":"Above 0 advantage, below 0 disadvantage."},"bonus":{"$ref":"#/$defs/Formula","default":0.0},"do":{"const":"attack","type":"string"},"on_hit":{"items":{"$ref":"#/$defs/Effect"},"type":"array"},"on_miss":{"default":[],"items":{"$ref":"#/$defs/Effect"},"type":"array"},"stat":{"default":"power","description":"Stat id, or `power` (default) for the key stat of the class or creature.","type":"string"}},"required":["do","on_hit"],"type":"object"},{"additionalProperties":false,"description":"The target rolls d20 + stat against `dc` (default `8 + @prof + @power` of who acts).","properties":{"dc":{"anyOf":[{"$ref":"#/$defs/Formula"},{"type":"null"}]},"do":{"const":"save","type":"string"},"on_fail":{"default":[],"items":{"$ref":"#/$defs/Effect"},"type":"array"},"on_success":{"default":[],"items":{"$ref":"#/$defs/Effect"},"type":"array"},"stat":{"type":"string"}},"required":["do","stat"],"type":"object"},{"additionalProperties":false,"description":"Who acts rolls d20 + stat against `dc`.","properties":{"dc":{"$ref":"#/$defs/Formula"},"do":{"const":"check","type":"string"},"on_fail":{"default":[],"items":{"$ref":"#/$defs/Effect"},"type":"array"},"on_success":{"default":[],"items":{"$ref":"#/$defs/Effect"},"type":"array"},"stat":{"type":"string"}},"required":["do","stat","dc"],"type":"object"},{"additionalProperties":false,"properties":{"amount":{"$ref":"#/$defs/Formula"},"do":{"const":"damage","type":"string"},"type":{"type":"string"}},"required":["do","amount","type"],"type":"object"},{"additionalProperties":false,"properties":{"amount":{"$ref":"#/$defs/Formula"},"do":{"const":"heal","type":"string"}},"required":["do","amount"],"type":"object"},{"additionalProperties":false,"description":"Temporary hit points. They do not add up: the highest value stays.","properties":{"amount":{"$ref":"#/$defs/Formula"},"do":{"const":"shield","type":"string"}},"required":["do","amount"],"type":"object"},{"additionalProperties":false,"description":"Applies a condition to the target, or to who acts with `\"to\": \"self\"`.","properties":{"do":{"const":"condition","type":"string"},"id":{"type":"string"},"rounds":{"anyOf":[{"$ref":"#/$defs/Formula"},{"type":"null"}],"description":"Rounds; without it, the default of the condition."},"stacks":{"$ref":"#/$defs/Formula","default":1.0},"to":{"$ref":"#/$defs/Party","default":"target"}},"required":["do","id"],"type":"object"},{"additionalProperties":false,"description":"Removes a condition, or every `bad` one with `\"id\": \"all\"`.","properties":{"do":{"const":"cure","type":"string"},"id":{"type":"string"},"to":{"$ref":"#/$defs/Party","default":"target"}},"required":["do","id"],"type":"object"},{"additionalProperties":false,"description":"Moves the target in a straight line away from who acts. Negative cells pull it closer.","properties":{"cells":{"$ref":"#/$defs/Formula"},"do":{"const":"push","type":"string"}},"required":["do","cells"],"type":"object"},{"additionalProperties":false,"description":"Moves who acts to the chosen point, or swaps places with the target.","properties":{"do":{"const":"teleport","type":"string"},"swap":{"default":false,"type":"boolean"}},"required":["do"],"type":"object"},{"additionalProperties":false,"description":"Creates creatures around the chosen point, on the side of who acts.","properties":{"count":{"$ref":"#/$defs/Formula","default":1.0},"creature":{"type":"string"},"do":{"const":"summon","type":"string"},"rounds":{"anyOf":[{"$ref":"#/$defs/Formula"},{"type":"null"}],"description":"Rounds before they vanish; without it they stay."}},"required":["do","creature"],"type":"object"},{"additionalProperties":false,"description":"An area that stays on the map, centred on the chosen point.","properties":{"blocks_sight":{"default":false,"type":"boolean"},"difficult":{"default":false,"description":"Costs double movement.","type":"boolean"},"do":{"const":"zone","type":"string"},"follows":{"default":false,"description":"Follows who created it.","type":"boolean"},"name":{"$ref":"#/$defs/Text"},"on_enter":{"default":[],"description":"When a token walks in, or is there when the zone appears.","items":{"$ref":"#/$defs/Effect"},"type":"array"},"on_turn":{"default":[],"description":"When a token starts its turn inside.","items":{"$ref":"#/$defs/Effect"},"type":"array"},"radius":{"format":"int32","type":"integer"},"rounds":{"$ref":"#/$defs/Formula"},"vfx":{"description":"Effect that keeps playing over the area.","type":"string"},"who":{"$ref":"#/$defs/Who","default":"any"}},"required":["do","name","radius","rounds","vfx"],"type":"object"},{"additionalProperties":false,"description":"Adds to (or takes from) a resource of the target, or of who acts with `\"to\": \"self\"`.","properties":{"amount":{"$ref":"#/$defs/Formula"},"do":{"const":"resource","type":"string"},"id":{"type":"string"},"to":{"$ref":"#/$defs/Party","default":"target"}},"required":["do","id","amount"],"type":"object"},{"additionalProperties":false,"description":"Gives action points to the target. With `\"turn\": \"actions\"` 2 points are an action and 1 is a bonus action,\nhere and in the modifiers to `ap`.","properties":{"amount":{"$ref":"#/$defs/Formula"},"do":{"const":"ap","type":"string"}},"required":["do","amount"],"type":"object"},{"additionalProperties":false,"description":"Brings a downed target back with this many hit points.","properties":{"do":{"const":"revive","type":"string"},"hp":{"$ref":"#/$defs/Formula"}},"required":["do","hp"],"type":"object"},{"additionalProperties":false,"description":"Turns the target into another creature for some rounds. It keeps its owner; at 0 hit points it turns back.","properties":{"creature":{"type":"string"},"do":{"const":"transform","type":"string"},"rounds":{"$ref":"#/$defs/Formula"}},"required":["do","creature","rounds"],"type":"object"},{"additionalProperties":false,"description":"Changes the tiles in a radius around the chosen point: bridges, walls, lava...","properties":{"do":{"const":"terrain","type":"string"},"radius":{"default":0,"format":"int32","type":"integer"},"tile":{"type":"string"}},"required":["do","tile"],"type":"object"},{"additionalProperties":false,"properties":{"do":{"const":"if","type":"string"},"else":{"default":[],"items":{"$ref":"#/$defs/Effect"},"type":"array"},"test":{"$ref":"#/$defs/Formula"},"then":{"items":{"$ref":"#/$defs/Effect"},"type":"array"}},"required":["do","test","then"],"type":"object"},{"additionalProperties":false,"properties":{"do":{"const":"repeat","type":"string"},"effects":{"items":{"$ref":"#/$defs/Effect"},"type":"array"},"times":{"$ref":"#/$defs/Formula"}},"required":["do","times","effects"],"type":"object"},{"additionalProperties":false,"description":"Runs effects on every token near the target (or the chosen point), the target itself excluded. In a trigger about\nsomething that happens to its owner (`damaged`, `struck`, `turn-start`, `applied`...) it is measured from the owner.","properties":{"do":{"const":"around","type":"string"},"effects":{"items":{"$ref":"#/$defs/Effect"},"type":"array"},"max":{"default":0,"description":"At most this many, closest first. 0 = everyone.","format":"uint32","minimum":0,"type":"integer"},"radius":{"format":"int32","type":"integer"},"who":{"$ref":"#/$defs/Who","default":"any"}},"required":["do","radius","effects"],"type":"object"},{"additionalProperties":false,"description":"Remembers a number on who acts; read it back with `@var.name`.","properties":{"do":{"const":"set","type":"string"},"value":{"$ref":"#/$defs/Formula"},"var":{"type":"string"}},"required":["do","var","value"],"type":"object"},{"additionalProperties":false,"description":"Moves the scales everyone sees at the top of the screen.","properties":{"do":{"const":"scale","type":"string"},"doom":{"default":0,"format":"int32","type":"integer"},"grace":{"default":0,"format":"int32","type":"integer"}},"required":["do"],"type":"object"},{"additionalProperties":false,"properties":{"at":{"$ref":"#/$defs/Spot","default":"target"},"do":{"const":"vfx","type":"string"},"id":{"type":"string"}},"required":["do","id"],"type":"object"},{"additionalProperties":false,"properties":{"do":{"const":"sound","type":"string"},"id":{"type":"string"}},"required":["do","id"],"type":"object"},{"additionalProperties":false,"description":"A line spoken by who acts.","properties":{"do":{"const":"say","type":"string"},"text":{"$ref":"#/$defs/Text"}},"required":["do","text"],"type":"object"}]},"Emitter":{"oneOf":[{"enum":["point","sphere","ring","disc"],"type":"string"},{"const":"sky","description":"High above, over the whole area: rain, ash, snow.","type":"string"}]},"Event":{"additionalProperties":false,"description":"Something the GM makes happen in front of everyone.","properties":{"atmosphere":{"anyOf":[{"$ref":"#/$defs/Atmosphere"},{"type":"null"}]},"description":{"$ref":"#/$defs/Text","default":""},"doom":{"default":0,"description":"Doom it consumes. The GM can always ignore it.","format":"int32","type":"integer"},"effects":{"default":[],"description":"On every token hit; `who` is seen from the foes' side.","items":{"$ref":"#/$defs/Effect"},"type":"array"},"icon":{"type":"string"},"name":{"$ref":"#/$defs/Text"},"narration":{"anyOf":[{"$ref":"#/$defs/Text"},{"type":"null"}],"description":"Line shown in the middle of every screen, under the name of the event."},"on_cast":{"default":[],"description":"Once. In formulas `@power` is 4 and `@prof` 3.","items":{"$ref":"#/$defs/Effect"},"type":"array"},"rounds":{"default":0,"description":"Rounds the atmosphere lasts. 0 = until the GM changes it.","format":"int32","type":"integer"},"sound":{"type":["string","null"]},"target":{"$ref":"#/$defs/Target","default":{"area":null,"blind":false,"count":0,"kind":"self","range":0,"who":"any"},"description":"`self` = the whole map, no choice needed. `point` and `token` let the GM aim."},"vfx":{"description":"Played at the point, or over the whole map.","type":["string","null"]}},"required":["name","icon"],"type":"object"},"Flag":{"oneOf":[{"const":"stunned","description":"Skips its turns.","type":"string"},{"const":"rooted","description":"Cannot walk.","type":"string"},{"const":"silenced","description":"Can only use abilities that cost no resource.","type":"string"},{"const":"blind","description":"Sees only adjacent cells and attacks with disadvantage.","type":"string"},{"const":"invisible","description":"The other side does not see it. Attacking ends it.","type":"string"},{"const":"exposed","description":"Attacks against it have advantage.","type":"string"},{"const":"flying","description":"Ignores terrain and can be lifted off the ground.","type":"string"},{"const":"ghost","description":"Walks through walls and tokens.","type":"string"},{"const":"taunted","description":"Can only attack who caused this condition.","type":"string"}]},"Formula":{"description":"A number or a formula such as \"2d6 + @power\". See the Formulas section of the guide.","type":["number","string"]},"Item":{"description":"Numbers and reactions that are always on. Shared by traits, conditions and equipped items.","properties":{"abilities":{"default":[],"description":"Usable while equipped (weapon, armor, trinket), or by consuming one (consumable).","items":{"type":"string"},"type":"array"},"art":{"type":["string","null"]},"description":{"$ref":"#/$defs/Text","default":""},"flags":{"default":[],"items":{"$ref":"#/$defs/Flag"},"type":"array"},"icon":{"type":"string"},"immune":{"default":[],"description":"Damage types ignored.","items":{"type":"string"},"type":"array"},"immune_to":{"default":[],"description":"Conditions that cannot be applied.","items":{"type":"string"},"type":"array"},"kind":{"$ref":"#/$defs/ItemKind"},"modifiers":{"default":[],"items":{"$ref":"#/$defs/Modifier"},"type":"array"},"name":{"$ref":"#/$defs/Text"},"resist":{"default":[],"description":"Damage types taken at half.","items":{"type":"string"},"type":"array"},"triggers":{"default":[],"items":{"$ref":"#/$defs/Trigger"},"type":"array"},"vulnerable":{"default":[],"description":"Damage types taken double.","items":{"type":"string"},"type":"array"}},"required":["name","icon","kind"],"type":"object"},"ItemKind":{"description":"One weapon, one armor and up to three trinkets can be equipped.","oneOf":[{"enum":["weapon","armor","trinket","consumable"],"type":"string"},{"const":"story","description":"Keys, letters, evidence.","type":"string"}]},"Land":{"additionalProperties":false,"description":"Open country grown by the game from a few choices. The same choices always give the same land on every machine,\nand neighbouring `region`s continue one another: rivers, roads and hills go on across the edge.","properties":{"climate":{"$ref":"#/$defs/Climate","default":"meadow"},"endless":{"default":true,"description":"Walking off the edge leads to the next region, made on the spot. False = the world ends here.","type":"boolean"},"hills":{"default":0.44999998807907104,"description":"0 plain, 1 mountains.","format":"float","type":"number"},"places":{"default":[],"description":"Villages, towers, caves. Those without `at` go where the land suits them.","items":{"$ref":"#/$defs/Place"},"type":"array"},"region":{"default":[0,0],"description":"Which piece of the world. East is +x, south is +y.","items":{"format":"int32","type":"integer"},"maxItems":2,"minItems":2,"type":"array"},"rivers":{"default":0.5,"description":"0 none, 1 a river in every valley.","format":"float","type":"number"},"roads":{"default":true,"description":"Roads that cross the region, with bridges and fords, and join the places.","type":"boolean"},"ruins":{"default":0.15000000596046448,"description":"Ruins and standing stones left around.","format":"float","type":"number"},"seed":{"default":1,"format":"uint64","minimum":0,"type":"integer"},"size":{"default":96,"description":"Cells per side, 48 to 128.","format":"uint32","minimum":0,"type":"integer"},"water":{"default":0.20000000298023224,"description":"Lakes and sea: 0 none, 1 islands.","format":"float","type":"number"},"woods":{"default":0.4000000059604645,"description":"0 bare, 1 forest everywhere.","format":"float","type":"number"}},"type":"object"},"Layer":{"oneOf":[{"additionalProperties":false,"properties":{"colors":{"default":["#ffffff"],"description":"Colours from birth to death, 1 to 4, `#rrggbb` or `#rrggbbaa`.","items":{"type":"string"},"type":"array"},"count":{"default":40,"description":"Total for a burst, per second for effects that keep playing. At most 2000.","format":"uint32","minimum":0,"type":"integer"},"delay":{"default":0.0,"format":"float","type":"number"},"from":{"$ref":"#/$defs/Emitter","default":"point","description":"Where they are born."},"glow":{"default":1.0,"description":"How much light they give off: 0 matte (smoke, paper), 1 normal, 5 blinding.","format":"float","type":"number"},"gravity":{"default":0.0,"description":"Positive falls, negative floats.","format":"float","type":"number"},"kind":{"const":"particles","type":"string"},"life":{"default":0.800000011920929,"description":"Seconds each particle lives.","format":"float","type":"number"},"look":{"$ref":"#/$defs/Look","default":"spark"},"radius":{"default":0.30000001192092896,"description":"Radius of the emitter, in cells.","format":"float","type":"number"},"rise":{"default":0.0,"description":"Upward speed.","format":"float","type":"number"},"size":{"default":[0.11999999731779099,0.0],"description":"Size at birth and at death, in cells.","items":{"format":"float","type":"number"},"maxItems":2,"minItems":2,"type":"array"},"speed":{"default":1.0,"description":"Outward speed, cells per second. Negative pulls inward.","format":"float","type":"number"},"swirl":{"default":0.0,"description":"Speed around the centre.","format":"float","type":"number"}},"required":["kind"],"type":"object"},{"additionalProperties":false,"description":"A flat ring that grows on the ground.","properties":{"color":{"type":"string"},"delay":{"default":0.0,"format":"float","type":"number"},"kind":{"const":"ring","type":"string"},"radius":{"format":"float","type":"number"},"seconds":{"default":0.5,"format":"float","type":"number"}},"required":["kind","radius","color"],"type":"object"},{"additionalProperties":false,"description":"A pillar of light from the sky.","properties":{"color":{"type":"string"},"delay":{"default":0.0,"format":"float","type":"number"},"kind":{"const":"column","type":"string"},"radius":{"format":"float","type":"number"},"seconds":{"default":0.5,"format":"float","type":"number"}},"required":["kind","radius","color"],"type":"object"},{"additionalProperties":false,"description":"A jagged line between who acts and the target: lightning, chains.","properties":{"color":{"type":"string"},"delay":{"default":0.0,"format":"float","type":"number"},"kind":{"const":"beam","type":"string"},"seconds":{"default":0.5,"format":"float","type":"number"},"width":{"format":"float","type":"number"}},"required":["kind","width","color"],"type":"object"},{"additionalProperties":false,"description":"A glowing symbol that turns on the ground. `icon` as in abilities.","properties":{"color":{"type":"string"},"delay":{"default":0.0,"format":"float","type":"number"},"icon":{"type":"string"},"kind":{"const":"rune","type":"string"},"radius":{"format":"float","type":"number"},"seconds":{"default":0.5,"format":"float","type":"number"}},"required":["kind","icon","radius","color"],"type":"object"},{"additionalProperties":false,"description":"An image that falls from the sky and slams the ground.","properties":{"art":{"type":"string"},"delay":{"default":0.0,"format":"float","type":"number"},"height":{"description":"Height of the image, in cells.","format":"float","type":"number"},"kind":{"const":"drop","type":"string"},"seconds":{"default":0.5,"format":"float","type":"number"}},"required":["kind","art","height"],"type":"object"}]},"Legend":{"additionalProperties":false,"properties":{"creature":{"default":null,"type":["string","null"]},"hidden":{"default":false,"description":"The creature waits unseen until the GM reveals it.","type":"boolean"},"prop":{"default":null,"type":["string","null"]},"start":{"default":false,"description":"The party arrives here.","type":"boolean"},"tile":{"default":null,"description":"Default `floor`.","type":["string","null"]},"to":{"default":null,"description":"A way to this other map: stairs, a cave mouth, a gate. Coming back, the party arrives here.","type":["string","null"]}},"type":"object"},"Level":{"additionalProperties":false,"properties":{"abilities":{"default":[],"items":{"type":"string"},"type":"array"},"choose":{"default":[],"description":"The player picks one of these abilities or traits.","items":{"type":"string"},"type":"array"},"stat_points":{"default":0,"description":"Points the player adds to the stats, at most 1 each.","format":"int32","type":"integer"},"traits":{"default":[],"items":{"type":"string"},"type":"array"}},"type":"object"},"Light":{"additionalProperties":false,"properties":{"color":{"type":"string"},"flicker":{"default":0.0,"description":"0 steady, 1 candle in the wind.","format":"float","type":"number"},"intensity":{"default":1.0,"format":"float","type":"number"},"radius":{"description":"In cells.","format":"float","type":"number"}},"required":["radius","color"],"type":"object"},"Limit":{"oneOf":[{"enum":["none"],"type":"string"},{"const":"round","description":"Once per round.","type":"string"},{"const":"once","description":"Once per life: boss phases.","type":"string"}]},"Lineage":{"additionalProperties":false,"properties":{"abilities":{"default":[],"items":{"type":"string"},"type":"array"},"art":{"type":["string","null"]},"description":{"$ref":"#/$defs/Text"},"icon":{"default":"perspective-dice-six","type":"string"},"light":{"anyOf":[{"$ref":"#/$defs/Light"},{"type":"null"}]},"name":{"$ref":"#/$defs/Text"},"speed":{"default":6,"description":"Cells walked for 1 action point.","format":"int32","type":"integer"},"stats":{"additionalProperties":{"format":"int32","type":"integer"},"default":{},"description":"Added to the hero's stats.","type":"object"},"traits":{"default":[],"items":{"type":"string"},"type":"array"},"vision":{"default":2,"description":"Cells seen in the dark.","format":"int32","type":"integer"}},"required":["name","description"],"type":"object"},"Liquid":{"oneOf":[{"enum":["water","lava","ink"],"type":"string"},{"const":"void","description":"Bottomless: only a glow far below.","type":"string"}]},"Look":{"oneOf":[{"enum":["spark","smoke","flame","drop","feather","shard","star"],"type":"string"},{"const":"page","description":"Sheets of paper.","type":"string"}]},"MapDef":{"additionalProperties":false,"description":"A map drawn with characters, one string per row and one character per cell; or open country grown by the game\nfrom `land`; or both, with the drawing laid on the land.","properties":{"atmosphere":{"$ref":"#/$defs/Atmosphere","default":{"color":"#ffe2b8","fog":0.25,"fog_color":"#1a1420","light":0.5,"music":"quiet","weather":null}},"grid":{"default":[],"description":"At most 80 rows of 80 characters. A space is empty: nothing there.\nExample: `[\"#######\", \"#P...G#\", \"###+###\"]`","items":{"type":"string"},"type":"array"},"grid_at":{"default":[0,0],"items":{"format":"int32","type":"integer"},"maxItems":2,"minItems":2,"type":"array"},"land":{"anyOf":[{"$ref":"#/$defs/Land"},{"type":"null"}],"description":"Hills, rivers, woods and roads. With `land` the grid may be left out; what it draws is put on the land with its\ntop left corner on `grid_at`. The ground under the whole drawing is made flat and dry, and rivers go around it."},"legend":{"additionalProperties":{"$ref":"#/$defs/Legend"},"default":{},"description":"What each character means. `#` wall, `.` floor and `+` door are already defined; redefine them freely.","type":"object"},"name":{"$ref":"#/$defs/Text"},"notes":{"default":[],"description":"Notes only the GM sees, pinned on a cell.","items":{"$ref":"#/$defs/Note"},"type":"array"}},"required":["name"],"type":"object"},"Modifier":{"additionalProperties":false,"properties":{"add":{"$ref":"#/$defs/Formula","description":"For conditions, `@stacks` is how many there are."},"to":{"description":"A stat id, or one of: `defense`, `speed`, `max-hp`, `ap`, `attack`, `damage`, `healing`, `save`, `check`, `dc`, `vision`.\n`attack-advantage`, `save-advantage` and `check-advantage` above 0 give advantage, below 0 disadvantage.","type":"string"}},"required":["to","add"],"type":"object"},"Moment":{"oneOf":[{"enum":["combat-start","turn-start","turn-end","miss","healed"],"type":"string"},{"const":"hit","description":"The owner hits with an attack.","type":"string"},{"const":"crit","description":"The owner rolls a natural 20.","type":"string"},{"const":"struck","description":"The owner is hit by an attack.","type":"string"},{"const":"damaged","description":"The owner loses hit points. `@amount` is how many.","type":"string"},{"const":"kill","description":"The owner brings someone to 0.","type":"string"},{"const":"downed","description":"The owner drops to 0. Creatures run this before disappearing.","type":"string"},{"const":"cast","description":"The owner uses an ability that costs a resource.","type":"string"},{"const":"moved","description":"The owner finishes moving. `@amount` is the number of cells.","type":"string"},{"const":"foe-leaves","description":"A foe walks out of the cells next to the owner.","type":"string"},{"const":"applied","description":"The owner is given this condition (only inside conditions).","type":"string"},{"const":"removed","description":"The condition runs out or is cured (only inside conditions).","type":"string"}]},"Mood":{"description":"The music is generated by the game, so it never runs out and nobody owns it.","enum":["none","quiet","tense","sacred","battle","boss","sorrow","wonder"],"type":"string"},"Note":{"additionalProperties":false,"properties":{"text":{"$ref":"#/$defs/Text"},"x":{"format":"int32","type":"integer"},"y":{"format":"int32","type":"integer"}},"required":["x","y","text"],"type":"object"},"Numerals":{"oneOf":[{"enum":["plain","roman"],"type":"string"},{"const":"blackletter","description":"The letters of the title of the game.","type":"string"},{"const":"tally","description":"Tally marks scratched on a wall.","type":"string"}]},"Origin":{"additionalProperties":false,"description":"Who the hero was before. In the base world: the crime they are accused of.","properties":{"abilities":{"default":[],"items":{"type":"string"},"type":"array"},"description":{"$ref":"#/$defs/Text"},"icon":{"default":"perspective-dice-six","type":"string"},"items":{"default":[],"items":{"type":"string"},"type":"array"},"name":{"$ref":"#/$defs/Text"},"skills":{"default":[],"items":{"type":"string"},"type":"array"},"stats":{"additionalProperties":{"format":"int32","type":"integer"},"default":{},"type":"object"},"traits":{"default":[],"items":{"type":"string"},"type":"array"}},"required":["name","description"],"type":"object"},"Party":{"enum":["target","self"],"type":"string"},"Place":{"additionalProperties":false,"description":"Something to find in open country.","properties":{"at":{"description":"Column and row in the region.","items":{"format":"int32","type":"integer"},"maxItems":2,"minItems":2,"type":["array","null"]},"creatures":{"default":[],"description":"Who is around.","items":{"type":"string"},"type":"array"},"hidden":{"default":false,"description":"They wait unseen until the GM reveals them.","type":"boolean"},"kind":{"$ref":"#/$defs/PlaceKind"},"map":{"description":"The map one enters here. Without it there is nothing inside.","type":["string","null"]},"name":{"$ref":"#/$defs/Text","description":"Shown on the map once found."},"note":{"$ref":"#/$defs/Text","default":"","description":"Only the GM reads it."}},"required":["kind","name"],"type":"object"},"PlaceKind":{"enum":["village","house","tower","ruin","cave","camp","shrine","graveyard"],"type":"string"},"Prop":{"additionalProperties":false,"description":"Scenery standing on a cell: statues, braziers, trees.","properties":{"art":{"type":["string","null"]},"blocks_move":{"default":false,"type":"boolean"},"blocks_sight":{"default":false,"type":"boolean"},"color":{"default":"#8a7a5c","type":"string"},"height":{"default":1.0,"description":"In cells.","format":"float","type":"number"},"icon":{"default":"perspective-dice-six","type":"string"},"light":{"anyOf":[{"$ref":"#/$defs/Light"},{"type":"null"}]},"name":{"$ref":"#/$defs/Text"},"size":{"default":1,"description":"Cells per side, for houses, towers and big trees. `at` is the top left one.","format":"int32","type":"integer"},"vfx":{"type":["string","null"]}},"required":["name"],"type":"object"},"Resource":{"additionalProperties":false,"properties":{"color":{"type":"string"},"icon":{"default":"perspective-dice-six","type":"string"},"max":{"$ref":"#/$defs/Formula"},"name":{"$ref":"#/$defs/Text"},"per_turn":{"$ref":"#/$defs/Formula","default":0.0,"description":"Gained at every turn start."},"start":{"anyOf":[{"$ref":"#/$defs/Formula"},{"type":"null"}],"description":"Value when combat starts. Without it the resource is only refilled by resting."}},"required":["name","color","max"],"type":"object"},"Rules":{"additionalProperties":false,"description":"Table rules: how heroes are made, which dice are thrown, what a turn is. The last loaded pack that has them wins,\nand what it does not write goes back to the values given here.","properties":{"ap":{"default":3,"description":"Action points per turn.","format":"int32","type":"integer"},"bonus_actions":{"default":1,"description":"Bonus actions per turn, with `\"turn\": \"actions\"`.","format":"int32","type":"integer"},"common_abilities":{"default":[],"description":"Abilities every hero and creature has (shove, dash, help an ally up...).","items":{"type":"string"},"type":"array"},"common_traits":{"default":[],"description":"Traits every hero and creature has.","items":{"type":"string"},"type":"array"},"crit":{"default":20,"description":"`die` showing this much or more is a critical hit.","format":"int32","type":"integer"},"crit_damage":{"$ref":"#/$defs/CritDamage","default":"dice","description":"What a critical hit does to the damage."},"dc":{"$ref":"#/$defs/Formula","default":"8 + @prof + @power","description":"Difficulty of the saves an ability does not give one for."},"death":{"$ref":"#/$defs/Death","default":"verdicts","description":"What happens to a hero at 0 hit points."},"die":{"$ref":"#/$defs/Formula","default":"1d20","description":"Thrown for attacks, saves, checks and initiative. Examples: `1d20`, `2d10`, `3d6`."},"fumble":{"default":1,"description":"`die` showing this much or less always misses.","format":"int32","type":"integer"},"grace":{"default":3,"description":"Grace the party starts with. A hero spends 1 Grace for advantage on a roll and gives the GM 1 Doom.","format":"int32","type":"integer"},"initiative":{"$ref":"#/$defs/Formula","default":0.0,"description":"Added to `die` to decide the order of turns. Example: `@instinct`"},"max_level":{"default":5,"format":"uint32","minimum":0,"type":"integer"},"modifier":{"$ref":"#/$defs/Formula","default":"@score","description":"Turns the number on the sheet, `@score`, into the modifier added to the dice. Only for heroes: creatures have\nmodifiers already. With numbers from 3 to 18 write `floor((@score - 10) / 2)`."},"prof":{"$ref":"#/$defs/Formula","default":"2 + floor((@level - 1) / 4)","description":"Proficiency. Reads `@level`."},"resources":{"additionalProperties":{"$ref":"#/$defs/Resource"},"default":{},"description":"Resources every hero has, whatever the class: sanity, hunger, luck, coins.","type":"object"},"stat_array":{"default":[3,2,2,1,0,-1],"description":"Values a new hero distributes among the stats, one per stat.","items":{"format":"int32","type":"integer"},"type":"array"},"stat_method":{"$ref":"#/$defs/StatMethod","default":{"by":"array"},"description":"How a new hero gets the numbers of its stats."},"turn":{"$ref":"#/$defs/TurnStyle","default":"points"}},"type":"object"},"Scene":{"additionalProperties":false,"properties":{"creatures":{"default":[],"description":"Creatures that fit here, offered first.","items":{"type":"string"},"type":"array"},"events":{"default":[],"description":"Events that fit here, offered first.","items":{"type":"string"},"type":"array"},"map":{"type":"string"},"name":{"$ref":"#/$defs/Text"},"notes":{"$ref":"#/$defs/Text","description":"Only for the GM: what is going on, what can happen, how to improvise."},"read_aloud":{"$ref":"#/$defs/Text","description":"Read to the players when the scene starts."}},"required":["name","map","read_aloud","notes"],"type":"object"},"Shape":{"enum":["circle","square","cone","line"],"type":"string"},"Skill":{"additionalProperties":false,"properties":{"name":{"$ref":"#/$defs/Text"},"stat":{"description":"Stat used by the check.","type":"string"}},"required":["name","stat"],"type":"object"},"Sound":{"additionalProperties":false,"description":"A sound made by the game from a recipe: samples of the game and simple waves, in layers. No audio files needed.","properties":{"layers":{"items":{"$ref":"#/$defs/Voice"},"type":"array"},"reverb":{"default":0.0,"description":"0 dry, 0.2 a stone room, 1 cathedral.","format":"float","type":"number"},"volume":{"description":"How loud the whole sound is, whatever its layers: 0.2 a page, 0.5 a blow, 1 a dragon.","format":"float","type":"number"}},"required":["layers"],"type":"object"},"Spot":{"oneOf":[{"enum":["target","self"],"type":"string"},{"const":"point","description":"The chosen point.","type":"string"},{"const":"path","description":"Flies from who acts to the target.","type":"string"}]},"Stat":{"additionalProperties":false,"description":"A stat is what the hero adds to the dice, usually from -2 to +6, unless `Rules::modifier` says how to get it from\nthe number on the sheet.","properties":{"description":{"$ref":"#/$defs/Text","default":""},"icon":{"default":"perspective-dice-six","type":"string"},"name":{"$ref":"#/$defs/Text"}},"required":["name"],"type":"object"},"StatMethod":{"oneOf":[{"description":"The values of `stat_array`, each given to one stat.","properties":{"by":{"const":"array","type":"string"}},"required":["by"],"type":"object"},{"description":"Every stat starts at `min` and is raised by spending `budget`. `costs` = what each step up from `min` costs, in\norder; the last one goes on for all the others, empty = 1.","properties":{"budget":{"format":"int32","type":"integer"},"by":{"const":"points","type":"string"},"costs":{"default":[],"items":{"format":"int32","type":"integer"},"type":"array"},"max":{"format":"int32","type":"integer"},"min":{"format":"int32","type":"integer"}},"required":["by","budget","min","max"],"type":"object"},{"description":"One throw for each stat, made in front of everyone. Example: `4d6kh3`","properties":{"by":{"const":"roll","type":"string"},"dice":{"$ref":"#/$defs/Formula"}},"required":["by","dice"],"type":"object"},{"description":"Written by hand between these two.","properties":{"by":{"const":"free","type":"string"},"max":{"format":"int32","type":"integer"},"min":{"format":"int32","type":"integer"}},"required":["by","min","max"],"type":"object"}]},"Story":{"additionalProperties":false,"description":"An adventure ready to play.","properties":{"art":{"type":["string","null"]},"description":{"$ref":"#/$defs/Text"},"name":{"$ref":"#/$defs/Text"},"scenes":{"items":{"$ref":"#/$defs/Scene"},"type":"array"}},"required":["name","description","scenes"],"type":"object"},"Target":{"additionalProperties":false,"properties":{"area":{"anyOf":[{"$ref":"#/$defs/Area"},{"type":"null"}],"default":null,"description":"With an area, everyone in it matching `who` is hit."},"blind":{"default":false,"description":"Works on tokens and points out of sight.","type":"boolean"},"count":{"default":0,"description":"How many different tokens can be chosen (only `token`). 0 counts as 1.","format":"uint32","minimum":0,"type":"integer"},"kind":{"$ref":"#/$defs/TargetKind","default":"self"},"range":{"default":0,"description":"In cells, from 0 to 40; diagonals count 1. Melee is 1.","format":"int32","type":"integer"},"who":{"$ref":"#/$defs/Who","default":"any"}},"type":"object"},"TargetKind":{"oneOf":[{"enum":["self","token"],"type":"string"},{"const":"point","description":"A cell of the map.","type":"string"},{"const":"direction","description":"From who acts towards a cell: cones and lines.","type":"string"}]},"Text":{"anyOf":[{"type":"string"},{"additionalProperties":{"type":"string"},"type":"object"}],"description":"Either plain text or one text per language: `{\"en\": \"Fire\", \"it\": \"Fuoco\"}`."},"Tile":{"additionalProperties":false,"description":"What a cell of the map is made of.","properties":{"art":{"description":"Seamless texture seen from above. Without it, plain `color`.","type":["string","null"]},"blocks_move":{"default":false,"type":"boolean"},"blocks_sight":{"default":false,"type":"boolean"},"color":{"type":"string"},"difficult":{"default":false,"description":"Costs double movement.","type":"boolean"},"door":{"description":"Makes it a door: touching it turns it into this other tile.","type":["string","null"]},"height":{"default":0.0,"description":"In cells: walls about 2, steps 0.2, pits negative.","format":"float","type":"number"},"light":{"anyOf":[{"$ref":"#/$defs/Light"},{"type":"null"}]},"liquid":{"anyOf":[{"$ref":"#/$defs/Liquid"},{"type":"null"}],"description":"Animated surface instead of a flat texture."},"locked":{"default":false,"description":"Only the GM can open it.","type":"boolean"},"looks_like":{"description":"Players see this other tile until the GM reveals it: secret doors, traps.","type":["string","null"]},"name":{"$ref":"#/$defs/Text"},"on_enter":{"default":[],"description":"When a token steps on it, and when it starts its turn there.","items":{"$ref":"#/$defs/Effect"},"type":"array"},"side_art":{"description":"Texture of the sides, for walls and raised tiles.","type":["string","null"]}},"required":["name","color"],"type":"object"},"Trait":{"description":"A passive power.","properties":{"description":{"$ref":"#/$defs/Text"},"flags":{"default":[],"items":{"$ref":"#/$defs/Flag"},"type":"array"},"icon":{"default":"perspective-dice-six","type":"string"},"immune":{"default":[],"description":"Damage types ignored.","items":{"type":"string"},"type":"array"},"immune_to":{"default":[],"description":"Conditions that cannot be applied.","items":{"type":"string"},"type":"array"},"modifiers":{"default":[],"items":{"$ref":"#/$defs/Modifier"},"type":"array"},"name":{"$ref":"#/$defs/Text"},"resist":{"default":[],"description":"Damage types taken at half.","items":{"type":"string"},"type":"array"},"triggers":{"default":[],"items":{"$ref":"#/$defs/Trigger"},"type":"array"},"vulnerable":{"default":[],"description":"Damage types taken double.","items":{"type":"string"},"type":"array"}},"required":["name","description"],"type":"object"},"Trigger":{"additionalProperties":false,"properties":{"effects":{"description":"`self` is the owner, `target` the other token involved (or the owner if there is none).","items":{"$ref":"#/$defs/Effect"},"type":"array"},"if":{"anyOf":[{"$ref":"#/$defs/Formula"},{"type":"null"}],"description":"Runs only when this is not 0."},"limit":{"$ref":"#/$defs/Limit","default":"none"},"on":{"$ref":"#/$defs/Moment"}},"required":["on","effects"],"type":"object"},"TurnStyle":{"oneOf":[{"const":"points","description":"`ap` action points; walking `speed` cells costs one, each ability says how many it costs.","type":"string"},{"const":"actions","description":"`ap` actions and `bonus_actions` bonus actions, plus `speed` cells of walking for free. An ability that costs\nany action points takes one action, or one bonus action if it says `\"bonus\": true`.","type":"string"}]},"Vfx":{"additionalProperties":false,"description":"A visual effect: layers played together. The same effect works on a point, flying along a path,\nover a zone or stuck to a token; the game adapts it.","properties":{"layers":{"items":{"$ref":"#/$defs/Layer"},"type":"array"},"light":{"anyOf":[{"$ref":"#/$defs/Light"},{"type":"null"}],"description":"Flash of light that fades."},"shake":{"default":0.0,"description":"Camera shake, 0 to 1.","format":"float","type":"number"},"sound":{"type":["string","null"]}},"required":["layers"],"type":"object"},"Voice":{"additionalProperties":false,"description":"One layer: a sample of the game (`sample`) or a simple wave (`wave`), not both.","properties":{"attack":{"default":0.0,"description":"Seconds to reach full volume. Then a wave fades until the end; a sample keeps its own shape.","format":"float","type":"number"},"delay":{"default":0.0,"format":"float","type":"number"},"freq":{"description":"Of a wave: hertz at the start and at the end.","items":{"format":"float","type":"number"},"maxItems":2,"minItems":2,"type":"array"},"lowpass":{"description":"Low-pass filter in hertz, start and end.","items":{"format":"float","type":"number"},"maxItems":2,"minItems":2,"type":["array","null"]},"pitch":{"description":"Of a sample: speed at the start and at the end. 0.5 is an octave lower and lasts twice as long.","items":{"format":"float","type":"number"},"maxItems":2,"minItems":2,"type":"array"},"reverse":{"description":"Of a sample: played backwards, it swells and stops.","type":"boolean"},"sample":{"description":"Name of a sample of the game, like `blade-hit`: the guide has the list.","type":["string","null"]},"seconds":{"description":"How long it lasts. A wave needs it; a sample without it plays to its end.","format":"float","type":"number"},"start":{"description":"Of a sample: seconds to skip at its beginning.","format":"float","type":"number"},"volume":{"default":0.5,"format":"float","type":"number"},"wave":{"anyOf":[{"$ref":"#/$defs/Wave"},{"type":"null"}]}},"type":"object"},"Wave":{"oneOf":[{"enum":["sine","triangle","square","saw","noise"],"type":"string"},{"const":"bell","description":"Metallic, with inharmonic partials.","type":"string"},{"const":"pluck","description":"Plucked string.","type":"string"}]},"Who":{"description":"Seen from who acts. `foe` = other side, `ally` = same side (who acts included).","oneOf":[{"enum":["any","foe","ally"],"type":"string"},{"const":"other","description":"Anyone but who acts.","type":"string"}]}},"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"abilities":{"additionalProperties":{"$ref":"#/$defs/Ability"},"default":{},"type":"object"},"author":{"default":"","type":"string"},"classes":{"additionalProperties":{"$ref":"#/$defs/Class"},"default":{},"type":"object"},"conditions":{"additionalProperties":{"$ref":"#/$defs/Condition"},"default":{},"type":"object"},"creatures":{"additionalProperties":{"$ref":"#/$defs/Creature"},"default":{},"type":"object"},"damage_types":{"additionalProperties":{"$ref":"#/$defs/DamageType"},"default":{},"type":"object"},"description":{"$ref":"#/$defs/Text","default":""},"dice":{"additionalProperties":{"$ref":"#/$defs/DiceSet"},"default":{},"description":"Looks for the dice, offered in the collection of whoever has this pack.","type":"object"},"events":{"additionalProperties":{"$ref":"#/$defs/Event"},"default":{},"type":"object"},"format":{"description":"Always 1.","format":"uint32","minimum":0,"type":"integer"},"id":{"description":"Id of the pack, same as its folder name.","type":"string"},"items":{"additionalProperties":{"$ref":"#/$defs/Item"},"default":{},"type":"object"},"lang":{"additionalProperties":{"additionalProperties":{"type":"string"},"type":"object"},"default":{},"description":"Translations of the game interface: language code, then key, then text.","type":"object"},"license":{"default":"","type":"string"},"lineages":{"additionalProperties":{"$ref":"#/$defs/Lineage"},"default":{},"type":"object"},"maps":{"additionalProperties":{"$ref":"#/$defs/MapDef"},"default":{},"type":"object"},"name":{"$ref":"#/$defs/Text"},"origins":{"additionalProperties":{"$ref":"#/$defs/Origin"},"default":{},"type":"object"},"props":{"additionalProperties":{"$ref":"#/$defs/Prop"},"default":{},"type":"object"},"requires":{"default":[],"description":"Ids of packs that must be loaded first. `ordalia`, the base world, is always there.","items":{"type":"string"},"type":"array"},"rules":{"anyOf":[{"$ref":"#/$defs/Rules"},{"type":"null"}]},"skills":{"additionalProperties":{"$ref":"#/$defs/Skill"},"default":{},"type":"object"},"sounds":{"additionalProperties":{"$ref":"#/$defs/Sound"},"default":{},"type":"object"},"stats":{"additionalProperties":{"$ref":"#/$defs/Stat"},"default":{},"type":"object"},"stories":{"additionalProperties":{"$ref":"#/$defs/Story"},"default":{},"type":"object"},"tiles":{"additionalProperties":{"$ref":"#/$defs/Tile"},"default":{},"type":"object"},"traits":{"additionalProperties":{"$ref":"#/$defs/Trait"},"default":{},"type":"object"},"version":{"type":"string"},"vfx":{"additionalProperties":{"$ref":"#/$defs/Vfx"},"default":{},"type":"object"},"without":{"default":[],"description":"Takes things of the packs loaded before out of the choices: a whole section (`\"classes\"`) or one entry\n(`\"classes.penitent\"`). They are only put away: what already points to them keeps working. A stat put away\ncounts 0 and is not on the sheet. Sections: stats, skills, items, lineages, classes, origins, creatures, maps,\nevents, stories, dice.","items":{"type":"string"},"type":"array"}},"required":["format","id","version","name"],"title":"Pack","type":"object"}
+
+# Before you deliver
+
+Check that the JSON parses, that every id you name exists in your pack or in the lists above, that every character of a map is built in or in its `legend`, that every colour has its `#`, and that every text has both `en` and `it`. Then deliver the complete `pack.json`.
+
+# If the person asks for the images
+
+Images are optional and come after the run, only if the person asks. For each entry in `creatures`, write one prompt for an image generator: a single standing figure, whole body, nothing cut off, transparent background, no text, no frame. Style: woodcut print, flat inks, black `#080605` and bone `#E9DFC8`, with one single red shape `#B3261E`. Before each prompt write the file name to save it with, which is the id of the creature: `my-golem.png`.
