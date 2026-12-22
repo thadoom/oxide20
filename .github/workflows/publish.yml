@@ -2,6 +2,7 @@ name: publish
 on:
   push:
     branches: [main]
+  # After a new release of the game: `installer/release.ps1` starts it.
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,12 +16,25 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - run: tools/ordalia-pack.exe library packs out
-        shell: bash
+      - run: tools/ordalia-pack.exe library packs out/listing
+      - name: The last release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # An empty answer only when there is no release: any other trouble must stop here, or version.json disappears.
+          if ! gh api "repos/$GITHUB_REPOSITORY/releases/latest" > release.json 2> trouble.txt; then
+            cat trouble.txt
+            grep -q "HTTP 404" trouble.txt
+            : > release.json
+          fi
+      - run: python tools/site.py out release.json
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

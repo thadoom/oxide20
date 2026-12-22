@@ -1,0 +1,86 @@
+/* The inks of the game: crates/app/src/theme.rs. */
+@font-face { font-family: Cinzel; src: url(Cinzel.woff2); font-weight: 400 900; font-display: swap }
+@font-face { font-family: Barlow; src: url(BarlowSemiCondensed-Medium.woff2); font-weight: 500; font-display: swap }
+@font-face { font-family: Barlow; src: url(BarlowSemiCondensed-Bold.woff2); font-weight: 700; font-display: swap }
+:root { --paper: #eee5ca; --ink: #0f1e1a; --ink2: #3a5244; --sheet: #101e1c; --sheet-top: #1c342d; --bone2: #bec8ac; --gold: #d4a03c; --side: clamp(20px, 5vw, 84px) }
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100% }
+body { background: var(--sheet); color: var(--paper); font: 500 1.1875rem/1.5 Barlow, sans-serif }
+h1, h2, h3 { font-family: Cinzel, serif; font-weight: 800; line-height: 1.12; text-wrap: balance }
+h1 { font-size: clamp(2rem, 3.1vw, 3.25rem) }
+h2 { font-size: clamp(1.7rem, 2.5vw, 2.5rem) }
+h3 { font-size: 1.375rem }
+a { color: inherit; text-underline-offset: .2em }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+img { display: block; max-width: 100%; height: auto }
+code { font: 500 .95em/1.5 Consolas, monospace; overflow-wrap: anywhere }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px var(--side); position: relative; z-index: 1 }
+header img { width: clamp(150px, 17vw, 250px) }
+nav { display: flex; gap: 6px 26px; flex-wrap: wrap; justify-content: flex-end }
+nav a { padding: 10px 0; font-weight: 700; text-decoration: none }
+nav a:hover { text-decoration: underline }
+
+.hero { position: relative; background: var(--sheet) }
+.hero > picture img { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none }
+.hero > div { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: clamp(470px, 38vw, 660px); padding: 0 var(--side) 60px; max-width: calc(var(--side) + 32vw + 40px) }
+.home header { position: absolute; left: 0; right: 0 }
+.home header nav { background: var(--sheet); padding: 0 20px; clip-path: polygon(10px 2px, 100% 0, calc(100% - 6px) 100%, 0 calc(100% - 4px)) }
+.home .hero > div { min-height: clamp(560px, 46vw, 800px); padding-top: 130px }
+.hero p { margin-top: 18px }
+.get { display: inline-block; align-self: flex-start; margin-top: 28px; padding: 15px 34px 17px; background: var(--gold); color: var(--ink); font: 800 1.35rem/1.2 Cinzel, serif; text-decoration: none; clip-path: polygon(8px 4px, 100% 0, calc(100% - 7px) 100%, 0 calc(100% - 5px)) }
+.get:hover { background: #e6b551 }
+.get:focus-visible { outline: none; background: var(--paper) }
+.small { font-size: 1.0625rem; color: var(--bone2) }
+
+section { padding: clamp(48px, 6.5vw, 104px) var(--side) }
+section > p { max-width: 62ch; margin-top: 14px }
+.paper { background: var(--paper); color: var(--ink) }
+.paper .small { color: var(--ink2) }
+
+.play { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(260px, 1fr); gap: 28px clamp(28px, 4vw, 64px); align-items: end }
+.play h2, .play p { max-width: 34ch }
+.play p { margin-top: 14px }
+.play .river { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 1.35fr); gap: inherit; align-items: end; margin-top: 30px }
+
+.rows { list-style: none; padding: 0; margin-top: 30px; border-top: 1px solid currentColor }
+.rows li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(130px, .6fr); gap: 6px 36px; padding: 20px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent) }
+.rows li > * { overflow-wrap: anywhere }
+.rows .side { text-align: right }
+
+table { width: 100%; max-width: 1080px; margin-top: 30px; border-collapse: collapse; table-layout: fixed }
+th, td { text-align: left; vertical-align: top; padding: 13px 24px 13px 0; border-bottom: 1px solid #0f1e1a40 }
+thead td { border-bottom: 2px solid var(--ink) }
+thead th { font: 800 1.375rem/1.2 Cinzel, serif; border-bottom: 2px solid var(--ink) }
+tbody th { font-weight: 700 }
+col:first-child { width: 20% }
+.after { margin-top: 22px }
+
+.install { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(28px, 6vw, 100px) }
+.install p { margin-top: 10px; max-width: 56ch }
+
+footer { padding: 34px var(--side) 48px; border-top: 1px solid #bec8ac40 }
+footer p + p { margin-top: 8px }
+
+@media (max-width: 860px) {
+  .home header { position: relative }
+  .home header nav { padding: 0; clip-path: none }
+  .hero > picture img { position: static; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 72% 100% }
+  .home .hero > div { min-height: 0; max-width: none; padding: 34px var(--side) 40px }
+  .play, .play .river, .install { grid-template-columns: minmax(0, 1fr) }
+  .play .river img { order: -1 }
+  .rows li { grid-template-columns: minmax(0, 1fr) }
+  .rows .side { text-align: left }
+}
+@media (max-width: 600px) {
+  header { flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 18px; padding-bottom: 12px }
+  nav { justify-content: flex-start }
+  /* One column for each value would be too thin: the name of the row goes above them. */
+  table, tbody, thead, tr { display: block }
+  thead tr, tbody tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px }
+  thead td { display: none }
+  tbody tr { border-bottom: 1px solid #0f1e1a40; padding: 10px 0 }
+  tbody th { grid-column: 1 / -1; color: var(--ink2) }
+  tbody th, tbody td { border: 0; padding: 2px 0 }
+  thead th { font-size: 1.125rem }
+}
