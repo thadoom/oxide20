@@ -10,7 +10,7 @@ This repository holds the installers (under Releases), the site, and the packs: 
 
 You need a GitHub account.
 
-1. Make the pack. In the game: Create. Without the game: fill in the top of [oxide20-run-template.txt](oxide20-run-template.txt) and give the file to an AI.
+1. Make the pack. In the game: Create. Without the game: fill in the top of [oxide20-run-template.txt](oxide20-run-template.txt) and give the file to an AI. For the images: [oxide20-image-template.txt](oxide20-image-template.txt), with [oxide20-style.png](oxide20-style.png) as a sample of the style.
 2. Put it in a folder with the same name as its `id`: `my-pack/pack.json`, and the images in `my-pack/art/`.
 3. Fork this repository, open the folder `packs`, choose Add file, Upload files, and drag your folder there.
 4. Open a pull request. The check takes a few minutes and writes what is wrong, if anything.
@@ -38,7 +38,7 @@ Qui ci sono gli installer (in Releases), il sito e i pacchetti: storie, creature
 
 Ti serve un account GitHub.
 
-1. Fai il pacchetto. Con il gioco: Crea. Senza il gioco: compila l'inizio di [oxide20-run-template.txt](oxide20-run-template.txt) e dai il file a un'IA.
+1. Fai il pacchetto. Con il gioco: Crea. Senza il gioco: compila l'inizio di [oxide20-run-template.txt](oxide20-run-template.txt) e dai il file a un'IA. Per le immagini: [oxide20-image-template.txt](oxide20-image-template.txt), con [oxide20-style.png](oxide20-style.png) come esempio dello stile.
 2. Mettilo in una cartella con lo stesso nome del suo `id`: `my-pack/pack.json`, e le immagini in `my-pack/art/`.
 3. Fai il fork di questo repository, apri la cartella `packs`, scegli Add file, Upload files, e trascina lì la tua cartella.
 4. Apri una pull request. Il controllo dura qualche minuto e scrive cosa non va, se c'è qualcosa.
