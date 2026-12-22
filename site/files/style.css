@@ -23,7 +23,7 @@ nav a:hover { text-decoration: underline }
 
 .hero { position: relative; background: var(--sheet) }
 .hero > picture img { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none }
-.hero > div { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: clamp(470px, 38vw, 660px); padding: 0 var(--side) 60px; max-width: calc(var(--side) + 32vw + 40px) }
+.hero > div { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: clamp(470px, 38vw, 660px); padding: 0 var(--side) 60px; max-width: calc(var(--side) + 32.5vw) }
 .home header { position: absolute; left: 0; right: 0 }
 .home header nav { background: var(--sheet); padding: 0 20px; clip-path: polygon(10px 2px, 100% 0, calc(100% - 6px) 100%, 0 calc(100% - 4px)) }
 .home .hero > div { min-height: clamp(560px, 46vw, 800px); padding-top: 130px }
@@ -62,11 +62,22 @@ col:first-child { width: 20% }
 footer { padding: 34px var(--side) 48px; border-top: 1px solid #bec8ac40 }
 footer p + p { margin-top: 8px }
 
-@media (max-width: 860px) {
+/* A tall column makes the picture wider, and the picture then runs under the words: here the column stays short. */
+@media (min-width: 1280px) and (max-width: 1499px) {
+  .home .hero > div { min-height: 42vw; padding-top: 112px; padding-bottom: 34px }
+  .home h1 { font-size: 2.125rem }
+  .home .hero p { margin-top: 14px; font-size: 1.0625rem }
+  .home .get { margin-top: 22px; font-size: 1.25rem }
+}
+/* Narrower than this the words would end on the shadows: the picture goes above them. */
+@media (max-width: 1279px) {
   .home header { position: relative }
   .home header nav { padding: 0; clip-path: none }
-  .hero > picture img { position: static; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 72% 100% }
+  .hero > picture img { position: static; width: 100%; height: auto; max-height: 46vh; aspect-ratio: 2; object-fit: cover; object-position: 50% 100% }
   .home .hero > div { min-height: 0; max-width: none; padding: 34px var(--side) 40px }
+}
+@media (max-width: 860px) {
+  .hero > picture img { max-height: none; aspect-ratio: 5 / 4; object-position: 72% 100% }
   .play, .play .river, .install { grid-template-columns: minmax(0, 1fr) }
   .play .river img { order: -1 }
   .rows li { grid-template-columns: minmax(0, 1fr) }
