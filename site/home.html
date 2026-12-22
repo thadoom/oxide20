@@ -1,26 +1,77 @@
-<div class="hero">
-<picture><source media="(max-width: 860px)" srcset="${root}files/table-small.webp"><img src="${root}files/table.webp" width="2560" height="1440" alt="$hero_alt" fetchpriority="high"></picture>
-<div>
+<div class="top">
+<div class="scene" role="img" aria-label="$hero_alt"><div class="sky"></div><div class="drawing">
+$pieces
+</div></div>
+<a class="slip tongue" href="${root}$other" hreflang="$other_lang" lang="$other_lang">$other_name</a>
+<header class="menu">
+<a class="logo" href="${root}$home"><img src="${root}files/logo.webp" width="900" height="264" alt="Oxide20"></a>
 <h1>$h1</h1>
-<p>$lead</p>
-$get
-</div>
-</div>
-<section class="paper play">
+<nav class="lines" aria-label="Oxide20">
+<img class="strip" src="${root}files/menu/strip.webp" alt="" width="711" height="267">
+<a href="$setup" class="on" data-who="all">$get</a>
+<a href="#table" data-who="0">$nav_table</a>
+<a href="#cast" data-who="1">$nav_cast</a>
+<a href="#stories" data-who="2">$nav_stories</a>
+<a href="#dice" data-who="3">$nav_dice</a>
+<a href="#create" data-who="4">$nav_create</a>
+</nav>
+<p class="version">$get_small <a href="#$needs_id">$needs_title</a></p>
+</header>
+<section class="table">
+<div class="words" id="table"><h2>$gm_title</h2><p>$gm_text</p></div>
+<div class="compare">
 <img src="${root}files/gm-$lang.webp" width="1600" height="900" alt="$gm_alt" loading="lazy">
-<div><h2>$gm_title</h2><p>$gm_text</p><p>$gm_more</p></div>
-<div class="river"><div><h2>$river_title</h2><p>$river_text</p></div><img src="${root}files/river.webp" width="1270" height="522" alt="$river_alt" loading="lazy"></div>
+<span class="slip left" aria-hidden="true">$gm_label</span>
+<div class="tear"></div>
+<div class="over"><img src="${root}files/player-$lang.webp" width="1600" height="900" alt="$player_alt" loading="lazy"><span class="slip right" aria-hidden="true">$player_label</span></div>
+<input type="range" min="0" max="100" value="62" aria-label="$compare_label">
+</div>
+<p class="under">$gm_more</p>
 </section>
-<section>
+</div>
+
+<div class="edge hang" aria-hidden="true"></div>
+<section class="cast" id="cast">
+<div class="stage" aria-hidden="true">$figures<div class="floor"></div></div>
+<div class="sheet">
+<h2>$cast_title</h2>
+<div class="lines names" role="group" aria-label="$cast_title">
+<img class="strip" src="${root}files/menu/strip.webp" alt="" width="711" height="267">
+$names
+</div>
+<div class="about" aria-live="polite">
+$abouts
+</div>
+</div>
+</section>
+
+<section class="stories" id="stories">
 <h2>$stories_title</h2>
-<ul class="rows">
-<li><h3>$story1</h3><p>$story1_text</p><p class="side small">$story1_long</p></li>
-<li><h3>$story2</h3><p>$story2_text</p><p class="side small">$story2_long</p></li>
-<li><h3>$story3</h3><p>$story3_text</p><p class="side small">$story3_long</p></li>
-</ul>
-<p>$more_packs</p>
+<article><img src="${root}files/place/ordalia.webp" width="1600" height="900" alt="$story1_alt" loading="lazy"><div><h3>$story1</h3><p>$story1_text</p><p class="long">$story1_long</p></div></article>
+<article><img src="${root}files/place/eleven-years.webp" width="1600" height="900" alt="$story2_alt" loading="lazy"><div><h3>$story2</h3><p>$story2_text</p><p class="long">$story2_long</p></div></article>
+<article><img src="${root}files/place/stonedry-vale.webp" width="1600" height="900" alt="$story3_alt" loading="lazy"><div><h3>$story3</h3><p>$story3_text</p><p class="long">$story3_long</p></div></article>
 </section>
-<section class="paper" id="$needs_id">
+
+<div class="edge wall" aria-hidden="true"></div>
+<section class="dice" id="dice">
+<div class="throw"><canvas width="900" height="900" aria-hidden="true"></canvas><p class="result" aria-live="polite"></p></div>
+<div class="words"><h2>$dice_title</h2><p>$dice_text</p><p>$dice_more</p><button class="call" type="button" data-crit="$dice_crit" data-fumble="$dice_fumble">$dice_throw</button></div>
+</section>
+<div class="edge sheet-edge" aria-hidden="true"></div>
+
+<section class="create" id="create">
+<h2>$create_title</h2>
+<p>$create_text</p>
+<ul class="cards">
+<li><span class="print"><img src="${root}files/place/pines.webp" width="800" height="450" alt="" loading="lazy"><img src="${root}files/place/pines-gold.webp" width="800" height="450" alt="" loading="lazy"></span><div><h3>$way1</h3><p>$way1_text</p></div></li>
+<li><span class="print"><img src="${root}files/place/meadow.webp" width="800" height="450" alt="" loading="lazy"><img src="${root}files/place/meadow-gold.webp" width="800" height="450" alt="" loading="lazy"></span><div><h3>$way2</h3><p>$way2_text</p></div></li>
+<li><span class="print"><img src="${root}files/place/ash.webp" width="800" height="450" alt="" loading="lazy"><img src="${root}files/place/ash-gold.webp" width="800" height="450" alt="" loading="lazy"></span><div><h3>$way3</h3><p>$way3_text</p></div></li>
+</ul>
+<p class="more">$more_packs</p>
+</section>
+
+<section class="needs" id="$needs_id">
+<div class="page">
 <h2>$needs_title</h2>
 <table>
 <colgroup><col><col><col></colgroup>
@@ -29,9 +80,18 @@ $get
 $needs
 </tbody>
 </table>
-<p class="small after">$needs_note</p>
+<p class="note">$needs_note</p>
+</div>
 </section>
-<section class="install">
-<div><h2>$install_title</h2><p>$install_text</p><p>$install_warning</p>$sum</div>
-<div><h2>$update_title</h2><p>$update_text</p><p>$remove_text</p></div>
+
+<section class="last">
+<div class="words">
+<h2>$last_title</h2>
+<a class="call" href="$setup">$get_long</a>
+<p>$get_small</p>
+<h3>$install_title</h3><p>$install_warning</p>
+<h3>$update_title</h3><p>$update_text</p>
+$sum
+</div>
+<img src="${root}files/menu/boy.webp" width="482" height="394" alt="" loading="lazy">
 </section>
