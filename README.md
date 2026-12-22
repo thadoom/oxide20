@@ -1,6 +1,8 @@
-# Oxide20 packs
+# Oxide20
 
-Stories, creatures and rules made by players of Oxide20. In the game they are under Create, Library.
+A tabletop role-playing game for a GM and a few players, over the internet. To download it, see pictures and system requirements: **https://thadoom.github.io/oxide20/**
+
+This repository holds the installers (under Releases), the site, and the packs: stories, creatures and rules made by players. In the game they are under Create, Library, and on the site in [the list of packs](https://thadoom.github.io/oxide20/listing/).
 
 [Italiano](#in-italiano)
 
@@ -28,7 +30,9 @@ A pack holds data, not programs. To report one, open an issue.
 
 ## In italiano
 
-Storie, creature e regole fatte dai giocatori di Oxide20. Nel gioco sono in Crea, Libreria.
+Un gioco di ruolo da tavolo per un Master e qualche giocatore, via internet. Per scaricarlo, vedere le immagini e i requisiti: **https://thadoom.github.io/oxide20/it/**
+
+Qui ci sono gli installer (in Releases), il sito e i pacchetti: storie, creature e regole fatte dai giocatori. Nel gioco sono in Crea, Libreria, e sul sito [nell'elenco dei pacchetti](https://thadoom.github.io/oxide20/it/listing/).
 
 ### Aggiungi il tuo pacchetto
 
@@ -64,3 +68,14 @@ cargo build --release -p ordalia-core --bin ordalia-pack --target-dir target/pac
 The first line keeps the name of your user folder out of the program. The result is in `target/pack-public/release`.
 
 Merge with Squash: the author of the first commit in a folder owns its `id`. After a merge the packs are published on GitHub Pages in a few minutes.
+
+The site is made by `tools/site.py` from `site/`; the words are in `site/words.json`. To see it here:
+
+```
+tools/ordalia-pack.exe library packs out/listing
+gh api repos/thadoom/oxide20/releases/latest > release.json
+python tools/site.py out release.json
+python -m http.server --directory out
+```
+
+A new version of the game is published by `installer/release.ps1`, in the repository of the game. The installer must be called `Oxide20-Setup.exe` and the tag `v1.2.3`: the site and the game look for those names.
