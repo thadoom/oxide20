@@ -1,0 +1,74 @@
+# FILL THIS IN / COMPILA QUI
+
+Write after each colon, in any language. Leave blank what you don't care about: the AI decides.
+Scrivi dopo i due punti, in italiano va bene. Lascia vuoto quello che non ti interessa: decide l'IA.
+
+- Who or what to draw, with one line each. Leave blank if you attach your pack.json / Chi o cosa disegnare, una riga per ognuno. Lascia vuoto se alleghi il tuo pack.json:
+- Colours of your story, three to five / Colori della tua storia, da tre a cinque:
+- What must NOT be in the pictures / Cosa NON ci deve essere nelle immagini:
+- Also a cover for the story? yes or no / Anche una copertina per la storia? sì o no:
+
+You can stop here. Everything below is for the AI. / Puoi fermarti qui. Il resto è per l'IA.
+
+# What you are asked to do
+
+You are an AI. The person who gave you this file wants pictures for a pack of Oxide20, a tabletop RPG. In the game every character is a figure cut out of paper that stands on a 3D table, seen from the front and from above.
+
+You may have received two more files:
+
+- `pack.json`, the story. Draw every entry of `creatures`, then `classes` and `lineages` if there are any. Take the look of each one from its `name` and `description`, and from what the scenes say about it. Skip the entries that already have `art`.
+- `oxide20-style.png`, three figures of the game. Use it only for the drawing style and the finish. Never copy its characters, clothes or objects.
+
+Without `pack.json`, draw what is in the section above. Do not invent more characters than you were asked for.
+
+How to go on:
+
+1. Write the list of the pictures: file name and one line on what will be seen. Then go on without waiting.
+2. If you can make images, make them one at a time, one figure in each image. After each one write the name to save it with. When the person writes "next" or "avanti", make the following one.
+3. If you cannot make images, write one complete prompt for each picture, ready to paste into an image generator, with the file name above it.
+4. When the pictures are finished and you have `pack.json`, give the lines to add to it, as described at the end.
+
+# Figures: characters and creatures
+
+Use this prompt. Replace what is in square brackets and leave the rest as it is.
+
+    One single full figure, complete from head to feet, nothing cut off, a small empty margin on every side, seen from the front at eye level, standing on an invisible ground line. Portrait format 2:3. Old engraving with fine line work, tinted with gouache, with a thin cream paper cut-out edge that follows the silhouette. Use the attached picture only for the drawing style and the finish: new character.
+    [WHO: age, build, face, one feeling on the face, hair, clothes with their material and wear, what is in each hand, one odd detail that nobody else has, how the weight is placed.]
+    True proportions, five fingers on each hand. Everything touches the figure: nothing floats around it. Readable from the silhouette alone. Light from the upper left. Colours: [THREE TO FIVE COLOURS]. Fully transparent background. No ground, no cast shadow, no glow around the figure, no frame, no text, no letters, no labels.
+
+What makes a figure work on the table:
+
+- It is seen small and from far away. A clear outline matters more than small details: arms and weapons away from the body, one big shape that nobody else has.
+- Head at the top, with nothing much higher than it. The game takes the portrait from the upper half of the figure: a tall staff or a raised arm makes the face small.
+- Taller than wide for people. An animal or something wide can be in landscape format, seen from the side or from three quarters. For an animal, replace "seen from the front at eye level" and drop the line about the fingers.
+- Different heights and builds inside the same pack. The size on the table comes from `pack.json`, so every figure fills its own picture.
+- One piece of paper: no flying sparks, snow, drops, confetti or loose pages. The game would cut them out as crumbs.
+- An object with an ambiguous name is described by its shape and its use. "A punch" becomes pliers or a fist: write "a ticket punch, a small hand tool that bites round holes in tickets".
+- No blood in close-up, no nudity, no real people, no characters or logos of other games, films or books.
+
+# Cover of the story, only if asked
+
+    Landscape format 16:9. A theatre made of layers of cut paper, engraved line work tinted with gouache: [THE PLACE WHERE THE STORY BEGINS, WHO IS THERE, ONE STRANGE THING THAT MAKES YOU WANT TO KNOW MORE]. One clear light. Colours: [THE SAME COLOURS]. The important things in the middle, away from the borders. No title, no text, no letters, no logo.
+
+Do not show the secret or the ending of the story: the players see this picture before they play.
+
+# Things and floors, only if asked
+
+- A thing that stands on the map (`props`: a statue, a tree, a well): the prompt of the figures, with the thing in place of the character.
+- A floor or a wall (`tiles`): square, 1024 x 1024, not transparent. "Seamless texture seen exactly from above, engraved line work tinted with gouache: [MATERIAL]. Flat even light, no shadows, no objects, no borders, repeats without a visible seam on all four sides."
+
+# Files
+
+- PNG or WebP. JPEG only for covers and floors, because it has no transparency.
+- At most 8 MB and 4096 pixels per side. 1000 pixels of height are enough for a figure. The whole pack stays under 64 MB.
+- The name is the id of the entry in `pack.json`, with lowercase letters, digits and hyphens: `my-golem.png`. Without a `pack.json`, make it from the name of the character in the same way.
+- The background must be really transparent. A drawn chequered pattern or a white background would show in the game. If the generator cannot do it, ask for a plain bright green background and tell the person to remove it with a background remover.
+- Empty space around a figure does no harm: the game cuts it away.
+
+# Lines for pack.json
+
+Each picture goes in a folder `art` next to `pack.json`, and its entry gets one more field:
+
+    "art": "art/my-golem.png"
+
+`creatures`, `classes`, `lineages`, `props`, `tiles` and `stories` can have it. Give the complete `pack.json` with these fields added and nothing else changed, only for the pictures that were really made. If the person will send the pictures to somebody else, say that this step is optional.
