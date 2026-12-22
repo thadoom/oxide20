@@ -1,0 +1,80 @@
+[
+ {
+  "id": "executioner",
+  "w": 339,
+  "h": 760,
+  "name": {
+   "en": "Executioner",
+   "it": "Boia"
+  },
+  "text": {
+   "en": "You pick one person and you do not change your mind. Read the charges, let Gravity pile up, then lift the axe once. A bad choice against a crowd, the worst news in the world for whoever is in charge of it.",
+   "it": "Scegli una persona e non cambi idea. Leggi i capi d'accusa, lasci crescere la Gravità, poi alzi la scure una volta sola. Contro la folla rendi poco; per chi la comanda sei la peggiore delle notizie."
+  }
+ },
+ {
+  "id": "devils-advocate",
+  "w": 414,
+  "h": 760,
+  "name": {
+   "en": "Devil's Advocate",
+   "it": "Avvocato del Diavolo"
+  },
+  "text": {
+   "en": "Somebody has to defend them. You call witnesses nobody summoned, object to other people's swords, and win by being in more places than one body allows. Rhetoric comes back every turn: spend it, it does not keep.",
+   "it": "Qualcuno deve pur difenderli. Chiami testimoni che nessuno ha convocato, fai obiezione alle spade degli altri e vinci perché sei in più posti di quanti ne permetta un corpo solo. La Retorica torna a ogni turno: spendila, non si conserva."
+  }
+ },
+ {
+  "id": "bellringer",
+  "w": 388,
+  "h": 760,
+  "name": {
+   "en": "Bell-ringer",
+   "it": "Campanaro"
+  },
+  "text": {
+   "en": "You keep time for people who have run out of it. Every third turn the hour strikes whether you like it or not, and everything near you gets shoved. Stand in the right place when it happens, or spend the Tolls early and miss it.",
+   "it": "Tieni il tempo per chi non ne ha più. Ogni tre turni batte l'ora, che tu voglia o no, e spazza via tutto quello che hai attorno. Fatti trovare nel posto giusto, oppure spendi prima i Rintocchi e rinuncia al colpo."
+  }
+ },
+ {
+  "id": "forger",
+  "w": 361,
+  "h": 760,
+  "name": {
+   "en": "Forger",
+   "it": "Falsario"
+  },
+  "text": {
+   "en": "You have signed for kings, saints and two of your own death certificates. You make copies of yourself, trade places with them and let people hit the wrong one. The Seals are all there on the first turn; after that you earn each one.",
+   "it": "Hai firmato per re, per santi e su due dei tuoi certificati di morte. Fai copie di te stesso, ti scambi di posto e lasci che colpiscano quella sbagliata. I Sigilli ci sono tutti al primo turno; dopo, ognuno te lo devi guadagnare."
+  }
+ },
+ {
+  "id": "penitent",
+  "w": 348,
+  "h": 760,
+  "name": {
+   "en": "Penitent",
+   "it": "Penitente"
+  },
+  "text": {
+   "en": "You pay for everything in blood, including other people's bills. Your best blows cost hit points, every wound brings Fervor, and under half you are at your most dangerous. The trick is staying there.",
+   "it": "Paghi tutto col sangue, anche i conti degli altri. I colpi migliori costano punti ferita, ogni ferita porta Fervore e sotto la metà fai più paura che mai. Il difficile è restarci."
+  }
+ },
+ {
+  "id": "cartographer",
+  "w": 393,
+  "h": 760,
+  "name": {
+   "en": "Cartographer",
+   "it": "Cartografo"
+  },
+  "text": {
+   "en": "The world is a sheet of paper and you own scissors. You fold it to cross it, tilt it to make people slide, and cut it where they are standing. You earn Folds by walking, so keep moving.",
+   "it": "Il mondo è un foglio e tu hai le forbici. Lo pieghi per attraversarlo, lo inclini per far scivolare la gente, lo tagli dove hanno i piedi. Le Pieghe si guadagnano camminando, quindi non fermarti."
+  }
+ }
+]
