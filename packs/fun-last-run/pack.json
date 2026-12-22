@@ -1,0 +1,1582 @@
+{
+ "format": 1,
+ "id": "fun-last-run",
+ "version": "1.0.0",
+ "author": "Oxide20",
+ "license": "CC0-1.0",
+ "name": {
+  "en": "The Last Run",
+  "it": "L'ultima corsa"
+ },
+ "description": {
+  "en": "A mountain village, a cable car that comes down every night with one person more, and a machine that cannot count to thirteen.",
+  "it": "Un paese di montagna, una funivia che scende ogni notte con una persona in più, e una macchina che non sa contare fino a tredici."
+ },
+ "damage_types": {
+  "fun-frost": {
+   "name": {
+    "en": "Frost",
+    "it": "Gelo"
+   },
+   "color": "#9CC6E8",
+   "icon": "snowflake-2"
+  }
+ },
+ "conditions": {
+  "fun-chilled": {
+   "name": {
+    "en": "Chilled",
+    "it": "Intirizzito"
+   },
+   "description": {
+    "en": "Speed -2. The cold gets in the knees.",
+    "it": "Velocità -2. Il freddo entra nelle ginocchia."
+   },
+   "icon": "snowflake-2",
+   "color": "#9CB4D8",
+   "bad": true,
+   "rounds": 2,
+   "modifiers": [
+    {
+     "to": "speed",
+     "add": -2
+    }
+   ]
+  }
+ },
+ "traits": {
+  "fun-frosted": {
+   "name": {
+    "en": "Frost on the coat",
+    "it": "Brina addosso"
+   },
+   "description": {
+    "en": "Half damage from Frost, double from Fire. At half hit points it pulls its scarf tight: 5 temporary hit points, once.",
+    "it": "Metà danni dal Gelo, doppi dal Fuoco. A metà punti ferita si stringe la sciarpa: 5 punti ferita temporanei, una volta."
+   },
+   "icon": "snowflake-2",
+   "resist": [
+    "fun-frost"
+   ],
+   "vulnerable": [
+    "fire"
+   ],
+   "triggers": [
+    {
+     "on": "damaged",
+     "if": "@hp * 2 <= @maxhp",
+     "limit": "once",
+     "effects": [
+      {
+       "do": "say",
+       "text": {
+        "en": "It pulls the scarf up to its eyes.",
+        "it": "Si tira la sciarpa fin sopra gli occhi."
+       }
+      },
+      {
+       "do": "condition",
+       "id": "grave-goods",
+       "to": "self"
+      }
+     ]
+    }
+   ]
+  },
+  "fun-last-stop": {
+   "name": {
+    "en": "Last stop",
+    "it": "Ultima fermata"
+   },
+   "description": {
+    "en": "At half hit points he backs towards the car ringing for the doors: Hurried for 2 rounds, once.",
+    "it": "A metà punti ferita arretra verso la cabina suonando per le porte: Affrettato per 2 round, una volta."
+   },
+   "icon": "whistle",
+   "triggers": [
+    {
+     "on": "damaged",
+     "if": "@hp * 2 <= @maxhp",
+     "limit": "once",
+     "effects": [
+      {
+       "do": "say",
+       "text": {
+        "en": "Last stop. Everybody off.",
+        "it": "Ultima fermata. Si scende."
+       }
+      },
+      {
+       "do": "condition",
+       "id": "hurried",
+       "to": "self",
+       "rounds": 2
+      }
+     ]
+    }
+   ]
+  },
+  "fun-recount": {
+   "name": {
+    "en": "Recount",
+    "it": "Riconteggio"
+   },
+   "description": {
+    "en": "At half hit points the drum spins: Zeal for 3 rounds (damage +2, defense -1) and two returned come in for 4 rounds, once.",
+    "it": "A metà punti ferita il tamburo gira: Zelo per 3 round (danni +2, difesa -1) ed entrano due rientrati per 4 round, una volta."
+   },
+   "icon": "gears",
+   "triggers": [
+    {
+     "on": "damaged",
+     "if": "@hp * 2 <= @maxhp",
+     "limit": "once",
+     "effects": [
+      {
+       "do": "say",
+       "text": {
+        "en": "Thirteen. No. Twelve. Recount.",
+        "it": "Tredici. No. Dodici. Ricontare."
+       }
+      },
+      {
+       "do": "vfx",
+       "id": "fun-frost-burst",
+       "at": "self"
+      },
+      {
+       "do": "condition",
+       "id": "zeal",
+       "to": "self",
+       "rounds": 3
+      },
+      {
+       "do": "summon",
+       "creature": "fun-returned",
+       "count": 2,
+       "rounds": 4
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "abilities": {
+  "fun-stiff-grip": {
+   "name": {
+    "en": "Stiff grip",
+    "it": "Presa rigida"
+   },
+   "icon": "grab",
+   "ap": 2,
+   "description": {
+    "en": "Attack within 1 cell: 1d8 + Might frost damage. On a hit, Grit save against 12 or Chilled for 2 rounds: speed -2.",
+    "it": "Attacco entro 1 cella: 1d8 + Forza danni da Gelo. Se colpisce, tiro salvezza su Tempra contro 12 o Intirizzito per 2 round: velocità -2."
+   },
+   "target": {
+    "kind": "token",
+    "range": 1,
+    "who": "foe"
+   },
+   "effects": [
+    {
+     "do": "attack",
+     "on_hit": [
+      {
+       "do": "damage",
+       "amount": "1d8 + @power",
+       "type": "fun-frost"
+      },
+      {
+       "do": "save",
+       "stat": "grit",
+       "dc": 12,
+       "on_fail": [
+        {
+         "do": "condition",
+         "id": "fun-chilled",
+         "rounds": 2
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vfx": {
+    "impact": "weight-hit"
+   },
+   "sound": "thud"
+  },
+  "fun-cold-breath": {
+   "name": {
+    "en": "Cold breath",
+    "it": "Fiato gelido"
+   },
+   "icon": "snowflake-2",
+   "ap": 1,
+   "cooldown": 3,
+   "description": {
+    "en": "Foes within 2 cells: Grit save against 12 or 1d6 + Might frost damage and Chilled for 1 round. Half damage on a success.",
+    "it": "Nemici entro 2 celle: tiro salvezza su Tempra contro 12 o 1d6 + Forza danni da Gelo e Intirizziti per 1 round. Metà danni se riesce."
+   },
+   "target": {
+    "kind": "self",
+    "who": "foe",
+    "area": {
+     "shape": "circle",
+     "size": 2
+    }
+   },
+   "effects": [
+    {
+     "do": "save",
+     "stat": "grit",
+     "dc": 12,
+     "on_fail": [
+      {
+       "do": "damage",
+       "amount": "1d6 + @power",
+       "type": "fun-frost"
+      },
+      {
+       "do": "condition",
+       "id": "fun-chilled",
+       "rounds": 1
+      }
+     ],
+     "on_success": [
+      {
+       "do": "damage",
+       "amount": "(1d6 + @power) / 2",
+       "type": "fun-frost"
+      }
+     ]
+    }
+   ],
+   "vfx": {
+    "cast": "fun-frost-burst"
+   },
+   "sound": "fun-frost-hiss"
+  },
+  "fun-punch-ticket": {
+   "name": {
+    "en": "Punch the ticket",
+    "it": "Forare il biglietto"
+   },
+   "icon": "ticket",
+   "ap": 2,
+   "description": {
+    "en": "Attack within 6 cells: 1d8 + Wits blade damage. On a hit the target is In the dock for 1 round.",
+    "it": "Attacco entro 6 celle: 1d8 + Ingegno danni da Lama. Se colpisce, il bersaglio è In banco per 1 round."
+   },
+   "target": {
+    "kind": "token",
+    "range": 6,
+    "who": "foe"
+   },
+   "effects": [
+    {
+     "do": "attack",
+     "on_hit": [
+      {
+       "do": "damage",
+       "amount": "1d8 + @power",
+       "type": "blade"
+      },
+      {
+       "do": "condition",
+       "id": "in-the-dock",
+       "rounds": 1
+      }
+     ]
+    }
+   ],
+   "vfx": {
+    "travel": "stamp-fly",
+    "impact": "stamp-hit"
+   },
+   "sound": "stamp"
+  },
+  "fun-all-aboard": {
+   "name": {
+    "en": "All aboard",
+    "it": "Tutti a bordo"
+   },
+   "icon": "whistle",
+   "ap": 1,
+   "cooldown": 3,
+   "description": {
+    "en": "A foe within 8 cells: Might save against 12 or dragged 3 cells towards him and Shackled for 1 round.",
+    "it": "Un nemico entro 8 celle: tiro salvezza su Forza contro 12 o trascinato di 3 celle verso di lui e In ceppi per 1 round."
+   },
+   "target": {
+    "kind": "token",
+    "range": 8,
+    "who": "foe"
+   },
+   "effects": [
+    {
+     "do": "save",
+     "stat": "might",
+     "dc": 12,
+     "on_fail": [
+      {
+       "do": "push",
+       "cells": -3
+      },
+      {
+       "do": "condition",
+       "id": "shackled",
+       "rounds": 1
+      }
+     ]
+    }
+   ],
+   "vfx": {
+    "cast": "called",
+    "impact": "chain-snap"
+   },
+   "sound": "chain"
+  },
+  "fun-turnstile-sweep": {
+   "name": {
+    "en": "Turnstile",
+    "it": "Il tornello"
+   },
+   "icon": "turnstile",
+   "ap": 2,
+   "description": {
+    "en": "Foes within 2 cells: Might save against 13 or 1d8 + Might weight damage and pushed 2 cells. Half damage on a success.",
+    "it": "Nemici entro 2 celle: tiro salvezza su Forza contro 13 o 1d8 + Forza danni da Peso e spinti di 2 celle. Metà danni se riesce."
+   },
+   "target": {
+    "kind": "self",
+    "who": "foe",
+    "area": {
+     "shape": "circle",
+     "size": 2
+    }
+   },
+   "effects": [
+    {
+     "do": "save",
+     "stat": "might",
+     "dc": 13,
+     "on_fail": [
+      {
+       "do": "damage",
+       "amount": "1d8 + @power",
+       "type": "weight"
+      },
+      {
+       "do": "push",
+       "cells": 2
+      }
+     ],
+     "on_success": [
+      {
+       "do": "damage",
+       "amount": "(1d8 + @power) / 2",
+       "type": "weight"
+      }
+     ]
+    }
+   ],
+   "vfx": {
+    "cast": "chain-sweep"
+   },
+   "sound": "chain"
+  },
+  "fun-call-next": {
+   "name": {
+    "en": "Next, please",
+    "it": "Il prossimo"
+   },
+   "icon": "queue",
+   "ap": 1,
+   "cooldown": 4,
+   "description": {
+    "en": "A returned passenger appears within 6 cells for 4 rounds.",
+    "it": "Un rientrato compare entro 6 celle per 4 round."
+   },
+   "target": {
+    "kind": "point",
+    "range": 6,
+    "who": "any"
+   },
+   "on_cast": [
+    {
+     "do": "summon",
+     "creature": "fun-returned",
+     "count": 1,
+     "rounds": 4
+    }
+   ],
+   "vfx": {
+    "cast": "summon-echo"
+   },
+   "sound": "name-called"
+  },
+  "fun-red-lamp": {
+   "name": {
+    "en": "The red lamp",
+    "it": "La lampada rossa"
+   },
+   "icon": "lantern",
+   "ap": 2,
+   "description": {
+    "en": "A foe within 8 cells: Instinct save against 13 or 1d6 + Might fire damage and In the dock for 2 rounds.",
+    "it": "Un nemico entro 8 celle: tiro salvezza su Istinto contro 13 o 1d6 + Forza danni da Fuoco e In banco per 2 round."
+   },
+   "target": {
+    "kind": "token",
+    "range": 8,
+    "who": "foe"
+   },
+   "effects": [
+    {
+     "do": "save",
+     "stat": "instinct",
+     "dc": 13,
+     "on_fail": [
+      {
+       "do": "damage",
+       "amount": "1d6 + @power",
+       "type": "fire"
+      },
+      {
+       "do": "condition",
+       "id": "in-the-dock",
+       "rounds": 2
+      }
+     ]
+    }
+   ],
+   "vfx": {
+    "impact": "spotlight"
+   },
+   "sound": "bell-alarm"
+  },
+  "fun-wrench-blow": {
+   "name": {
+    "en": "Wrench",
+    "it": "Chiave inglese"
+   },
+   "icon": "spanner",
+   "ap": 2,
+   "description": {
+    "en": "Melee attack: 1d6 + Wits weight damage.",
+    "it": "Attacco in mischia: 1d6 + Ingegno danni da Peso."
+   },
+   "target": {
+    "kind": "token",
+    "range": 1,
+    "who": "foe"
+   },
+   "effects": [
+    {
+     "do": "attack",
+     "on_hit": [
+      {
+       "do": "damage",
+       "amount": "1d6 + @power",
+       "type": "weight"
+      }
+     ]
+    }
+   ],
+   "vfx": {
+    "impact": "weight-hit"
+   },
+   "sound": "thud"
+  }
+ },
+ "items": {
+  "fun-ticket-13": {
+   "name": {
+    "en": "Ticket No. 13",
+    "it": "Biglietto n. 13"
+   },
+   "icon": "ticket",
+   "kind": "story",
+   "description": {
+    "en": "A cardboard ticket for the last run, punched, with the number written by hand: a nine-year-old's 3, a 1 that leans. Nobody printed it.",
+    "it": "Un biglietto di cartone per l'ultima corsa, forato, con il numero scritto a mano: un 3 da bambino di nove anni, un 1 che pende. Nessuno l'ha stampato."
+   }
+  },
+  "fun-true-page": {
+   "name": {
+    "en": "The true page 12",
+    "it": "La vera pagina 12"
+   },
+   "icon": "scroll-unfurled",
+   "kind": "story",
+   "description": {
+    "en": "Thirteen names in a clerk's hand. The last one is crossed out in another ink, and written again underneath. Signed B. Calvi, with a date eleven years old.",
+    "it": "Tredici nomi in grafia da impiegato. L'ultimo è cancellato con un altro inchiostro e riscritto sotto. Firmato B. Calvi, con una data di undici anni fa."
+   }
+  },
+  "fun-ottavios-cap": {
+   "name": {
+    "en": "Ottavio's cap",
+    "it": "Il berretto di Ottavio"
+   },
+   "icon": "cap",
+   "kind": "story",
+   "description": {
+    "en": "A railwayman's cap, brushed that morning. Inside the band, in pencil: the name, and under it a small drawing of a bird.",
+    "it": "Un berretto da ferroviere, spazzolato questa mattina. Dentro la fascia, a matita: il nome, e sotto un uccellino disegnato piccolo."
+   }
+  }
+ },
+ "creatures": {
+  "fun-returned": {
+   "name": {
+    "en": "Returned passenger",
+    "it": "Rientrato"
+   },
+   "level": 2,
+   "hp": 30,
+   "defense": 13,
+   "power": "might",
+   "stats": {
+    "might": 4,
+    "agility": -1,
+    "grit": 3,
+    "instinct": 0,
+    "presence": 0,
+    "wits": 0
+   },
+   "abilities": [
+    "fun-stiff-grip",
+    "fun-cold-breath"
+   ],
+   "description": {
+    "en": "Someone who came down in the car. A good coat, a ticket held out in front, a frost beard. It wants to sit down and nobody has told it where.",
+    "it": "Uno che è sceso con la cabina. Un bel cappotto, il biglietto tenuto davanti, la barba di brina. Vuole sedersi e nessuno gli ha detto dove."
+   },
+   "color": "#9CB4D8",
+   "icon": "frozen-body",
+   "size": 1,
+   "speed": 6,
+   "vision": 3,
+   "traits": [
+    "fun-frosted"
+   ]
+  },
+  "fun-conductor": {
+   "name": {
+    "en": "Gaspare, the conductor",
+    "it": "Gaspare, il bigliettaio"
+   },
+   "level": 3,
+   "hp": 52,
+   "defense": 14,
+   "power": "wits",
+   "stats": {
+    "wits": 4,
+    "presence": 3,
+    "grit": 2,
+    "agility": 1,
+    "instinct": 1,
+    "might": 0
+   },
+   "abilities": [
+    "fun-punch-ticket",
+    "fun-all-aboard"
+   ],
+   "description": {
+    "en": "A tall man in a railway cap and a coat with brass buttons. The punch in his hand has been used so often the handle is dented. He is polite until the number is wrong.",
+    "it": "Un uomo alto con il berretto da ferroviere e il cappotto dai bottoni d'ottone. La pinza che ha in mano è stata usata tanto che il manico è ammaccato. È educato finché il numero non torna."
+   },
+   "color": "#B8863E",
+   "icon": "ticket",
+   "size": 1,
+   "speed": 6,
+   "vision": 3,
+   "traits": [
+    "fun-last-stop"
+   ]
+  },
+  "fun-counter": {
+   "name": {
+    "en": "The Counter",
+    "it": "Il Contapersone"
+   },
+   "level": 3,
+   "hp": 80,
+   "defense": 14,
+   "power": "might",
+   "stats": {
+    "might": 4,
+    "grit": 4,
+    "wits": 0,
+    "agility": -2,
+    "instinct": 1,
+    "presence": 2
+   },
+   "abilities": [
+    "fun-turnstile-sweep",
+    "fun-call-next",
+    "fun-red-lamp"
+   ],
+   "description": {
+    "en": "A brass turnstile with a drum of numbers for a head. It counts whoever passes the gate to the car. It has never learned to count thirteen.",
+    "it": "Una porta girevole d'ottone con un tamburo di numeri al posto della testa. Conta chi passa dal cancello della cabina. Non ha mai imparato a contare fino a tredici."
+   },
+   "color": "#C9A44C",
+   "icon": "turnstile",
+   "size": 3,
+   "speed": 3,
+   "vision": 8,
+   "traits": [
+    "cast-iron",
+    "fun-recount"
+   ],
+   "ap": 4,
+   "boss": true
+  },
+  "fun-berta": {
+   "name": {
+    "en": "Berta Calvi, the mayor",
+    "it": "Berta Calvi, la sindaca"
+   },
+   "level": 1,
+   "hp": 20,
+   "defense": 11,
+   "power": "presence",
+   "stats": {
+    "presence": 3,
+    "wits": 2,
+    "grit": 0,
+    "agility": 0,
+    "instinct": 0,
+    "might": -1
+   },
+   "abilities": [
+    "guard"
+   ],
+   "description": {
+    "en": "Sixty, straight-backed, a black coat she wears in every season. She talks like someone reading a bill out loud.",
+    "it": "Sessant'anni, schiena dritta, un cappotto nero che porta in ogni stagione. Parla come se leggesse una fattura ad alta voce."
+   },
+   "color": "#4A3A44",
+   "icon": "judge-head",
+   "size": 1,
+   "speed": 6,
+   "vision": 3
+  },
+  "fun-aldo": {
+   "name": {
+    "en": "Aldo Fenoglio, the baker",
+    "it": "Aldo Fenoglio, il fornaio"
+   },
+   "level": 1,
+   "hp": 24,
+   "defense": 10,
+   "power": "grit",
+   "stats": {
+    "grit": 3,
+    "might": 2,
+    "wits": 0,
+    "agility": 0,
+    "instinct": 0,
+    "presence": 1
+   },
+   "abilities": [
+    "guard"
+   ],
+   "description": {
+    "en": "The twelfth to come down. A wide man in a flour-coloured coat who has not blinked since last night. His frost does not bite: he is ashamed of it.",
+    "it": "Il dodicesimo a scendere. Un uomo largo con un cappotto color farina, che non sbatte le palpebre da ieri notte. Il suo gelo non morde: se ne vergogna."
+   },
+   "color": "#C9C2B0",
+   "icon": "bread",
+   "size": 1,
+   "speed": 6,
+   "vision": 3,
+   "traits": [
+    "fun-frosted"
+   ]
+  },
+  "fun-ines": {
+   "name": {
+    "en": "Ines Brandi, the keeper",
+    "it": "Ines Brandi, la guardiana"
+   },
+   "level": 2,
+   "hp": 30,
+   "defense": 12,
+   "power": "wits",
+   "stats": {
+    "wits": 3,
+    "grit": 2,
+    "might": 1,
+    "agility": 0,
+    "instinct": 1,
+    "presence": 1
+   },
+   "abilities": [
+    "fun-wrench-blow",
+    "guard"
+   ],
+   "description": {
+    "en": "Small, grey, with a wrench in her apron pocket and her husband's cap beside her at the desk. She has not slept since the line came back on.",
+    "it": "Piccola, grigia, con una chiave inglese nella tasca del grembiule e il berretto del marito sul tavolo. Non dorme da quando la linea è tornata accesa."
+   },
+   "color": "#6A6A78",
+   "icon": "spanner",
+   "size": 1,
+   "speed": 6,
+   "vision": 3
+  },
+  "fun-nino": {
+   "name": {
+    "en": "Nino",
+    "it": "Nino"
+   },
+   "level": 1,
+   "hp": 8,
+   "defense": 11,
+   "power": "agility",
+   "stats": {
+    "agility": 2,
+    "instinct": 2,
+    "wits": 1,
+    "grit": 0,
+    "might": -2,
+    "presence": 0
+   },
+   "abilities": [
+    "hide"
+   ],
+   "description": {
+    "en": "Nine years old, one red boot, a wax pencil in his fist. He has been waiting at the top for eleven years for somebody to count him.",
+    "it": "Nove anni, uno stivale rosso, una matita a cera stretta nel pugno. Aspetta in cima da undici anni che qualcuno lo conti."
+   },
+   "color": "#B3261E",
+   "icon": "child",
+   "size": 1,
+   "speed": 6,
+   "vision": 3
+  }
+ },
+ "props": {
+  "fun-bell-pull": {
+   "name": {
+    "en": "Bell rope",
+    "it": "Corda della campanella"
+   },
+   "color": "#C9A44C",
+   "icon": "bell-rope",
+   "blocks_move": false
+  },
+  "fun-main-switch": {
+   "name": {
+    "en": "Main switch",
+    "it": "Interruttore generale"
+   },
+   "color": "#6A6A78",
+   "icon": "lever",
+   "blocks_move": true
+  }
+ },
+ "maps": {
+  "fun-valcorta": {
+   "name": {
+    "en": "Valcorta",
+    "it": "Valcorta"
+   },
+   "grid": [
+    "################################",
+    "##wwwww################wwwwwww##",
+    "##wMwqw################wbwAwbw##",
+    "##wwwww#.............##wwwwwww##",
+    "##wwwww#......k......##wwwwwww##",
+    "####+###.............###+###+###",
+    "#..............................#",
+    "#P.............................#",
+    "#PP............................#",
+    "#PP...........k................#",
+    "#..............................#",
+    "######.......########+######+###",
+    "##...............##wwwwwwwwwwww#",
+    "##ssss...........##wwwwwwlwwwww#",
+    "##ssss...W.......##wwwwwwwwwww>#",
+    "##ssss...........##wwwwwwwwwwww#",
+    "##ssss...........##wwwwwwwwwwww#",
+    "################################"
+   ],
+   "legend": {
+    ".": {
+     "tile": "cobbles"
+    },
+    "w": {
+     "tile": "floor-wood"
+    },
+    "s": {
+     "tile": "snow"
+    },
+    "P": {
+     "start": true,
+     "tile": "cobbles"
+    },
+    "M": {
+     "creature": "fun-berta",
+     "tile": "floor-wood"
+    },
+    "A": {
+     "creature": "fun-aldo",
+     "tile": "floor-wood"
+    },
+    "b": {
+     "tile": "bench"
+    },
+    "q": {
+     "prop": "book-pile",
+     "tile": "floor-wood"
+    },
+    "k": {
+     "prop": "brazier",
+     "tile": "cobbles"
+    },
+    "l": {
+     "prop": "brazier",
+     "tile": "floor-wood"
+    },
+    "W": {
+     "prop": "well",
+     "tile": "cobbles"
+    },
+    ">": {
+     "tile": "floor-wood",
+     "to": "fun-pylon"
+    }
+   },
+   "notes": [
+    {
+     "x": 2,
+     "y": 1,
+     "text": {
+      "en": "Mayor's hall, drawer under the window: the true page 12 of the register, thirteen names, signed B. Calvi. Perception 13 to find it; Berta hands it over if she is persuaded.",
+      "it": "Municipio, cassetto sotto la finestra: la vera pagina 12 del registro, tredici nomi, firmata B. Calvi. Occhio 13 per trovarla; Berta la consegna se la convincono."
+     }
+    },
+    {
+     "x": 26,
+     "y": 2,
+     "text": {
+      "en": "Aldo, sitting still. He holds Ticket No. 13 in his left hand without knowing whose it is. Give it to whoever asks him nicely.",
+      "it": "Aldo, seduto fermo. Tiene in mano sinistra il Biglietto n. 13 senza sapere di chi sia. Daglielo se glielo chiedono con garbo."
+     }
+    },
+    {
+     "x": 20,
+     "y": 13,
+     "text": {
+      "en": "Ticket box: twelve punched stubs and a wax-pencil drawing of a cable car with a very small figure under a seat.",
+      "it": "Cassetta dei biglietti: dodici matrici forate e un disegno a pastello di una cabina, con una figurina piccolissima sotto un sedile."
+     }
+    },
+    {
+     "x": 29,
+     "y": 14,
+     "text": {
+      "en": "The gate to the car. It opens by itself at 22:30.",
+      "it": "Il cancello della cabina. Si apre da solo alle 22:30."
+     }
+    }
+   ],
+   "atmosphere": {
+    "color": "#F2C48A",
+    "fog": 0.3,
+    "fog_color": "#2A2230",
+    "light": 0.45,
+    "music": "quiet"
+   }
+  },
+  "fun-pylon": {
+   "name": {
+    "en": "Pylon 7",
+    "it": "Pilone 7"
+   },
+   "grid": [
+    "vvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvv==========vvvvvv",
+    "vvvvvv=vvvvvvvv=vvvvvv",
+    "vwwwwwwwwkwwwwwwwwwwwv",
+    "vwwwwwwbwwwwwbwrwwwwwv",
+    "vwPwwwwwwwbwwwwwwCwwwv",
+    "v<PPwwwwwwwwwwwwwwww>v",
+    "vwPPwwwwwwbwiiwwwwwwwv",
+    "vwwwwwwbwwwwiiwwrkwwwv",
+    "vwwwwwwwwwwwwwwwwwwwwv",
+    "vvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvv"
+   ],
+   "legend": {
+    "w": {
+     "tile": "floor-wood"
+    },
+    "v": {
+     "tile": "void"
+    },
+    "=": {
+     "tile": "bridge"
+    },
+    "<": {
+     "tile": "floor-wood",
+     "to": "fun-valcorta"
+    },
+    ">": {
+     "tile": "floor-wood",
+     "to": "fun-top"
+    },
+    "P": {
+     "start": true,
+     "tile": "floor-wood"
+    },
+    "b": {
+     "tile": "bench"
+    },
+    "k": {
+     "prop": "brazier",
+     "tile": "floor-wood"
+    },
+    "i": {
+     "tile": "ice"
+    },
+    "C": {
+     "creature": "fun-conductor",
+     "tile": "floor-wood"
+    },
+    "r": {
+     "creature": "fun-returned",
+     "tile": "floor-wood"
+    }
+   },
+   "notes": [
+    {
+     "x": 10,
+     "y": 5,
+     "text": {
+      "en": "The benches are scratched in rows of thirteen. The thirteenth tally is smaller than the others, like a child did it.",
+      "it": "Le panche sono graffiate a file di tredici. Il tredicesimo segno è più piccolo degli altri, come fatto da un bambino."
+     }
+    },
+    {
+     "x": 18,
+     "y": 3,
+     "text": {
+      "en": "Breaker box. The tag in chalk: B.C. 23:41. Mechanisms 13 to hold the second car at the platform.",
+      "it": "Quadro elettrico. L'etichetta a gesso: B.C. 23:41. Meccanismi 13 per fermare la seconda cabina al marciapiede."
+     }
+    },
+    {
+     "x": 9,
+     "y": 3,
+     "text": {
+      "en": "Brazier: whoever tips it sets fire to the planks for 1 round. The returned are vulnerable to fire.",
+      "it": "Braciere: chi lo rovescia dà fuoco alle assi per 1 round. I rientrati sono vulnerabili al fuoco."
+     }
+    },
+    {
+     "x": 10,
+     "y": 1,
+     "text": {
+      "en": "The north bridge is a second way round the line. The returned follow in single file.",
+      "it": "Il ponte a nord è una seconda strada per girare intorno alla fila. I rientrati lo seguono in fila indiana."
+     }
+    }
+   ],
+   "atmosphere": {
+    "color": "#9CB4D8",
+    "fog": 0.4,
+    "fog_color": "#0E1218",
+    "light": 0.3,
+    "music": "tense"
+   }
+  },
+  "fun-top": {
+   "name": {
+    "en": "The top station",
+    "it": "La stazione a monte"
+   },
+   "grid": [
+    "##############################",
+    "#wwwwwwwwwwwwwwww#wwwwwwwwwww#",
+    "#wwwwwwwwwwwwwwww#wwqwwwwwqww#",
+    "#wwwwwwwwwwwwwwww#wwwwwwwwwww#",
+    "#wwwwwwwwIwwwwwww+wwwwwwwwwww#",
+    "#wwwwwwwwwwwwwwww#wwwwkwwwwww#",
+    "#wwwwwwwwwwwwwwww#wwwwwwwwqww#",
+    "#wwwwwkwwwwwwwwww#wwwwwwwwwww#",
+    "#wwwwwwwwwwwwwwww######+######",
+    "#wwwwwwwwwwwwwwww#wwwwwwwwwww#",
+    "#wwwwwwwwwcwwwwww#wwwwwwwwwww#",
+    "#wPwwwwwwwwwwwwww+wwwwwwwwwww#",
+    "#<PPwwwwwwwwwbNbw#wwwwwwwwww>#",
+    "#wPPwwwwwwwwwwwww#wwwwwwwwwww#",
+    "#wwwwwwwwwwwwwwww#wwwwwwwwwww#",
+    "##############################"
+   ],
+   "legend": {
+    "w": {
+     "tile": "floor-wood"
+    },
+    "<": {
+     "tile": "floor-wood",
+     "to": "fun-pylon"
+    },
+    ">": {
+     "tile": "floor-wood",
+     "to": "fun-drive"
+    },
+    "P": {
+     "start": true,
+     "tile": "floor-wood"
+    },
+    "I": {
+     "creature": "fun-ines",
+     "tile": "floor-wood"
+    },
+    "N": {
+     "creature": "fun-nino",
+     "tile": "floor-wood"
+    },
+    "b": {
+     "tile": "bench"
+    },
+    "q": {
+     "prop": "book-pile",
+     "tile": "floor-wood"
+    },
+    "k": {
+     "prop": "brazier",
+     "tile": "floor-wood"
+    },
+    "c": {
+     "prop": "candelabrum",
+     "tile": "floor-wood"
+    }
+   },
+   "notes": [
+    {
+     "x": 25,
+     "y": 3,
+     "text": {
+      "en": "The keeper's desk. The ledger lists the twelve who came down, a line each, with the date. Archivi 13: the dates match the twelve nights, and the gaps in the boarding numbers show where No. 13 belongs.",
+      "it": "La scrivania della guardiana. Il registro elenca i dodici scesi, una riga l'uno, con la data. Archivi 13: le date coincidono con le dodici notti, e i buchi nei numeri d'imbarco mostrano dove va il 13."
+     }
+    },
+    {
+     "x": 8,
+     "y": 11,
+     "text": {
+      "en": "The board with thirteen hooks. Twelve coats, all frozen stiff. The thirteenth hook has a very small mitten hanging on it.",
+      "it": "La tavola con tredici ganci. Dodici cappotti, duri di gelo. Al tredicesimo gancio è appesa una muffola piccolissima."
+     }
+    },
+    {
+     "x": 12,
+     "y": 12,
+     "text": {
+      "en": "Nino hides here. He talks if nobody stands over him.",
+      "it": "Nino si nasconde qui. Parla se nessuno gli sta sopra."
+     }
+    },
+    {
+     "x": 23,
+     "y": 8,
+     "text": {
+      "en": "The door to the storeroom. Ottavio's cap can be put back on the hook: Ines stops to watch.",
+      "it": "La porta del magazzino. Il berretto di Ottavio si può rimettere sul gancio: Ines si ferma a guardare."
+     }
+    }
+   ],
+   "atmosphere": {
+    "color": "#E8C79A",
+    "fog": 0.3,
+    "fog_color": "#241C18",
+    "light": 0.4,
+    "music": "sorrow"
+   }
+  },
+  "fun-drive": {
+   "name": {
+    "en": "The drive room",
+    "it": "La sala dell'argano"
+   },
+   "grid": [
+    "######################",
+    "#wwwwwwwwwwwwwwwwwwww#",
+    "#wwkwwwwwwwwwwRwwiiwB#",
+    "#wwwwwwwwvvvvwwwwwwww#",
+    "#wwwwwbwwvvvvwwwwwwww#",
+    "#wPwwwwww====wwwwwwww#",
+    "#<PPwwwwwvvvvwwwKwwww#",
+    "#wPPwwwwwvvvvwwwwwwww#",
+    "#wwwwwbww====wwwwwwww#",
+    "#wwwwbwwwvvvvwwwwwwww#",
+    "#wwwwwwwwvvvvwwwwwwww#",
+    "#wwkwwwwwwwwwwRwwwwwT#",
+    "#wwwwwwwwwwwwwwwwwwww#",
+    "######################"
+   ],
+   "legend": {
+    "w": {
+     "tile": "floor-wood"
+    },
+    "v": {
+     "tile": "void"
+    },
+    "=": {
+     "tile": "bridge"
+    },
+    "<": {
+     "tile": "floor-wood",
+     "to": "fun-top"
+    },
+    "P": {
+     "start": true,
+     "tile": "floor-wood"
+    },
+    "K": {
+     "creature": "fun-counter",
+     "tile": "platform"
+    },
+    "R": {
+     "creature": "fun-returned",
+     "hidden": true,
+     "tile": "floor-wood"
+    },
+    "b": {
+     "tile": "bench"
+    },
+    "k": {
+     "prop": "brazier",
+     "tile": "floor-wood"
+    },
+    "B": {
+     "prop": "fun-bell-pull",
+     "tile": "floor-wood"
+    },
+    "T": {
+     "prop": "fun-main-switch",
+     "tile": "floor-wood"
+    },
+    "i": {
+     "tile": "ice"
+    }
+   },
+   "notes": [
+    {
+     "x": 16,
+     "y": 4,
+     "text": {
+      "en": "The reader slot under the drum of the Counter. The true page 12 goes in here: the drum turns to 13 and the Counter halts. No roll, but crossing the room under the red lamp is Agility 13 or 1d6 fire.",
+      "it": "La feritoia di lettura sotto il tamburo del Contapersone. La vera pagina 12 va qui: il tamburo gira su 13 e il Contapersone si ferma. Nessun tiro, ma attraversare la sala sotto la lampada rossa è Agilità 13 o 1d6 di fuoco."
+     }
+    },
+    {
+     "x": 20,
+     "y": 2,
+     "text": {
+      "en": "The brass bell rope. Pulled after the count is true, the last run is over.",
+      "it": "La corda della campanella d'ottone. Tirata a conteggio giusto, l'ultima corsa è finita."
+     }
+    },
+    {
+     "x": 20,
+     "y": 11,
+     "text": {
+      "en": "The main switch, sealed. Pulling it cuts the line.",
+      "it": "L'interruttore generale, sigillato. Tirarlo toglie la corrente alla linea."
+     }
+    },
+    {
+     "x": 14,
+     "y": 2,
+     "text": {
+      "en": "Two returned wait in the alcoves, hidden. Reveal them when the Counter calls the next.",
+      "it": "Due rientrati aspettano nelle nicchie, nascosti. Falli apparire quando il Contapersone chiama il prossimo."
+     }
+    }
+   ],
+   "atmosphere": {
+    "color": "#C8D4E8",
+    "fog": 0.35,
+    "fog_color": "#0E1218",
+    "light": 0.35,
+    "music": "boss"
+   }
+  }
+ },
+ "events": {
+  "fun-frost-wave": {
+   "name": {
+    "en": "Frost wave",
+    "it": "Ondata di gelo"
+   },
+   "icon": "snowflake-2",
+   "doom": 1,
+   "description": {
+    "en": "The whole map: Grit save against 12 or Chilled for 2 rounds.",
+    "it": "Tutta la mappa: tiro salvezza su Tempra contro 12 o Intirizziti per 2 round."
+   },
+   "narration": {
+    "en": "Every breath turns white at once, as if somebody left a door open on January.",
+    "it": "Ogni fiato diventa bianco insieme, come se qualcuno avesse lasciato aperta una porta su gennaio."
+   },
+   "target": {
+    "kind": "self"
+   },
+   "effects": [
+    {
+     "do": "save",
+     "stat": "grit",
+     "dc": 12,
+     "on_fail": [
+      {
+       "do": "condition",
+       "id": "fun-chilled",
+       "rounds": 2
+      }
+     ]
+    }
+   ],
+   "vfx": "fun-frost-burst",
+   "sound": "fun-frost-hiss"
+  },
+  "fun-car-passes": {
+   "name": {
+    "en": "The other car",
+    "it": "L'altra cabina"
+   },
+   "icon": "cable-car",
+   "doom": 1,
+   "description": {
+    "en": "At a point, radius 2: the floor turns to ice for good. Agility save against 12 or pushed 2 cells.",
+    "it": "In un punto, raggio 2: il pavimento diventa ghiaccio per sempre. Tiro salvezza su Agilità contro 12 o spinti di 2 celle."
+   },
+   "narration": {
+    "en": "The second car slides past the platform with every lamp on and every seat full. Nobody inside turns their head.",
+    "it": "La seconda cabina scivola oltre la piattaforma con tutte le lampade accese e tutti i posti pieni. Dentro nessuno gira la testa."
+   },
+   "target": {
+    "kind": "point",
+    "range": 40,
+    "who": "any",
+    "area": {
+     "shape": "circle",
+     "size": 2
+    }
+   },
+   "on_cast": [
+    {
+     "do": "terrain",
+     "tile": "ice",
+     "radius": 2
+    }
+   ],
+   "effects": [
+    {
+     "do": "save",
+     "stat": "agility",
+     "dc": 12,
+     "on_fail": [
+      {
+       "do": "push",
+       "cells": 2
+      }
+     ]
+    }
+   ],
+   "vfx": "fun-car-lights",
+   "sound": "fun-cable-creak"
+  },
+  "fun-lights-out": {
+   "name": {
+    "en": "Lights out",
+    "it": "Luci spente"
+   },
+   "icon": "candle-light",
+   "doom": 1,
+   "rounds": 3,
+   "description": {
+    "en": "Every light goes out for 3 rounds. Everyone is Blindfolded for 1 round.",
+    "it": "Tutte le luci si spengono per 3 round. Tutti sono Bendati per 1 round."
+   },
+   "narration": {
+    "en": "One click, and every lamp in the building is out. Somewhere far down, a bell counts.",
+    "it": "Uno scatto, e ogni lampada dell'edificio è spenta. Da qualche parte in basso, una campana conta."
+   },
+   "target": {
+    "kind": "self"
+   },
+   "atmosphere": {
+    "light": 0.1,
+    "fog": 0.45,
+    "music": "tense",
+    "color": "#7A8AA8"
+   },
+   "effects": [
+    {
+     "do": "condition",
+     "id": "blindfolded",
+     "rounds": 1
+    }
+   ],
+   "vfx": "fun-lamps-out",
+   "sound": "drone"
+  }
+ },
+ "stories": {
+  "fun-last-run": {
+   "name": {
+    "en": "The Last Run",
+    "it": "L'ultima corsa"
+   },
+   "description": {
+    "en": "Every night at midnight the cable car of Valcorta goes up empty and comes down with one person more. Twelve have come already, polite and frozen, with a ticket in hand. Tonight is the thirteenth, and the old counting machine at the top only knows how to count to twelve. Four scenes, one evening, heroes of level 2, about three hours.",
+    "it": "Ogni notte a mezzanotte la funivia di Valcorta sale vuota e scende con una persona in più. Ne sono già arrivati dodici, educati e gelati, col biglietto in mano. Stanotte è il tredicesimo, e la vecchia macchina contapersone in cima sa contare solo fino a dodici. Quattro scene, una serata, personaggi di livello 2, circa tre ore."
+   },
+   "scenes": [
+    {
+     "name": {
+      "en": "The town that counts",
+      "it": "Il paese che conta"
+     },
+     "map": "fun-valcorta",
+     "creatures": [
+      "fun-berta",
+      "fun-aldo"
+     ],
+     "events": [
+      "fun-frost-wave"
+     ],
+     "read_aloud": {
+      "en": "Valcorta, at dusk. The road ends in a square, and the square ends in a cable car station with its lamp lit. The cabin hangs at the platform, closed, with frost on the inside of the glass. It is July.\n\nNobody is outside. Every shutter is closed except one. At the café a man in a good coat sits with his hands flat on the table. He has not touched his cup. His collar is white.\n\nOn the station door a card is pinned. Last run at midnight. Ring if you wish to speak to the keeper.\n\nSomewhere above you, a long way up, a bell rings once. Then a window of the town hall opens, and a woman looks down at you and does not say hello.",
+      "it": "Valcorta, al tramonto. La strada finisce in una piazza, e la piazza finisce nella stazione della funivia, con la lampada accesa. La cabina è ferma al marciapiede, chiusa, col ghiaccio dentro i vetri. È luglio.\n\nFuori non c'è nessuno. Le imposte sono tutte chiuse tranne una. Al caffè un uomo con un bel cappotto sta seduto con le mani piatte sul tavolo. Non ha toccato la tazza. Il colletto è bianco di brina.\n\nSulla porta della stazione hanno appuntato un cartoncino. Ultima corsa a mezzanotte. Suonare se si vuole parlare con la guardiana.\n\nDa qualche parte in alto, lontano, una campana suona una volta sola. Poi si apre una finestra del municipio, e una donna vi guarda dall'alto e non saluta."
+     },
+     "notes": {
+      "en": "THE WHOLE TRUTH. Eleven winters ago the last run of the cable car Cecilia stopped at pylon 7 in a storm, with thirteen aboard: twelve tickets and Nino, nine, hiding under a seat. Berta Calvi, now mayor and then chair of the cable company, had the power cut so lightning would not burn the new motor, bought on credit. All thirteen froze. She wrote twelve in the register and tore out the true page. Twelve nights ago Ines Brandi, the keeper, switched the line back on to bring her husband home. Every midnight the car goes up empty and comes down with one of them. Tonight the thirteenth is due, and the old counting machine in the drive room knows only twelve: to make the count right, it will take one of the living.\n\nWHAT IS GOING ON. Dusk. Twelve returned have come down, one a night, polite, stiff, with a ticket in hand and frost on the collar. The house where one of them sits stays cold. Nobody says why. The car's gate opens by itself at 22:30.\n\nWHO WANTS WHAT. Berta, sixty, in the town hall, wants the register shut: \"The dead are counted. Do not count them again.\" Aldo Fenoglio, baker, came down last night and wants his oven lit and to be told the date: \"We were thirteen. Nobody believes the thirteenth.\"\n\nWAYS THROUGH. Persuasion 13 on Berta, or 10 if they name the child: she admits the power cut. Perception 13 in the hall: the drawer with the true page 12. Insight 13 on Aldo: he hides nothing, he is ashamed he forgot the boy's name. A failure with Berta sends for the constable and costs an hour.\n\nCLUES. That thirteen were aboard: Aldo says it, the ticket box in the station holds twelve stubs and a drawing of a car with a small figure under a seat, the true page lists thirteen. That Berta cut the power: her signature on the page, Aldo (\"the lamps went out all together\"), the card on the station door signed by the keeper. That someone is waiting: the card says last run at midnight.\n\nTHE FIGHT. None. If somebody rough-handles Aldo he does not hit back: the cold comes out of him. Start the Frost wave.\n\nIF THEY DO SOMETHING ELSE. If they go to the cabin before 22:30 it is shut. If they burn the register Berta stops lying and starts begging.\n\nHOW IT ENDS. At 22:30 the gate opens. The only way up is the cabin.",
+      "it": "TUTTA LA VERITÀ. Undici inverni fa l'ultima corsa della funivia Cecilia si è fermata al pilone 7 in una tempesta, con tredici a bordo: dodici biglietti e Nino, nove anni, nascosto sotto un sedile. Berta Calvi, oggi sindaca e allora presidente della società, fece togliere la corrente perché un fulmine non bruciasse il motore nuovo, comprato a rate. Morirono assiderati tutti e tredici. Lei scrisse dodici sul registro e strappò la pagina vera. Dodici notti fa Ines Brandi, la guardiana, ha riacceso la linea per riportare a casa suo marito. Ogni mezzanotte la cabina sale vuota e scende con uno di loro. Stanotte tocca al tredicesimo, e la vecchia macchina contapersone nella sala argano ne conosce solo dodici: per far tornare il conto si prenderà uno dei vivi.\n\nCOSA STA SUCCEDENDO. Tramonto. Dodici rientrati sono scesi, uno a notte, educati, rigidi, col biglietto in mano e la brina sul colletto. La casa dove ne sta seduto uno resta fredda. Nessuno dice perché. Il cancello della cabina si apre da solo alle 22:30.\n\nCHI VUOLE COSA. Berta, sessant'anni, in municipio, vuole il registro chiuso: \"I morti sono contati. Non contateli un'altra volta.\" Aldo Fenoglio, fornaio, è sceso ieri notte e vuole il forno acceso e sapere che giorno è: \"Eravamo tredici. Il tredicesimo nessuno ci crede.\"\n\nLE STRADE. Persuadere 13 con Berta, o 10 se nominano il bambino: ammette il taglio della corrente. Occhio 13 in municipio: il cassetto con la vera pagina 12. Fiutare le bugie 13 su Aldo: non nasconde niente, si vergogna di aver dimenticato il nome del ragazzino. Se falliscono con Berta, lei chiama il brigadiere e si perde un'ora.\n\nGLI INDIZI. Che a bordo erano in tredici: lo dice Aldo, la cassetta dei biglietti in stazione ha dodici matrici e il disegno di una cabina con una figurina sotto un sedile, la vera pagina ne elenca tredici. Che Berta ha tolto la corrente: la sua firma sulla pagina, Aldo (\"le lampade si sono spente tutte insieme\"), il cartoncino sulla porta della stazione firmato dalla guardiana. Che qualcuno aspetta: il cartoncino dice ultima corsa a mezzanotte.\n\nLO SCONTRO. Nessuno. Se qualcuno strattona Aldo, lui non reagisce: gli esce il freddo. Lancia l'Ondata di gelo.\n\nSE FANNO ALTRO. Se vanno alla cabina prima delle 22:30 è chiusa. Se bruciano il registro Berta smette di mentire e comincia a supplicare.\n\nCOME FINISCE. Alle 22:30 il cancello si apre. L'unica strada in su è la cabina."
+     }
+    },
+    {
+     "name": {
+      "en": "Pylon 7",
+      "it": "Pilone 7"
+     },
+     "map": "fun-pylon",
+     "creatures": [
+      "fun-conductor",
+      "fun-returned"
+     ],
+     "events": [
+      "fun-car-passes",
+      "fun-lights-out"
+     ],
+     "read_aloud": {
+      "en": "The cabin stops with a jolt. The lights go out, then half of them come back.\n\nYou are at pylon 7: a long wooden platform hung in the dark, benches in rows, two braziers, a drop on either side where the wind goes through. Down the line, on the other cable, a second car is coming, slowly, lit from inside.\n\nOn the platform people are waiting. Four, five. They stand the way people stand in a queue that has been moving for eleven years. They hold their tickets out in front of them.\n\nA man in a railway cap steps out of the line. His hand is raised, with a punch in it. \"Tickets,\" he says. \"Nobody goes up without a ticket.\" Behind you the cabin door slides shut.",
+      "it": "La cabina si ferma con uno strappo. Le luci si spengono, poi la metà torna.\n\nSiete al pilone 7: una lunga piattaforma di legno appesa al buio, panche in fila, due bracieri, un vuoto per lato dove passa il vento. Più in basso, sull'altro cavo, una seconda cabina sta arrivando piano, illuminata da dentro.\n\nSulla piattaforma c'è gente che aspetta. Quattro, cinque. Stanno come sta chi fa la fila da undici anni. Tengono il biglietto davanti a sé.\n\nUn uomo col berretto da ferroviere esce dalla fila. Ha la mano alzata, con la pinza dentro. \"Biglietti\" dice. \"Senza biglietto non si sale.\" Dietro di voi la porta della cabina si chiude."
+     },
+     "notes": {
+      "en": "WHAT IS GOING ON. Pylon 7 is where the car stopped eleven years ago. Gaspare Moro, the conductor, still checks tickets. Two of the returned stand in line behind him: they want to go up and he will not stamp them. He is not cruel. He is sure of the rules, which is worse.\n\nWHO WANTS WHAT. Gaspare wants every ticket punched: \"Twelve tickets, twelve seats. Thirteen is a mistake.\" He knows the thirteenth was a child and cannot say it aloud. The returned want to sit down. Two of them will not wait.\n\nWAYS THROUGH. Deception 13: pass as holders of a stub; a failure and he punches the liar, In the dock for a round. Mechanisms 13 at the breaker box to hold the second car at the platform, so everyone boards and nobody is left to fight; a failure and the car jerks and ices a patch of floor. Persuasion 13 with Ticket No. 13 or the child's drawing, or Intimidation 16: he lowers the punch and asks for it to be written down.\n\nCLUES. The benches are scratched in rows of thirteen, the last mark smaller than the others. The breaker tag reads B.C. 23:41. Gaspare, if he is gentle: \"It was not the storm that put the lights out. Somebody down in town did.\"\n\nTHE FIGHT. Gaspare and two returned. They are vulnerable to Fire: a tipped brazier burns the planks for a round. Cover behind the benches helps: the returned breathe cold in a circle, and Gaspare drags people out of cover. At half hit points Gaspare backs towards the car, hurrying. Events: the second car passes at 23:40 and ices a patch; the lights go out once, for a round.\n\nIF THEY DO SOMETHING ELSE. If they take the north bridge the returned follow in single file. If they show the stub to the returned, each one stops and looks at it.\n\nHOW IT ENDS. Gaspare, beaten or satisfied: \"Nobody gets off without being counted. Counted twelve.\" The cabin to the top opens at the east end.",
+      "it": "COSA STA SUCCEDENDO. Al pilone 7 la cabina si è fermata undici anni fa. Gaspare Moro, il bigliettaio, controlla ancora i biglietti. Due dei rientrati stanno in fila dietro di lui: vogliono salire e lui non li timbra. Non è crudele. È sicuro delle regole, che è peggio.\n\nCHI VUOLE COSA. Gaspare vuole ogni biglietto forato: \"Dodici biglietti, dodici posti. Tredici è un errore.\" Sa che il tredicesimo era un bambino e non riesce a dirlo ad alta voce. I rientrati vogliono sedersi. Due non aspettano.\n\nLE STRADE. Mentire 13: farsi passare per titolari di una matrice; se falliscono lui buca il bugiardo, In banco per un round. Meccanismi 13 al quadro per fermare la seconda cabina al marciapiede, così salgono tutti e nessuno resta a combattere; se falliscono la cabina strattona e ghiaccia un pezzo di pavimento. Persuadere 13 col Biglietto n. 13 o col disegno del bambino, oppure Intimidire 16: lui abbassa la pinza e chiede di metterlo a verbale.\n\nGLI INDIZI. Le panche sono graffiate a file di tredici, l'ultimo segno più piccolo degli altri. L'etichetta del quadro dice B.C. 23:41. Gaspare, se è trattato con garbo: \"Non è stata la tempesta a spegnere le luci. Qualcuno giù in paese.\"\n\nLO SCONTRO. Gaspare e due rientrati. Sono vulnerabili al Fuoco: un braciere rovesciato brucia le assi per un round. Le panche fanno da riparo: i rientrati soffiano freddo in cerchio e Gaspare trascina fuori dal riparo. A metà punti ferita Gaspare arretra verso la cabina, affrettato. Eventi: l'altra cabina passa alle 23:40 e ghiaccia un tratto; le luci si spengono una volta, per un round.\n\nSE FANNO ALTRO. Se prendono il ponte a nord i rientrati li seguono in fila indiana. Se mostrano la matrice ai rientrati, ognuno si ferma a guardarla.\n\nCOME FINISCE. Gaspare, battuto o soddisfatto: \"Nessuno scende senza essere contato. Contato dodici.\" La cabina per la cima si apre all'estremità est."
+     }
+    },
+    {
+     "name": {
+      "en": "The keeper and the boy",
+      "it": "La guardiana e il bambino"
+     },
+     "map": "fun-top",
+     "creatures": [
+      "fun-ines",
+      "fun-nino"
+     ],
+     "events": [
+      "fun-frost-wave"
+     ],
+     "read_aloud": {
+      "en": "The top station smells of oil and cold tea. Big wheels turn in the hall, slowly, with nothing on them. On the wall hangs a board with thirteen hooks. Twelve have a coat.\n\nA woman sits at a desk under a lamp, a ledger open in front of her and a wrench beside it. She does not look up. \"Mind the floor,\" she says. \"It is wet under the frost.\"\n\nIn the corner, behind a bench, a small hand holds on to the leg of a chair. A red boot. A thread of breath that fogs.\n\nOn the desk, between the ledger and the wrench, lies a man's cap, very old. Somebody brushed it this morning.\n\nThe woman looks up. \"You are the ones from the village,\" she says. \"Have you come to count?\"",
+      "it": "La stazione a monte sa di olio e di tè freddo. Nella sala girano grandi ruote, piano, senza niente sopra. Alla parete è appesa una tavola con tredici ganci. Dodici hanno un cappotto.\n\nUna donna è seduta a una scrivania sotto una lampada, un registro aperto davanti e una chiave inglese accanto. Non alza gli occhi. \"Attenti al pavimento\" dice. \"È bagnato sotto la brina.\"\n\nIn un angolo, dietro una panca, una mano piccola si tiene alla gamba di una sedia. Uno stivale rosso. Un filo di fiato che appanna.\n\nSulla scrivania, tra il registro e la chiave, c'è un berretto da uomo, vecchissimo. Qualcuno l'ha spazzolato stamattina.\n\nLa donna alza lo sguardo. \"Siete quelli del paese\" dice. \"Siete venuti a contare?\""
+     },
+     "notes": {
+      "en": "WHAT IS GOING ON. The top station. Ines Brandi sits at the desk with the ledger open. She restarted the line to bring Ottavio home, and Ottavio is not among the twelve. She knows. She cannot stop, because stopping means he is lost for good. Nino hides behind the bench: the thirteenth, nine years old, here for eleven years.\n\nWHO WANTS WHAT. Ines wants Ottavio and fears the count. \"If it is thirteen tonight, who is left for him?\" Nino wants someone to count him and not leave: \"They said twelve. I am not twelve.\"\n\nWAYS THROUGH. Persuasion 13 on Ines, or 10 if they put Ottavio's cap back on its hook: she stops guarding the drive room. Insight 13 on Nino: he is scared of the Counter, not of them. Archivi 13 at the desk: the ledger shows twelve dates and a gap for the thirteenth. A failure with Ines and she takes the wrench: she hits once, hard, and then cries.\n\nCLUES. That tonight the Counter takes a living person: the ledger, Ines (\"it always fixes its count\"), Nino's drawing. That the true page stops it: Ines (\"it eats paper, it reads numbers\"), the reader slot marked on the desk plan, the coat hooks. That a ticket for Ines is another way: she says it herself, \"I would go up in his place, if the count was right.\"\n\nTHE FIGHT. None, unless somebody attacks Ines or Nino. Ines hits once and wants to be stopped.\n\nIF THEY DO SOMETHING ELSE. If they bring Berta up, Ines goes quiet and Nino hides. If they cut the lights, the Frost wave comes instead.\n\nHOW IT ENDS. Ines opens the door to the drive room. \"Tell it the number.\"\n\n\nBEFORE THE DRIVE ROOM. The heroes rest here and gain a level: the last fight is made for level 3.",
+      "it": "COSA STA SUCCEDENDO. La stazione a monte. Ines Brandi è alla scrivania col registro aperto. Ha riacceso la linea per riportare a casa Ottavio, e Ottavio non è tra i dodici. Lo sa. Non può smettere, perché smettere vuol dire perderlo per sempre. Nino si nasconde dietro la panca: il tredicesimo, nove anni, qui da undici anni.\n\nCHI VUOLE COSA. Ines vuole Ottavio e teme il conto. \"Se stanotte è tredici, chi resta per lui?\" Nino vuole che qualcuno lo conti e non se ne vada: \"Hanno detto dodici. Io non sono dodici.\"\n\nLE STRADE. Persuadere 13 con Ines, o 10 se rimettono il berretto di Ottavio sul suo gancio: smette di sorvegliare la sala argano. Fiutare le bugie 13 su Nino: ha paura del Contapersone, non di loro. Archivi 13 alla scrivania: il registro ha dodici date e un buco per il tredicesimo. Se falliscono con Ines, lei prende la chiave inglese: colpisce una volta, forte, e poi piange.\n\nGLI INDIZI. Che stanotte il Contapersone prende uno dei vivi: il registro, Ines (\"aggiusta sempre il suo conto\"), il disegno di Nino. Che la vera pagina lo ferma: Ines (\"mangia la carta, legge i numeri\"), la feritoia segnata sulla pianta della scrivania, i ganci dei cappotti. Che un biglietto per Ines è un'altra via: lo dice lei, \"io salirei al suo posto, se il conto fosse giusto.\"\n\nLO SCONTRO. Nessuno, a meno che qualcuno attacchi Ines o Nino. Ines colpisce una volta e vuole essere fermata.\n\nSE FANNO ALTRO. Se portano su Berta, Ines tace e Nino si nasconde. Se spengono le luci, arriva invece l'Ondata di gelo.\n\nCOME FINISCE. Ines apre la porta della sala argano. \"Ditegli il numero.\"\n\n\nPRIMA DELLA SALA DELL'ARGANO. I personaggi qui riposano e salgono di livello: l'ultimo combattimento è pensato per il livello 3."
+     }
+    },
+    {
+     "name": {
+      "en": "Thirteen",
+      "it": "Tredici"
+     },
+     "map": "fun-drive",
+     "creatures": [
+      "fun-counter",
+      "fun-returned"
+     ],
+     "events": [
+      "fun-lights-out"
+     ],
+     "read_aloud": {
+      "en": "The drive room is a hall of iron, as long as a church. In the middle the floor stops. A pit, four cells wide, and in it the great cable turns without a sound, up into the dark.\n\nAt the far end, on a brass base, stands the Counter. It has a turnstile for a chest and a drum of numbers for a head, and the drum reads 12. It clicks. It reads 12. It clicks.\n\nA red lamp turns on above it. The lamp finds you one by one.\n\n\"Thirteen,\" says a voice made of ratchets. \"Thirteen. One too many. Who steps out of the line?\"\n\nAgainst the left wall hangs a rope with a small brass bell. On the right wall, a lever the size of a man, with a seal on it.",
+      "it": "La sala dell'argano è un salone di ferro, lungo come una chiesa. Nel mezzo il pavimento si interrompe. Un pozzo largo quattro celle, e dentro il grande cavo gira senza rumore, su nel buio.\n\nIn fondo, su una base d'ottone, c'è il Contapersone. Ha una porta girevole per petto e un tamburo di numeri per testa, e il tamburo segna 12. Scatta. Segna 12. Scatta.\n\nSopra di lui si accende una lampada rossa. La lampada vi trova uno a uno.\n\n\"Tredici\" dice una voce fatta di cricchetti. \"Tredici. Uno di troppo. Chi esce dalla fila?\"\n\nAlla parete di sinistra pende una corda con una campanella d'ottone. A destra, una leva alta come un uomo, con un sigillo sopra."
+     },
+     "notes": {
+      "en": "WHAT IS GOING ON. The drive room. The Counter wants the count to be twelve: that is what the book says. If the party do nothing, at midnight it picks a living villager and sends the car for them. It sees through no lie and does not hate anyone: it counts.\n\nWHO WANTS WHAT. The Counter wants twelve, and wants it right. Ines, if she is still here, wants Ottavio back and will not stand in the way any longer. Nino, if he is here, wants to be counted.\n\nWAYS THROUGH. Walking to the reader slot under the red lamp: Agility 13, or 1d6 fire and the lamp finds you for 2 rounds. Reading the true page into the slot: no roll, the drum turns to 13 and the Counter halts. Mechanisms 13 at the main switch to cut the line without breaking the seal; a failure and the lights go.\n\nTHE FIGHT. The Counter, boss, with two returned hidden in the alcoves. It has half damage from Blade and cannot be Shackled. Two ways over the pit, two bridges; the benches are cover; the ice near the bell is slippery. At half hit points it recounts: Zeal for 3 rounds and two more returned come in. The red lamp points at one person at a time. Event: the lights go out once.\n\nIF THEY DO SOMETHING ELSE. If they bring Berta, the Counter reads her first: \"Twelve. You were there.\" If somebody boards the car themselves, it counts them as the thirteenth and the Counter halts.\n\nTHE ENDINGS.\n1. The true count. The page goes in the slot, somebody pulls the bell rope, Nino is counted aloud. The twelve sit still, warm for the first time. Cost: Berta's confession to the whole village, and Ines will never see Ottavio again.\n2. A ticket for Ines. She goes up as the thirteenth and the count is thirteen: the Counter halts. Cost: Ines.\n3. The Counter broken. The drum cracks and the cable stops forever. Cost: the twelve stay in the houses, frozen, and the cold stays until the thaw. Nino cannot rest.\n4. The switch pulled. The car stops half way and nobody comes down. Cost: the count is still wrong, Berta never has to confess, and Nino is left in the dark.",
+      "it": "COSA STA SUCCEDENDO. La sala dell'argano. Il Contapersone vuole che il conto sia dodici: è quello che dice il libro. Se il gruppo non fa niente, a mezzanotte sceglie uno dei vivi del paese e manda la cabina a prenderlo. Non vede nessuna bugia e non odia nessuno: conta.\n\nCHI VUOLE COSA. Il Contapersone vuole dodici, e vuole che torni. Ines, se è qui, rivuole Ottavio e non si metterà più di traverso. Nino, se è qui, vuole essere contato.\n\nLE STRADE. Camminare fino alla feritoia sotto la lampada rossa: Agilità 13, o 1d6 di fuoco e la lampada li trova per 2 round. Leggere la vera pagina nella feritoia: nessun tiro, il tamburo gira su 13 e il Contapersone si ferma. Meccanismi 13 all'interruttore generale per togliere la corrente senza rompere il sigillo; se falliscono, si spengono le luci.\n\nLO SCONTRO. Il Contapersone, boss, con due rientrati nascosti nelle nicchie. Prende metà danni dalla Lama e non può essere messo In ceppi. Due strade sopra il pozzo, due ponti; le panche fanno riparo; il ghiaccio vicino alla campana scivola. A metà punti ferita ricontea: Zelo per 3 round ed entrano altri due rientrati. La lampada rossa indica una persona alla volta. Evento: le luci si spengono una volta.\n\nSE FANNO ALTRO. Se portano Berta, il Contapersone legge lei per prima: \"Dodici. Lei c'era.\" Se qualcuno sale lui stesso sulla cabina, viene contato come tredicesimo e il Contapersone si ferma.\n\nI FINALI.\n1. Il conto vero. La pagina va nella feritoia, qualcuno tira la corda della campanella, Nino viene contato ad alta voce. I dodici si fermano seduti, caldi per la prima volta. Costo: la confessione di Berta davanti a tutto il paese, e Ines non rivedrà mai Ottavio.\n2. Un biglietto per Ines. Sale come tredicesima e il conto è tredici: il Contapersone si ferma. Costo: Ines.\n3. Il Contapersone rotto. Il tamburo si spacca e il cavo si ferma per sempre. Costo: i dodici restano nelle case, gelati, e il freddo resta fino al disgelo. Nino non riposa.\n4. L'interruttore tirato. La cabina si ferma a metà strada e nessuno scende. Costo: il conto resta sbagliato, Berta non deve mai confessare, e Nino rimane al buio."
+     }
+    }
+   ]
+  }
+ },
+ "vfx": {
+  "fun-frost-burst": {
+   "layers": [
+    {
+     "kind": "particles",
+     "count": 120,
+     "life": 1.0,
+     "from": "sphere",
+     "speed": 2.5,
+     "rise": 0.3,
+     "size": [
+      0.2,
+      0.0
+     ],
+     "colors": [
+      "#E9F3FF",
+      "#9CC6E8",
+      "#4A6F94"
+     ],
+     "glow": 1.2,
+     "look": "shard"
+    },
+    {
+     "kind": "ring",
+     "radius": 2.5,
+     "color": "#9CC6E8",
+     "seconds": 0.6
+    }
+   ],
+   "light": {
+    "radius": 3.0,
+    "color": "#9CC6E8",
+    "intensity": 1.0
+   },
+   "shake": 0.1
+  },
+  "fun-car-lights": {
+   "layers": [
+    {
+     "kind": "column",
+     "radius": 1.2,
+     "color": "#F5E6A8",
+     "seconds": 1.2
+    },
+    {
+     "kind": "particles",
+     "count": 60,
+     "life": 1.2,
+     "from": "disc",
+     "speed": 0.6,
+     "rise": 0.4,
+     "size": [
+      0.12,
+      0.0
+     ],
+     "colors": [
+      "#F5E6A8",
+      "#E9DFC8"
+     ],
+     "glow": 1.5,
+     "look": "star"
+    }
+   ],
+   "light": {
+    "radius": 4.0,
+    "color": "#F5E6A8",
+    "intensity": 1.2
+   }
+  },
+  "fun-lamps-out": {
+   "layers": [
+    {
+     "kind": "particles",
+     "count": 90,
+     "life": 1.5,
+     "from": "sky",
+     "speed": 0.2,
+     "gravity": 0.3,
+     "size": [
+      0.5,
+      0.2
+     ],
+     "colors": [
+      "#080605",
+      "#1A1A22"
+     ],
+     "glow": 0.0,
+     "look": "smoke"
+    }
+   ],
+   "shake": 0.05
+  }
+ },
+ "sounds": {
+  "fun-cable-creak": {
+   "layers": [
+    {
+     "sample": "metal-moan",
+     "volume": 0.6
+    },
+    {
+     "sample": "chain",
+     "volume": 0.35,
+     "delay": 0.2
+    },
+    {
+     "sample": "wood-creak",
+     "volume": 0.3,
+     "delay": 0.1,
+     "pitch": [
+      0.7,
+      0.6
+     ]
+    }
+   ],
+   "reverb": 0.4,
+   "volume": 0.5
+  },
+  "fun-frost-hiss": {
+   "layers": [
+    {
+     "wave": "noise",
+     "freq": [
+      4000.0,
+      800.0
+     ],
+     "seconds": 1.2,
+     "volume": 0.4,
+     "attack": 0.1,
+     "lowpass": [
+      6000.0,
+      1200.0
+     ]
+    },
+    {
+     "sample": "wind-gust",
+     "volume": 0.3,
+     "delay": 0.1
+    }
+   ],
+   "reverb": 0.3,
+   "volume": 0.5
+  }
+ }
+}
