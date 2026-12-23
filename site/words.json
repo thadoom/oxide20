@@ -2,30 +2,20 @@
  "en": {
   "other_name": "Italiano",
   "nav_packs": "Packs",
-  "title": "Oxide20, a tabletop role-playing game to play online",
-  "description": "A free tabletop role-playing game for Windows: a GM, a few players and a 3D table of cut paper. The GM opens the table, the others join with a code.",
-  "h1": "A tabletop role-playing game for a GM and their players, each in their own home. Free.",
-  "get": "Download",
-  "get_small": "Version {version}, {mb} MB. Windows 10 or 11, 64 bit.",
-  "soon": "The first version is not out yet.",
-  "hero_alt": "Five people laughing and arguing around a table with dice and books. Behind them, the giant shadows of their characters: a knight, a witch, an archer, a barbarian and a goblin.",
+  "title": "Oxide20, a tabletop role-playing game coming to Steam",
+  "description": "Watch the trailer of Oxide20: a tabletop role-playing game for PC with a GM, their players and a 3D world of cut paper. Coming to Steam.",
+  "h1": "A tabletop role-playing game for you and your friends, each in your own home.",
+  "get": "Download {version}",
+  "get_small": "{mb} MB, for 64-bit Windows 10 and 11.",
+  "hero_alt": "In a hall of rock, a paper dragon with glasses reads its book of accounts on a heap of silver. Four small heroes stand in front of it.",
   "gm_title": "The GM sees who is hiding",
   "gm_text": "It is the same fight on two screens. Drag the die to the right: there is someone the players do not know about.",
-  "gm_more": "What a hero cannot see is never sent to the computer of who plays it. The GM opens the table on their own PC, the others join with a code, and voice chat is already in the game.",
+  "gm_more": "What a hero cannot see is never even sent to their player's computer.",
   "gm_alt": "The scene as the GM sees it: three paper heroes, some creatures and a veiled figure hidden from the players.",
-  "stories_title": "Three stories, ready to play",
-  "story1": "Hearing zero",
-  "story1_text": "God was put on trial and the heroes stand accused. It begins in the waiting room.",
-  "story1_long": "Five scenes",
-  "story2": "Eleven years without the sea",
-  "story2_text": "A letter to deliver before midnight. It is addressed to the sea.",
-  "story2_long": "One evening",
-  "story3": "Stonedry Vale",
-  "story3_text": "In open country, with the classic rules: scores from 8 to 15, an action and a bonus action.",
-  "story3_long": "One long evening, or two short ones",
-  "more_packs": "When it is ready you share it. <a href=\"{listing}\">Here are the packs made by players</a>.",
+  "stories_title": "Five stories to play",
+  "more_packs": "When it is ready you send it to the others. <a href=\"{listing}\">Here are the packs made by players</a>.",
   "needs_id": "requirements",
-  "needs_title": "System requirements",
+  "needs_title": "What computer it needs",
   "minimum": "Minimum",
   "recommended": "Recommended",
   "needs": [
@@ -66,13 +56,11 @@
    ]
   ],
   "needs_note": "Tried on one PC only, with an i7-13700K. On the largest map the UHD 770 at Low takes 10 to 13 milliseconds for a frame, with a few hitches; an RTX 5070 Ti at High takes 6.8. The game uses up to 2.4 GB of RAM. The other values are estimates.",
-  "install_title": "If Windows stops you",
   "install_warning": "The installer is not signed, so Windows may say that it does not know it. Choose More info, then Run anyway. When you open a table, let the game use the network.",
   "sum": "SHA-256 of the installer:",
-  "update_title": "Then it updates",
-  "update_text": "The game tells you in the menu when a new version is out, and you install it with a click. Campaigns and characters stay in Documents\\Oxide20.",
+  "update_text": "The menu tells you when a new version is out, and your characters stay in Documents\\Oxide20.",
   "footer": "Oxide20 is made by <a href=\"https://github.com/thadoom\">thaDoom</a>. To report a problem, <a href=\"https://github.com/thadoom/oxide20/issues\">open an issue</a>.",
-  "licences": "Icons from game-icons.net, CC BY 3.0. Fonts Cinzel and Barlow, SIL Open Font License. The pictures of the menu and of the characters were generated with ChatGPT.",
+  "licences": "The fifth edition rules come from the System Reference Document 5.1 by Wizards of the Coast, CC BY 4.0. Icons from game-icons.net, CC BY 3.0. The fonts Oxide Title and Oxide Text were drawn for the game. The illustrations were generated with ChatGPT.",
   "packs_page_title": "Packs for Oxide20",
   "packs_description": "Stories, creatures and rules made by players of Oxide20, to download from inside the game.",
   "packs_title": "Packs made by players",
@@ -83,26 +71,15 @@
   "yours_title": "Add yours",
   "yours_text": "Without the game, fill in the top of <a href=\"https://github.com/thadoom/oxide20/blob/main/oxide20-run-template.txt\">this template</a> and give the file to an AI: it answers with a pack. With the game, open Create.",
   "yours_send": "Then send it on GitHub, <a href=\"https://github.com/thadoom/oxide20#add-your-pack\">as explained here</a>. A person reads every pack before it goes in.",
-  "get_long": "Download for Windows",
-  "nav_table": "The table",
   "nav_cast": "Characters",
   "nav_stories": "Stories",
-  "nav_dice": "Dice",
-  "nav_create": "Create",
   "player_alt": "The same scene as a player sees it: the veiled figure is not there.",
   "gm_label": "GM",
   "player_label": "Players",
   "compare_label": "How much of the GM's screen is shown",
-  "cast_title": "Who you bring to court",
-  "story1_alt": "A courtroom with a chequered floor, wooden benches, two blindfolded statues and lit braziers.",
-  "story2_alt": "Crooked houses in a dry valley, and far away a tower on a hill.",
-  "story3_alt": "A river among oaks, and a tower at the end of it.",
+  "cast_title": "The six classes of Ordalia",
   "dice_title": "Nobody can rig the dice",
-  "dice_text": "Before every roll the GM's computer locks the dice with a hash, then mixes in numbers that come from the other side. At the end every computer repeats the maths.",
-  "dice_more": "If it adds up, a seal appears next to the roll. This one is only for trying.",
-  "dice_throw": "Roll",
-  "dice_crit": "20. Critical!",
-  "dice_fumble": "1. Silence in court.",
+  "dice_text": "Before every roll the GM's computer locks the dice with a hash, then mixes in numbers that come from the other side. At the end every computer repeats the maths, and if it adds up a seal appears next to the roll.",
   "create_title": "You write the next story",
   "create_text": "Classes, creatures, maps, rules, a whole world. The game checks what you make and tells you what is wrong.",
   "way1": "With your AI",
@@ -111,35 +88,168 @@
   "way2_text": "Any chat will do. Copy the request, paste the answer, the game checks it.",
   "way3": "By hand",
   "way3_text": "Rules, stats, classes, creatures: you write every number yourself, in a workshop.",
-  "last_title": "The table is set"
+  "steam": "Coming to Steam",
+  "nav_trailer": "Trailer",
+  "try_id": "try",
+  "told": "One of you tells the story. The rest of you walk into it.",
+  "trailer_label": "Oxide20 trailer",
+  "trailer_play": "Watch the trailer",
+  "trailer_note": "58 seconds, with music. Every scene was filmed inside the game.",
+  "film_title": "The GM says it, and it happens on the table",
+  "film_stop": "Stop the videos",
+  "film_go": "Play the videos",
+  "shots": [
+   [
+    "village",
+    "Night falls",
+    "The heroes set out in daylight. Halfway there, the only light is the one they carry."
+   ],
+   [
+    "snow",
+    "It snows",
+    "The same village as before, with snow on the roofs and on the stones."
+   ],
+   [
+    "wolves",
+    "Something burns",
+    "A fire spell among the wolves: 17 damage, and for a moment you can see every house."
+   ],
+   [
+    "flood",
+    "The archive floods",
+    "The water takes the room one square at a time, and it hurts whoever is still in the middle."
+   ],
+   [
+    "angel",
+    "Someone arrives",
+    "The GM picks a creature from the list and it stands up like a page of a pop-up book."
+   ],
+   [
+    "reader",
+    "The Reader wakes up",
+    "It is a silverfish as tall as the shelves. The missing books are inside it."
+   ]
+  ],
+  "stories_text": "The shortest takes an hour, the longest about fifteen.",
+  "stories": [
+   [
+    "dragons-share",
+    "The Dragon's Share",
+    "Every autumn the town of Gramercy sends a cart of food up the mountain, to thank the four heroes who killed the dragon. There are four statues in the square, and five plinths.",
+    "Fifth edition campaign, levels 1 to 5, 10 to 15 hours",
+    "A dragon with glasses reads an enormous book in front of six small figures with lanterns."
+   ],
+   [
+    "hearing-zero",
+    "Hearing Zero",
+    "You wake up in a waiting room with ticket number zero and a file with no last page. Outside, God has already been found guilty.",
+    "Levels 1 to 3, two or three hours, four endings",
+    "A man with a candle for a head waits on a bench, his feet in the water and a red ticket in his hand."
+   ],
+   [
+    "eleven-years",
+    "Eleven years without the sea",
+    "You have a letter to deliver before midnight. The addressee is the Sea, which has kept away for eleven years.",
+    "Level 2, one evening",
+    "Four travellers seen from behind in a desert, with a half-buried anchor and a lighthouse far away."
+   ],
+   [
+    "stonedry-vale",
+    "Stonedry Vale",
+    "A river that rises every evening, bandits who want your boots, and somebody very big who is taking the dam apart one stone at a time.",
+    "Fifth edition, levels 1 to 3, four or five hours",
+    "A giant sitting on a dam hugs a stone, and below him the water carries away a table laid for dinner."
+   ],
+   [
+    "missing-hour",
+    "The missing hour",
+    "Three o'clock should come after two. Not tonight: somebody has borrowed the hour in between and has not returned it.",
+    "Level 1, about an hour, three puzzles and a fight",
+    "An old woman under a bell holds a light in her hands, and a black cat leaps over the city at night."
+   ]
+  ],
+  "fifth_title": "Your fifth edition campaign, on this table",
+  "fifth_text": "The rules are already in, from level 1 to 10: twelve classes, nine peoples, spells with slots, concentration, rests and 54 monsters. The game does the maths.",
+  "fifth_more": "Take one of the four maps that come with it or draw your own, put the monsters down and give your group the code.",
+  "fifth_alt": "A party with torches opens a stone door. The tail of a dragon lies across the threshold.",
+  "last_text": "The Steam page is not open yet. Until then you can try the public one, for free.",
+  "get_none": "See the versions on GitHub",
+  "try_note": "It is behind what you see here: it has three of the five stories, and the full fifth edition is not in it yet.",
+  "nav_world": "The world",
+  "nav_fifth": "Fifth edition",
+  "film_text": "The world is cut out of paper, on a 3D table that you all see together. Here are six things that can happen in one evening.",
+  "dice_alt": "A twenty-sided die stops on 20 in front of the heroes and a golden circle lights up.",
+  "try_title": "There is already a first version",
+  "nav_why": "Why play it",
+  "why_title": "PC, phone, TV: play with the screens you already have",
+  "phone_title": "Your sheet lives on your phone",
+  "phone_text": "Scan a code and your sheet opens in the browser, with your bag, the dice and the journal. There is no app to install: the phone only has to be on the same network as the PC.",
+  "phone_label": "What the phone shows",
+  "phone_tabs": [
+   [
+    "Sheet",
+    "Ortensia Cera's sheet on a phone: hit points, defence, abilities and skills."
+   ],
+   [
+    "Items",
+    "The bag on a phone, with items to use, wear or hand to someone else."
+   ],
+   [
+    "Dice",
+    "The dice on a phone: you pick how many to throw and what to add."
+   ]
+  ],
+  "tv_title": "The map goes on the TV",
+  "tv_text": "When you are all in the same room, the GM opens a second window on the TV or the projector. It shows only what the heroes can see.",
+  "tv_alt": "The window for the TV: the fight on the sand, with the turns at the top and none of the GM's tools.",
+  "second_title": "The GM spreads out on a second screen",
+  "second_text": "Creatures, turns, scene, record: any sheet can leave the table and become a window. Next time it opens where the GM left it.",
+  "second_alt": "The GM's second screen: the list of creatures on the left, the turn order with hit points on the right.",
+  "reasons_title": "The rest of the evening",
+  "reasons": [
+   [
+    "You join with a code",
+    "The GM opens the table on their PC and sends you the code. There is no account to create, and nobody at the table sees your IP address."
+   ],
+   [
+    "You talk inside the game",
+    "Voice chat is already at the table. Anyone without a microphone can type."
+   ],
+   [
+    "You can play without a GM",
+    "The story moves on by itself and the enemies move by themselves, with five of you or just you."
+   ],
+   [
+    "Mistakes can be undone",
+    "The GM presses Ctrl+Z and the last thing that happened is taken back."
+   ],
+   [
+    "The game saves after every move",
+    "Stop whenever you like, and pick it up from there next week."
+   ],
+   [
+    "It speaks English and Italian",
+    "Menus, rules and every story."
+   ]
+  ]
  },
  "it": {
   "other_name": "English",
   "nav_packs": "Pacchetti",
-  "title": "Oxide20, un gioco di ruolo da tavolo da giocare online",
-  "description": "Un gioco di ruolo da tavolo gratuito per Windows: un Master, qualche giocatore e un tavolo 3D di carta ritagliata. Il Master apre il tavolo, gli altri entrano con un codice.",
-  "h1": "Un gioco di ruolo da tavolo per un Master e i suoi giocatori, ognuno a casa sua. Gratis.",
-  "get": "Scarica",
-  "get_small": "Versione {version}, {mb} MB. Windows 10 o 11, 64 bit.",
-  "soon": "La prima versione non è ancora uscita.",
-  "hero_alt": "Cinque persone ridono e discutono attorno a un tavolo con dadi e libri. Dietro di loro, le ombre giganti dei personaggi: un cavaliere, una strega, un arciere, un barbaro e un goblin.",
+  "title": "Oxide20, gioco di ruolo da tavolo in arrivo su Steam",
+  "description": "Guarda il trailer di Oxide20: un gioco di ruolo da tavolo per PC con un Master, i suoi giocatori e un mondo 3D di carta ritagliata. Prossimamente su Steam.",
+  "h1": "Un gioco di ruolo da tavolo per te e i tuoi amici, ognuno a casa sua.",
+  "get": "Scarica la {version}",
+  "get_small": "{mb} MB, per Windows 10 e 11 a 64 bit.",
+  "hero_alt": "Dentro una sala di roccia, un drago di carta con gli occhiali legge il libro dei conti sopra un mucchio d'argento. Davanti a lui ci sono quattro piccoli eroi.",
   "gm_title": "Il Master vede chi si nasconde",
   "gm_text": "È lo stesso scontro, su due schermi. Trascina il dado verso destra: c'è qualcuno che i giocatori non sanno di avere vicino.",
-  "gm_more": "Quello che un eroe non vede non viene spedito al computer di chi lo gioca. Il Master apre il tavolo sul suo PC, gli altri entrano con un codice, e la chat vocale è già nel gioco.",
+  "gm_more": "Quello che un eroe non vede non viene nemmeno spedito al computer di chi lo gioca.",
   "gm_alt": "La scena vista dal Master: tre eroi di carta, alcune creature e una figura velata, nascosta ai giocatori.",
-  "stories_title": "Tre storie già pronte",
-  "story1": "Udienza zero",
-  "story1_text": "Dio è finito sotto processo e gli eroi sono gli imputati. Si comincia dalla sala d'attesa.",
-  "story1_long": "Cinque scene",
-  "story2": "Undici anni senza mare",
-  "story2_text": "Una lettera da consegnare entro mezzanotte. Il destinatario è il mare.",
-  "story2_long": "Una serata",
-  "story3": "La valle di Pietrasecca",
-  "story3_text": "In aperta campagna, con le regole classiche: caratteristiche da 8 a 15, un'azione e un'azione bonus.",
-  "story3_long": "Una serata lunga, o due corte",
-  "more_packs": "Quando è pronta la condividi con gli altri. <a href=\"{listing}\">Ecco i pacchetti fatti dai giocatori</a>.",
+  "stories_title": "Cinque storie da giocare",
+  "more_packs": "Quando è pronta la mandi agli altri. <a href=\"{listing}\">Ecco i pacchetti fatti dai giocatori</a>.",
   "needs_id": "requisiti",
-  "needs_title": "Requisiti di sistema",
+  "needs_title": "Che computer serve",
   "minimum": "Minimi",
   "recommended": "Consigliati",
   "needs": [
@@ -180,13 +290,11 @@
    ]
   ],
   "needs_note": "Provato su un solo PC, con un i7-13700K. Sulla mappa più grande la UHD 770 in qualità Bassa impiega da 10 a 13 millisecondi per fotogramma, con qualche scatto; una RTX 5070 Ti in Alta ne impiega 6,8. Il gioco usa fino a 2,4 GB di RAM. Gli altri valori sono stime.",
-  "install_title": "Se Windows ti ferma",
   "install_warning": "L'installer non è firmato, quindi Windows può dire che non lo conosce. Scegli Ulteriori informazioni, poi Esegui comunque. Quando apri un tavolo, lascia che il gioco usi la rete.",
   "sum": "SHA-256 dell'installer:",
-  "update_title": "Poi si aggiorna",
-  "update_text": "Il gioco ti avvisa nel menu quando esce una versione nuova, e la installi con un clic. Campagne e personaggi restano in Documenti\\Oxide20.",
+  "update_text": "Quando esce una versione nuova te lo dice il menu, e i tuoi personaggi restano in Documenti\\Oxide20.",
   "footer": "Oxide20 è fatto da <a href=\"https://github.com/thadoom\">thaDoom</a>. Per segnalare un problema <a href=\"https://github.com/thadoom/oxide20/issues\">apri una issue</a>.",
-  "licences": "Icone di game-icons.net, CC BY 3.0. Caratteri Cinzel e Barlow, SIL Open Font License. Le immagini del menu e dei personaggi sono state generate con ChatGPT.",
+  "licences": "Le regole della quinta edizione vengono dal System Reference Document 5.1 di Wizards of the Coast, CC BY 4.0. Icone di game-icons.net, CC BY 3.0. I caratteri Oxide Title e Oxide Text sono disegnati per il gioco. Le illustrazioni sono state generate con ChatGPT.",
   "packs_page_title": "Pacchetti per Oxide20",
   "packs_description": "Storie, creature e regole fatte dai giocatori di Oxide20, da scaricare dentro il gioco.",
   "packs_title": "Pacchetti fatti dai giocatori",
@@ -197,26 +305,15 @@
   "yours_title": "Aggiungi il tuo",
   "yours_text": "Senza il gioco, compila l'inizio di <a href=\"https://github.com/thadoom/oxide20/blob/main/oxide20-run-template.txt\">questo modello</a> e dai il file a un'IA: ti risponde con un pacchetto. Con il gioco, apri Crea.",
   "yours_send": "Poi mandalo su GitHub, <a href=\"https://github.com/thadoom/oxide20#aggiungi-il-tuo-pacchetto\">come spiegato qui</a>. Ogni pacchetto viene letto da una persona prima di entrare.",
-  "get_long": "Scarica per Windows",
-  "nav_table": "Al tavolo",
   "nav_cast": "Personaggi",
   "nav_stories": "Storie",
-  "nav_dice": "Dadi",
-  "nav_create": "Crea",
   "player_alt": "La stessa scena vista da un giocatore: la figura velata non c'è.",
   "gm_label": "Master",
   "player_label": "Giocatori",
   "compare_label": "Quanto schermo del Master si vede",
-  "cast_title": "Chi porti in aula",
-  "story1_alt": "Un'aula con il pavimento a scacchi, banchi di legno, due statue bendate e bracieri accesi.",
-  "story2_alt": "Case storte su una valle asciutta, e lontano una torre su una collina.",
-  "story3_alt": "Un fiume tra le querce, e in fondo una torre.",
+  "cast_title": "Le sei classi di Ordalia",
   "dice_title": "I dadi non li trucca nessuno",
-  "dice_text": "Prima di ogni tiro il computer del Master chiude i dadi con un'impronta, poi ci mescola numeri che arrivano dall'altra parte. Alla fine tutti i computer rifanno il conto.",
-  "dice_more": "Se torna, accanto al tiro compare un sigillo. Questo qui è solo per provare.",
-  "dice_throw": "Tira",
-  "dice_crit": "20. Critico!",
-  "dice_fumble": "1. Silenzio in aula.",
+  "dice_text": "Prima di ogni tiro il computer del Master chiude i dadi con un'impronta, poi ci mescola numeri che arrivano dall'altra parte. Alla fine tutti i computer rifanno il conto, e se torna accanto al tiro compare un sigillo.",
   "create_title": "La prossima storia la scrivi tu",
   "create_text": "Classi, creature, mappe, regole, un mondo intero. Il gioco controlla quello che fai e ti dice cosa non va.",
   "way1": "Con la tua IA",
@@ -225,6 +322,149 @@
   "way2_text": "Va bene qualsiasi chat. Copi la richiesta, incolli la risposta, il gioco la controlla.",
   "way3": "A mano",
   "way3_text": "Regole, statistiche, classi, creature: scrivi tu ogni numero, in un'officina.",
-  "last_title": "Il tavolo è pronto"
+  "steam": "Prossimamente su Steam",
+  "nav_trailer": "Trailer",
+  "try_id": "prova",
+  "told": "Uno di voi racconta la storia. Gli altri ci finiscono dentro.",
+  "trailer_label": "Trailer di Oxide20",
+  "trailer_play": "Guarda il trailer",
+  "trailer_note": "58 secondi, con la musica. Tutte le scene sono girate dentro il gioco.",
+  "film_title": "Il Master lo dice, e sul tavolo succede",
+  "film_stop": "Ferma i video",
+  "film_go": "Fai ripartire i video",
+  "shots": [
+   [
+    "village",
+    "Cala la notte",
+    "Gli eroi sono partiti di giorno. A metà strada resta la luce che si portano dietro."
+   ],
+   [
+    "snow",
+    "Nevica",
+    "È lo stesso paese di prima, con la neve sui tetti e sui sassi."
+   ],
+   [
+    "wolves",
+    "Scoppia un incendio",
+    "Un incantesimo di fuoco in mezzo ai lupi: 17 danni, e per un attimo si vedono tutte le case."
+   ],
+   [
+    "flood",
+    "Si allaga l'archivio",
+    "L'acqua prende la stanza una casella alla volta, e chi è rimasto in mezzo si fa male."
+   ],
+   [
+    "angel",
+    "Arriva qualcuno",
+    "Il Master sceglie una creatura dalla lista e lei si apre in piedi, come un libro animato."
+   ],
+   [
+    "reader",
+    "Il Lettore si sveglia",
+    "È un pesciolino d'argento alto quanto gli scaffali. I libri li ha mangiati lui."
+   ]
+  ],
+  "stories_text": "La più corta dura un'ora, la più lunga una quindicina.",
+  "stories": [
+   [
+    "dragons-share",
+    "La parte del drago",
+    "Ogni autunno il paese di Granmercé manda in montagna un carro di roba da mangiare, per ringraziare i quattro eroi che hanno ucciso il drago. In piazza ci sono quattro statue, e cinque piedistalli.",
+    "Campagna di quinta edizione, livelli da 1 a 5, da 10 a 15 ore",
+    "Un drago con gli occhiali legge un libro enorme davanti a sei piccole figure con le lanterne."
+   ],
+   [
+    "hearing-zero",
+    "Udienza Zero",
+    "Vi svegliate in una sala d'attesa col biglietto numero zero e un fascicolo a cui manca l'ultima pagina. Fuori, Dio è già stato giudicato colpevole.",
+    "Livelli da 1 a 3, due o tre ore, quattro finali",
+    "Un uomo con una candela al posto della testa aspetta su una panca, con i piedi nell'acqua e un biglietto rosso in mano."
+   ],
+   [
+    "eleven-years",
+    "Undici anni senza mare",
+    "Avete una lettera da consegnare entro mezzanotte. Il destinatario è il Mare, che da undici anni sta lontano.",
+    "Livello 2, una serata",
+    "Quattro viaggiatori di spalle in un deserto, con un'ancora mezza sepolta e un faro in fondo."
+   ],
+   [
+    "stonedry-vale",
+    "La valle di Pietrasecca",
+    "Un fiume che sale ogni sera, banditi che vogliono i vostri stivali, e qualcuno di molto grosso che smonta la diga una pietra alla volta.",
+    "Quinta edizione, livelli da 1 a 3, quattro o cinque ore",
+    "Un gigante seduto su una diga abbraccia una pietra, e sotto di lui l'acqua porta via una tavola apparecchiata."
+   ],
+   [
+    "missing-hour",
+    "L'ora che manca",
+    "Dopo le due di notte dovrebbero venire le tre. Stanotte no: qualcuno ha preso in prestito l'ora in mezzo e non l'ha resa.",
+    "Livello 1, circa un'ora, tre enigmi e un combattimento",
+    "Una vecchia sotto una campana tiene in mano una luce, e un gatto nero salta sopra la città di notte."
+   ]
+  ],
+  "fifth_title": "La tua campagna di quinta edizione, su questo tavolo",
+  "fifth_text": "Le regole sono già dentro, dal livello 1 al 10: dodici classi, nove popoli, incantesimi con gli slot, concentrazione, riposi e 54 mostri. I conti li fa il gioco.",
+  "fifth_more": "Scegli una delle quattro mappe pronte oppure disegna la tua, metti giù i mostri e dai il codice al gruppo.",
+  "fifth_alt": "Un gruppo di avventurieri con le torce apre un portone di pietra. Sulla soglia c'è la coda di un drago.",
+  "last_text": "La pagina su Steam non è ancora aperta. Intanto puoi provare quella pubblica, gratis.",
+  "get_none": "Vedi le versioni su GitHub",
+  "try_note": "È più indietro di quello che vedi qui: ha tre delle cinque storie, e la quinta edizione completa non c'è ancora.",
+  "nav_world": "Il mondo",
+  "nav_fifth": "Quinta edizione",
+  "film_text": "Il mondo è di carta ritagliata, su un tavolo 3D che vedete tutti insieme. Queste sono sei cose che possono capitare in una sera.",
+  "dice_alt": "Un dado da venti si ferma sul 20 davanti agli eroi e si accende un cerchio d'oro.",
+  "try_title": "C'è già una prima versione",
+  "nav_why": "Perché giocarci",
+  "why_title": "Il PC, il telefono, la TV: giocate con quello che avete in casa",
+  "phone_title": "La scheda sta nel telefono",
+  "phone_text": "Inquadri un codice e la tua scheda si apre nel browser, con lo zaino, i dadi e il diario. Non c'è un'app da installare: basta che il telefono sia sulla stessa rete del PC.",
+  "phone_label": "Cosa mostra il telefono",
+  "phone_tabs": [
+   [
+    "Scheda",
+    "La scheda di Ortensia Cera sul telefono: punti ferita, difesa, caratteristiche e abilità."
+   ],
+   [
+    "Oggetti",
+    "Lo zaino sul telefono, con gli oggetti da usare, indossare o dare agli altri."
+   ],
+   [
+    "Dadi",
+    "I dadi sul telefono: si sceglie quanti lanciarne e quanto aggiungere."
+   ]
+  ],
+  "tv_title": "La mappa va sulla TV",
+  "tv_text": "Quando siete nella stessa stanza, il Master apre una seconda finestra sul televisore o sul proiettore. Ci si vede solo quello che vedono gli eroi.",
+  "tv_alt": "La finestra per la TV: lo scontro sulla sabbia, con i turni in alto e senza gli strumenti del Master.",
+  "second_title": "Il Master si allarga sul secondo schermo",
+  "second_text": "Creature, turni, scena, verbale: ogni foglio può uscire dal tavolo e diventare una finestra. La volta dopo la ritrova dove l'aveva lasciata.",
+  "second_alt": "Il secondo schermo del Master: a sinistra l'elenco delle creature, a destra l'ordine dei turni con i punti ferita.",
+  "reasons_title": "Il resto della serata",
+  "reasons": [
+   [
+    "Entrate con un codice",
+    "Il Master apre il tavolo dal suo PC e vi manda il codice. Non c'è un account da creare, e nessuno al tavolo vede il tuo indirizzo IP."
+   ],
+   [
+    "Vi parlate dentro il gioco",
+    "La chat vocale è già al tavolo. Chi non ha il microfono scrive."
+   ],
+   [
+    "Si gioca anche senza Master",
+    "La storia va avanti da sola e i nemici si muovono da soli, che siate in cinque o che tu sia solo."
+   ],
+   [
+    "Gli errori si annullano",
+    "Il Master preme Ctrl+Z e l'ultima cosa successa torna indietro."
+   ],
+   [
+    "La partita si salva a ogni mossa",
+    "Spegnete quando volete, e la settimana dopo riprendete da lì."
+   ],
+   [
+    "È in italiano e in inglese",
+    "Menu, regole e tutte le storie."
+   ]
+  ]
  }
 }

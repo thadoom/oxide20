@@ -21,8 +21,8 @@
    "it": "Avvocato del Diavolo"
   },
   "text": {
-   "en": "Somebody has to defend them. You call witnesses nobody summoned, object to other people's swords, and win by being in more places than one body allows. Rhetoric comes back every turn: spend it, it does not keep.",
-   "it": "Qualcuno deve pur difenderli. Chiami testimoni che nessuno ha convocato, fai obiezione alle spade degli altri e vinci perché sei in più posti di quanti ne permetta un corpo solo. La Retorica torna a ogni turno: spendila, non si conserva."
+   "en": "Somebody has to defend them. You call witnesses nobody summoned, take the other side's story apart with questions, and win by being in more places than one body allows. Rhetoric comes back every turn: spend it, it does not keep.",
+   "it": "Qualcuno deve pur difenderli. Chiami testimoni che nessuno ha convocato, smonti a domande la versione degli altri e vinci perché sei in più posti di quanti ne permetta un corpo solo. La Retorica torna a ogni turno: spendila, non si conserva."
   }
  },
  {
@@ -47,8 +47,8 @@
    "it": "Falsario"
   },
   "text": {
-   "en": "You have signed for kings, saints and two of your own death certificates. You make copies of yourself, trade places with them and let people hit the wrong one. The Seals are all there on the first turn; after that you earn each one.",
-   "it": "Hai firmato per re, per santi e su due dei tuoi certificati di morte. Fai copie di te stesso, ti scambi di posto e lasci che colpiscano quella sbagliata. I Sigilli ci sono tutti al primo turno; dopo, ognuno te lo devi guadagnare."
+   "en": "You have signed for kings, saints and two of your own death certificates. You make copies of yourself, trade places with them and let people hit the wrong one. The Seals are all there on the first turn; after that you earn each one by signing the same person twice.",
+   "it": "Hai firmato per re, per santi e su due dei tuoi certificati di morte. Fai copie di te stesso, ti scambi di posto e lasci che colpiscano quella sbagliata. I Sigilli ci sono tutti al primo turno; dopo, ognuno te lo guadagni firmando due volte la stessa persona."
   }
  },
  {
@@ -60,8 +60,8 @@
    "it": "Penitente"
   },
   "text": {
-   "en": "You pay for everything in blood, including other people's bills. Your best blows cost hit points, every wound brings Fervor, and under half you are at your most dangerous. The trick is staying there.",
-   "it": "Paghi tutto col sangue, anche i conti degli altri. I colpi migliori costano punti ferita, ogni ferita porta Fervore e sotto la metà fai più paura che mai. Il difficile è restarci."
+   "en": "You pay for everything in blood, and you make sure they hit you and not the others. Your best blows cost hit points, every wound brings Fervor, and under half you are at your most dangerous. The trick is staying there.",
+   "it": "Paghi tutto col sangue, e fai in modo che colpiscano te e non gli altri. I colpi migliori costano punti ferita, ogni ferita porta Fervore e sotto la metà fai più paura che mai. Il difficile è restarci."
   }
  },
  {
@@ -73,8 +73,8 @@
    "it": "Cartografo"
   },
   "text": {
-   "en": "The world is a sheet of paper and you own scissors. You fold it to cross it, tilt it to make people slide, and cut it where they are standing. You earn Folds by walking, so keep moving.",
-   "it": "Il mondo è un foglio e tu hai le forbici. Lo pieghi per attraversarlo, lo inclini per far scivolare la gente, lo tagli dove hanno i piedi. Le Pieghe si guadagnano camminando, quindi non fermarti."
+   "en": "The world is a sheet of paper and you own scissors. You fold it to cross it, tilt it to make people slide and, with time, cut it where they are standing. You earn Folds by walking and by making others lose their footing, so keep moving.",
+   "it": "Il mondo è un foglio e tu hai le forbici. Lo pieghi per attraversarlo, lo inclini per far scivolare la gente e, col tempo, lo tagli dove hanno i piedi. Le Pieghe si guadagnano camminando e facendo perdere l'equilibrio agli altri, quindi non fermarti."
   }
  }
 ]
