@@ -1,78 +1,135 @@
-<div class="top">
-<div class="scene" role="img" aria-label="$hero_alt"><div class="sky"></div><div class="drawing">
-$pieces
-</div></div>
-<a class="slip tongue" href="${root}$other" hreflang="$other_lang" lang="$other_lang">$other_name</a>
-<header class="menu">
-<a class="logo" href="${root}$home"><img src="${root}files/logo.webp" width="900" height="264" alt="Oxide20"></a>
-<h1>$h1</h1>
-<nav class="lines" aria-label="Oxide20">
-<img class="strip" src="${root}files/menu/strip.webp" alt="" width="711" height="267">
-<a href="$setup" class="on" data-who="all">$get</a>
-<a href="#table" data-who="0">$nav_table</a>
-<a href="#cast" data-who="1">$nav_cast</a>
-<a href="#stories" data-who="2">$nav_stories</a>
-<a href="#dice" data-who="3">$nav_dice</a>
-<a href="#create" data-who="4">$nav_create</a>
-</nav>
-<p class="version">$get_small <a href="#$needs_id">$needs_title</a></p>
+<header class="head">
+<a class="brand" href="#top" aria-label="Oxide20"><img src="${root}files/logo.webp" width="900" height="264" alt=""></a>
+<nav aria-label="Oxide20"><a href="#trailer">$nav_trailer</a><a href="#world">$nav_world</a><a href="#why">$nav_why</a><a href="#cast">$nav_cast</a><a href="#stories">$nav_stories</a><a href="#fifth">$nav_fifth</a></nav>
+<a class="lang" href="${root}$other" hreflang="$other_lang" lang="$other_lang">$other_name</a>
 </header>
+
+<section class="hero" id="top">
+<picture><source media="(max-aspect-ratio: 4/5)" srcset="${root}files/film/hero-tall.webp"><img src="${root}files/film/hero.webp" width="1920" height="1080" alt="$hero_alt" fetchpriority="high"></picture>
+<video class="back" muted loop playsinline preload="none" aria-hidden="true">
+<source src="${root}files/film/hero-tall.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)">
+<source src="${root}files/film/hero.mp4" type="video/mp4">
+</video>
+<div class="pitch">
+<img class="logo" src="${root}files/logo.webp" width="900" height="264" alt="Oxide20">
+<h1>$h1</h1>
+<p class="steam">$steam</p>
+<a class="call" href="#trailer" data-play><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16l13-8z"/></svg>$trailer_play</a>
+</div>
+<button type="button" class="hold" data-go="$film_go" hidden>$film_stop</button>
+</section>
+
+<section class="trailer" id="trailer" aria-labelledby="told">
+<h2 id="told">$told</h2>
+<div class="screen">
+<img src="${root}files/film/trailer.webp" srcset="${root}files/film/trailer-800.webp 800w, ${root}files/film/trailer.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy">
+<video controls preload="none" poster="${root}files/film/trailer-800.webp" playsinline width="1920" height="1080" aria-label="$trailer_label">
+<source src="${root}files/film/trailer-$lang.mp4" type="video/mp4" media="(min-width: 1500px)">
+<source src="${root}files/film/trailer-$lang-720.mp4" type="video/mp4">
+</video>
+<button type="button" class="play" aria-label="$trailer_play" hidden><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 2 97 29v54L50 110 3 83V29z"/><path class="tip" d="M38 33v46l38-23z"/></svg></button>
+</div>
+<p class="under">$trailer_note</p>
+</section>
+
+<section class="world" id="world">
+<div class="words"><h2>$film_title</h2><p>$film_text</p></div>
+<div class="reel"><div class="frame">
+$shots
+<ol class="pips" aria-hidden="true">$pips</ol>
+</div></div>
+</section>
+
+<section class="why" id="why">
+<h2>$why_title</h2>
+<div class="tv">
+<div class="set"><img src="${root}files/tv-$lang.webp" srcset="${root}files/tv-$lang-800.webp 800w, ${root}files/tv-$lang.webp 1600w" sizes="(max-aspect-ratio: 6/5) 100vw, 75vw" width="1600" height="900" alt="$tv_alt" loading="lazy"></div>
+<div class="words"><h3>$tv_title</h3><p>$tv_text</p></div>
+</div>
+<div class="phone">
+<div class="hand">$phone_pictures</div>
+<div class="words"><h3>$phone_title</h3><p>$phone_text</p>
+<div class="turnover" role="group" aria-label="$phone_label">$phone_buttons</div></div>
+</div>
+<div class="tv second">
+<div class="set"><img src="${root}files/second-$lang.webp" srcset="${root}files/second-$lang-800.webp 800w, ${root}files/second-$lang.webp 1600w" sizes="(max-aspect-ratio: 6/5) 100vw, 84vw" width="1600" height="900" alt="$second_alt" loading="lazy"></div>
+<div class="words"><h3>$second_title</h3><p>$second_text</p></div>
+</div>
+</section>
+
 <section class="table">
-<div class="words" id="table"><h2>$gm_title</h2><p>$gm_text</p></div>
+<div class="words"><h2>$gm_title</h2><p>$gm_text</p></div>
 <div class="compare">
-<img src="${root}files/gm-$lang.webp" width="1600" height="900" alt="$gm_alt" loading="lazy">
-<span class="slip left" aria-hidden="true">$gm_label</span>
+<img src="${root}files/gm-$lang.webp" srcset="${root}files/gm-$lang-800.webp 800w, ${root}files/gm-$lang.webp 1600w" sizes="100vw" width="1600" height="900" alt="$gm_alt" loading="lazy">
+<span class="tag left" aria-hidden="true">$gm_label</span>
 <div class="tear"></div>
-<div class="over"><img src="${root}files/player-$lang.webp" width="1600" height="900" alt="$player_alt" loading="lazy"><span class="slip right" aria-hidden="true">$player_label</span></div>
+<div class="over"><img src="${root}files/player-$lang.webp" srcset="${root}files/player-$lang-800.webp 800w, ${root}files/player-$lang.webp 1600w" sizes="100vw" width="1600" height="900" alt="$player_alt" loading="lazy"><span class="tag right" aria-hidden="true">$player_label</span></div>
 <input type="range" min="0" max="100" value="62" aria-label="$compare_label">
 </div>
 <p class="under">$gm_more</p>
 </section>
-</div>
+
+<section class="reasons">
+<h2>$reasons_title</h2>
+<dl>
+$reasons
+</dl>
+</section>
 
 <div class="edge hang" aria-hidden="true"></div>
 <section class="cast" id="cast">
-<div class="stage" aria-hidden="true">$figures<div class="floor"></div></div>
-<div class="sheet">
 <h2>$cast_title</h2>
-<div class="lines names" role="group" aria-label="$cast_title">
-<img class="strip" src="${root}files/menu/strip.webp" alt="" width="711" height="267">
+<div class="who">
+$heroes
+</div>
+<div class="pick" role="group" aria-label="$cast_title">
 $names
 </div>
-<div class="about" aria-live="polite">
-$abouts
-</div>
-</div>
-</section>
-
-<section class="stories" id="stories">
-<h2>$stories_title</h2>
-<article><img src="${root}files/place/ordalia.webp" width="1600" height="900" alt="$story1_alt" loading="lazy"><div><h3>$story1</h3><p>$story1_text</p><p class="long">$story1_long</p></div></article>
-<article><img src="${root}files/place/eleven-years.webp" width="1600" height="900" alt="$story2_alt" loading="lazy"><div><h3>$story2</h3><p>$story2_text</p><p class="long">$story2_long</p></div></article>
-<article><img src="${root}files/place/stonedry-vale.webp" width="1600" height="900" alt="$story3_alt" loading="lazy"><div><h3>$story3</h3><p>$story3_text</p><p class="long">$story3_long</p></div></article>
-</section>
-
-<div class="edge wall" aria-hidden="true"></div>
-<section class="dice" id="dice">
-<div class="throw"><canvas width="900" height="900" aria-hidden="true"></canvas><p class="result" aria-live="polite"></p></div>
-<div class="words"><h2>$dice_title</h2><p>$dice_text</p><p>$dice_more</p><button class="call" type="button" data-crit="$dice_crit" data-fumble="$dice_fumble">$dice_throw</button></div>
 </section>
 <div class="edge sheet-edge" aria-hidden="true"></div>
 
-<section class="create" id="create">
-<h2>$create_title</h2>
-<p>$create_text</p>
-<ul class="cards">
-<li><span class="print"><img src="${root}files/place/pines.webp" width="800" height="450" alt="" loading="lazy"><img src="${root}files/place/pines-gold.webp" width="800" height="450" alt="" loading="lazy"></span><div><h3>$way1</h3><p>$way1_text</p></div></li>
-<li><span class="print"><img src="${root}files/place/meadow.webp" width="800" height="450" alt="" loading="lazy"><img src="${root}files/place/meadow-gold.webp" width="800" height="450" alt="" loading="lazy"></span><div><h3>$way2</h3><p>$way2_text</p></div></li>
-<li><span class="print"><img src="${root}files/place/ash.webp" width="800" height="450" alt="" loading="lazy"><img src="${root}files/place/ash-gold.webp" width="800" height="450" alt="" loading="lazy"></span><div><h3>$way3</h3><p>$way3_text</p></div></li>
-</ul>
-<p class="more">$more_packs</p>
+<section class="stories" id="stories">
+<div class="words"><h2>$stories_title</h2><p>$stories_text</p></div>
+<div class="covers">
+$stories
+</div>
 </section>
 
-<section class="needs" id="$needs_id">
-<div class="page">
-<h2>$needs_title</h2>
+<section class="fifth" id="fifth">
+<img src="${root}files/story/fifth.webp" srcset="${root}files/story/fifth-800.webp 800w, ${root}files/story/fifth.webp 1200w" sizes="(max-aspect-ratio: 6/5) 100vw, 60vw" width="1200" height="800" alt="$fifth_alt" loading="lazy">
+<div class="words"><h2>$fifth_title</h2><p>$fifth_text</p><p>$fifth_more</p></div>
+</section>
+
+<section class="wide dice">
+<img src="${root}files/film/crit.webp" srcset="${root}files/film/crit-800.webp 800w, ${root}files/film/crit.webp 1120w" sizes="100vw" width="1280" height="720" alt="$dice_alt" loading="lazy">
+<video class="back" src="${root}files/film/crit.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+<div class="words"><h2>$dice_title</h2><p>$dice_text</p></div>
+</section>
+
+<section class="create" id="create">
+<div class="words"><h2>$create_title</h2><p>$create_text</p><p>$more_packs</p></div>
+<dl>
+<div><dt>$way1</dt><dd>$way1_text</dd></div>
+<div><dt>$way2</dt><dd>$way2_text</dd></div>
+<div><dt>$way3</dt><dd>$way3_text</dd></div>
+</dl>
+</section>
+
+<section class="wide last">
+<img src="${root}files/film/end.webp" srcset="${root}files/film/end-800.webp 800w, ${root}files/film/end.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy">
+<div class="words"><img src="${root}files/logo.webp" width="900" height="264" alt="Oxide20" loading="lazy"><h2>$steam</h2></div>
+</section>
+
+<section class="try" id="$try_id">
+<div class="words">
+<h2>$try_title</h2>
+<p>$last_text $try_note</p>
+<p><a class="call" href="$setup">$get</a></p>
+<p class="small">$get_small $install_warning $update_text</p>
+$sum
+</div>
+<div class="needs" id="$needs_id">
+<h3>$needs_title</h3>
 <table>
 <colgroup><col><col><col></colgroup>
 <thead><tr><td></td><th scope="col">$minimum</th><th scope="col">$recommended</th></tr></thead>
@@ -80,18 +137,6 @@ $abouts
 $needs
 </tbody>
 </table>
-<p class="note">$needs_note</p>
+<p class="small">$needs_note</p>
 </div>
-</section>
-
-<section class="last">
-<div class="words">
-<h2>$last_title</h2>
-<a class="call" href="$setup">$get_long</a>
-<p>$get_small</p>
-<h3>$install_title</h3><p>$install_warning</p>
-<h3>$update_title</h3><p>$update_text</p>
-$sum
-</div>
-<img src="${root}files/menu/boy.webp" width="482" height="394" alt="" loading="lazy">
 </section>

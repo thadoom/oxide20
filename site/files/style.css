@@ -1,212 +1,271 @@
-/* The inks of the game (crates/app/src/theme.rs) and the picture of its menu (crates/app/src/home/night.rs). */
-@font-face { font-family: Cinzel; src: url(Cinzel.woff2); font-weight: 400 900; font-display: swap }
-@font-face { font-family: Barlow; src: url(BarlowSemiCondensed-Medium.woff2); font-weight: 500; font-display: swap }
-@font-face { font-family: Barlow; src: url(BarlowSemiCondensed-Bold.woff2); font-weight: 700; font-display: swap }
+/* The page of the game. Colours of crates/app/src/theme.rs; the corners are cut like those of the O in the logo. */
+@font-face { font-family: OxideTitle; src: url(oxide-title.woff2); font-weight: 400 900; font-display: swap }
+@font-face { font-family: OxideText; src: url(oxide-text.woff2); font-weight: 400 500; font-display: swap }
+@font-face { font-family: OxideText; src: url(oxide-text-bold.woff2); font-weight: 700; font-display: swap }
 :root {
-  --paper: #eee5ca; --ink: #0f1e1a; --ink2: #3a5244; --shade: #1a2824; --top: #1c342d; --bone2: #bec8ac; --gold: #d4a03a;
-  --side: clamp(20px, 6vw, 110px);
+  --paper: #f0e6cd; --ink: #101e1c; --ink2: #3a5244; --shade: #1a2824; --top: #1c342d; --bone2: #c3ccb1; --gold: #d4a03a;
+  --side: clamp(20px, 6vw, 120px);
   --out: cubic-bezier(.16, 1, .3, 1);
-  /* One unit of the drawing of the menu, 1672 x 941. */
-  --k: min(100svh / 941, 100vw / 1672);
+  --cut: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
 }
 * { box-sizing: border-box; margin: 0 }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 40px }
-body { background: var(--ink); color: var(--paper); font: 500 1.25rem/1.5 Barlow, sans-serif }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px }
+body { background: var(--ink); color: var(--paper); font: 500 1.25rem/1.55 OxideText, sans-serif }
 main { overflow-x: clip }
-h1, h2, h3 { font-family: Cinzel, serif; font-weight: 800; line-height: 1.04; text-wrap: balance }
-h2 { font-size: clamp(2.1rem, 4.6vw, 5rem) }
-h3 { font-size: clamp(1.6rem, 2.4vw, 2.5rem) }
-p { max-width: 58ch; text-wrap: pretty }
+h1, h2, h3 { font-family: OxideTitle, serif; font-weight: 400; line-height: 1.06; text-wrap: balance }
+h2 { font-size: clamp(2.3rem, 5vw, 5.6rem) }
+h3 { font-size: clamp(1.7rem, 2.7vw, 3rem) }
+p { max-width: 56ch; text-wrap: pretty }
 a { color: inherit; text-underline-offset: .2em }
+button { font: inherit; color: inherit }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 5px }
 img { display: block; max-width: 100%; height: auto }
 code { font: 500 .9em/1.5 Consolas, monospace; overflow-wrap: anywhere }
-section { position: relative; padding: clamp(60px, 9vw, 150px) var(--side) }
+section { position: relative; padding: clamp(80px, 11vw, 200px) var(--side) }
+.words h2 + p { margin-top: 24px }
+.words p + p { margin-top: 14px }
+.small { font-size: 1.0625rem; color: var(--bone2) }
+.call { display: inline-flex; align-items: center; gap: .55em; border: 0; padding: .78em 1.5em .82em 1.3em; background: var(--gold); color: var(--ink); clip-path: var(--cut); font: 400 clamp(1.3rem, 1.6vw, 1.75rem)/1.1 OxideTitle, serif; text-decoration: none; cursor: pointer; transition: background-color 160ms }
+.call svg { width: .85em; fill: currentColor }
+.call:hover { background: var(--paper) }
+/* The clip would hide the outline: here the focus is a change of colour and a line inside. */
+.call:focus-visible { background: var(--paper); outline: 3px solid var(--ink); outline-offset: -8px }
 
-.slip { display: inline-block; padding: 11px 20px 12px 24px; background: var(--ink); color: var(--paper); font: 700 1.125rem/1.2 Barlow, sans-serif; text-decoration: none; clip-path: polygon(10px 3px, 100% 0, calc(100% - 6px) 100%, 0 calc(100% - 4px)) }
-a.slip:hover, a.slip:focus-visible { background: var(--gold); color: var(--ink) }
-.call { display: inline-block; border: 0; padding: .72em 1.5em .8em 1.3em; background: url(menu/strip.webp) center / 100% 100% no-repeat; color: var(--ink); font: 800 clamp(1.5rem, 2.3vw, 2.4rem)/1.1 Cinzel, serif; text-decoration: none; cursor: pointer; transition: transform 160ms var(--out) }
-.call:hover { transform: rotate(-1.2deg) scale(1.04) }
-.call:active { transform: scale(.97) }
+/* ---------------------------------------------------------------- the bar */
+.head { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; gap: clamp(18px, 2.6vw, 46px); height: 76px; padding: 0 var(--side); font-weight: 700; font-size: 1.0625rem }
+.head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: translateY(-101%); transition: transform 260ms var(--out) }
+.head.on::before { transform: none }
+.brand { margin-right: auto; visibility: hidden }
+.brand img { width: 170px }
+.head.on .brand { visibility: visible }
+.head nav { display: flex; gap: inherit }
+.head nav a, .lang { padding: 12px 0; text-decoration: none }
+.head nav a:hover, .lang:hover { color: var(--gold) }
+html:not(.js) .head { position: absolute }
+/* Without scripts the browser gives buttons to the silent films, and covers the pictures. */
+html:not(.js) .back, html:not(.js) .shot video { display: none }
 
-/* ---------------------------------------------------------------- the menu */
-.top { position: relative }
-.scene { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--paper) }
-.drawing { position: absolute; right: 0; bottom: 0; width: calc(1672 * var(--k)); height: calc(941 * var(--k)) }
-.piece { position: absolute; max-width: none; will-change: transform }
-/* What the drawing leaves free, above and on the left. */
-.sky { position: absolute; right: 0; top: 0; width: calc(1672 * var(--k)); bottom: calc(941 * var(--k) - 1px); background: linear-gradient(var(--gold), var(--gold)) 0 0 / calc(828 * var(--k)) 100% no-repeat }
-.sky::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(617 * var(--k)); background: var(--ink) }
-.panel { position: absolute; left: 0; top: 0; width: calc(828 * var(--k)); height: 100%; max-width: none }
-.sheet-left { position: absolute; right: calc(100% - 1px); top: -100svh; bottom: 0; width: 200vw; background: var(--ink) }
-.menu { position: relative; height: 100svh; margin-top: -100svh; padding-left: calc((100vw - 1672 * var(--k)) / 2 + 48 * var(--k)); padding-top: calc(100svh - 941 * var(--k)); pointer-events: none }
-.menu > * { pointer-events: auto }
-.logo { display: block; width: calc(484 * var(--k)); padding-top: calc(28 * var(--k)); margin-left: calc(-5 * var(--k)) }
-.menu h1 { width: calc(400 * var(--k)); margin: calc(12 * var(--k)) 0 calc(22 * var(--k)); font: 500 max(15px, 25 * var(--k))/1.35 Barlow, sans-serif; text-wrap: pretty }
-.lines { position: relative; display: flex; flex-direction: column; align-items: flex-start }
-.lines a, .lines button { position: relative; display: block; border: 0; background: none; padding: 0; cursor: pointer; font: 800 calc(51 * var(--k))/calc(76 * var(--k)) Cinzel, serif; color: var(--paper); text-decoration: none; white-space: nowrap; transform-origin: 0 50%; transition: transform 220ms var(--out), color 120ms }
-.lines .on { color: var(--ink); transform: scale(1.14) }
-/* The strip is always under the line in hand: that is how this menu shows where one is. */
-.lines :focus-visible { outline: none }
-.strip { position: absolute; left: 0; top: 0; max-width: none; width: calc(330 * var(--k)); height: calc(112 * var(--k)); transform: translate(calc(-36 * var(--k)), calc(-17 * var(--k))) scaleX(1.25); transform-origin: 0 50%; transition: transform 300ms cubic-bezier(.3, 1.35, .5, 1) }
-.version { margin-top: calc(20 * var(--k)); width: calc(330 * var(--k)); font-size: max(14px, 20 * var(--k)); line-height: 1.35; color: var(--bone2) }
-.tongue { position: absolute; right: 26px; top: 20px; z-index: 2 }
+/* ---------------------------------------------------------------- the opening */
+.hero { min-height: 100svh; display: flex; align-items: flex-end; padding-top: 110px; padding-bottom: clamp(48px, 9svh, 120px); isolation: isolate; overflow: hidden }
+.hero picture img, .back, .wide > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover }
+/* The words need a dark ground whatever the film shows. */
+.hero::before, .wide::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #101e1ce0, #101e1c99 34%, #101e1c00 62%), linear-gradient(0deg, #101e1c, #101e1c00 26%) }
+.pitch { max-width: min(640px, 46vw) }
+.logo { width: clamp(280px, 40vw, 700px) }
+.hero h1 { margin-top: clamp(18px, 3svh, 36px); font: 500 clamp(1.25rem, 1.75vw, 2rem)/1.4 OxideText, sans-serif; max-width: 26ch; text-wrap: pretty }
+.steam { margin-top: 14px; color: var(--gold); font: 400 clamp(1.7rem, 2.6vw, 3rem)/1.1 OxideTitle, serif }
+.pitch .call { margin-top: clamp(22px, 4svh, 44px) }
+.hold { position: absolute; right: var(--side); bottom: clamp(20px, 5svh, 56px); padding: 11px 0; border: 0; background: none; font-size: 1.0625rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer }
+.hold:hover { color: var(--gold) }
 
-/* ---------------------------------------------------------------- the table */
-.table { padding-top: 62svh }
-.words h2 + p { margin-top: 22px }
-.table .words { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 20px clamp(28px, 5vw, 90px); align-items: end }
-.compare { --x: .62; position: relative; margin: clamp(32px, 4vw, 64px) calc(var(--side) * -.45) 0; overflow: hidden; clip-path: polygon(.6% 1.2%, 99.2% 0, 100% 98.6%, 0 100%) }
+/* ---------------------------------------------------------------- the trailer */
+.trailer { padding-top: clamp(60px, 7vw, 130px) }
+.trailer h2 { font-size: clamp(2.5rem, 6.6vw, 7.6rem); max-width: 15ch }
+.screen { position: relative; margin: clamp(34px, 5vw, 84px) auto 0; background: #0a1211; aspect-ratio: 16 / 9; max-width: calc((100svh - 110px) * 16 / 9) }
+.screen > img, .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.play { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; border: 0; background: none; cursor: pointer }
+.play[hidden] { display: none }
+.play svg { width: clamp(76px, 10vw, 168px); fill: var(--gold); transition: fill 160ms }
+.play .tip { fill: var(--ink) }
+.play:hover svg { fill: var(--paper) }
+.play:focus-visible { outline-offset: -10px }
+.under { margin-top: 24px }
+
+/* ---------------------------------------------------------------- the world: one sheet tears and shows the next */
+.world { padding: 0 }
+.world > .words { padding: 0 var(--side) clamp(48px, 6vw, 110px); display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 24px clamp(28px, 6vw, 110px); align-items: end }
+.shot { position: relative; margin: 0; overflow: hidden; background: var(--gold) }
+.shot .in { position: relative; aspect-ratio: 16 / 9; background: var(--shade) }
+.shot .in > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.shot figcaption { padding: 24px var(--side) 40px; background: var(--ink) }
+.shot h3 { font-size: clamp(2.5rem, 6.2vw, 7rem) }
+.shot p { margin-top: 12px; max-width: 40ch }
+.pips { display: none; list-style: none; padding: 0 }
+.live .reel { height: calc(var(--n) * 100svh + 100svh) }
+.live .frame { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--shade) }
+.live .shot { --at: calc(112% - var(--p, 0) * 124%); position: absolute; inset: 0; visibility: hidden }
+.live .shot.near { visibility: visible }
+.live .shot:not(:first-child), .live .shot:not(:first-child) .in { clip-path: polygon(calc(var(--at) + 2.4%) 0, calc(var(--at) + 3.4%) 7%, calc(var(--at) + 1.1%) 13%, calc(var(--at) + 2.2%) 24%, calc(var(--at) - .4%) 33%, calc(var(--at) + 1.3%) 41%, calc(var(--at) + .2%) 52%, calc(var(--at) + 1.6%) 60%, calc(var(--at) - 1.4%) 71%, calc(var(--at) + .3%) 79%, calc(var(--at) - 1.8%) 90%, calc(var(--at) - .9%) 100%, 101% 100%, 101% 0) }
+.live .shot:not(:first-child) .in { --at: calc(112% - var(--p, 0) * 124% + clamp(9px, 1.1vw, 20px)) }
+.live .shot .in { position: absolute; inset: 0; aspect-ratio: auto }
+.live .shot figcaption { position: absolute; inset: auto 0 0; padding: 26svh var(--side) clamp(44px, 9svh, 110px); background: linear-gradient(0deg, #101e1cf2, #101e1cb0 45%, #101e1c00) }
+.live .pips { position: absolute; z-index: 9; right: var(--side); bottom: clamp(48px, 9svh, 114px); display: flex; gap: 10px }
+.pips svg { display: block; width: 18px; fill: none; stroke: var(--paper); stroke-width: 9; overflow: visible }
+.pips .on svg { fill: var(--gold); stroke: var(--gold) }
+
+/* ---------------------------------------------------------------- the TV, the phone and the second screen */
+.why { overflow: hidden }
+.why h2 { max-width: 19ch }
+.tv, .phone { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 56px); align-items: end }
+.tv { margin-top: clamp(40px, 5vw, 90px) }
+.set { grid-column: 1 / 10; grid-row: 1; margin-left: calc(var(--side) * -1); border: solid #060c0b; border-width: clamp(6px, .8vw, 14px) clamp(6px, .8vw, 14px) clamp(12px, 1.7vw, 30px) 0 }
+.set img { width: 100% }
+.tv .words { grid-column: 10 / -1; padding-bottom: 6px }
+.tv h3, .phone h3 { font-size: clamp(1.8rem, 2.9vw, 3.3rem) }
+.why h3 + p { margin-top: 16px }
+.phone { position: relative; z-index: 2; margin-top: clamp(-190px, -9vw, -60px); align-items: center }
+.hand { grid-column: 6 / 10; position: relative; width: min(100%, 370px); justify-self: center; border: solid #060c0b; border-width: 16px 9px; border-radius: 30px; background: #060c0b; box-shadow: 0 0 0 2px #3a5244 }
+.hand img { width: 100%; border-radius: 14px }
+.hand img:not(:first-child) { position: absolute; inset: 0; height: 100% }
+.hand img:not(.on) { visibility: hidden }
+.phone .words { grid-column: 1 / 6; grid-row: 1; padding-top: clamp(80px, 13vw, 240px) }
+.turnover { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px }
+.turnover button { min-height: 48px; padding: 10px 24px 11px; border: 0; background: var(--top); clip-path: var(--cut); font-weight: 700; cursor: pointer; transition: background-color 160ms, color 160ms }
+.turnover [aria-pressed=false]:hover { background: var(--ink2) }
+.turnover [aria-pressed=true] { background: var(--paper); color: var(--ink) }
+.turnover button:focus-visible { outline-offset: -7px }
+html:not(.js) .turnover { display: none }
+.second .set { grid-column: 3 / -1; margin: 0 calc(var(--side) * -1) 0 0; border-left-width: clamp(6px, .8vw, 14px); border-right-width: 0 }
+.second .words { grid-column: 3 / 9; grid-row: 2; padding-top: 34px }
+.reasons dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 6vw, 120px); margin-top: clamp(30px, 4vw, 70px) }
+.reasons h2 { font-size: clamp(2rem, 3.4vw, 3.8rem) }
+.reasons dl div { padding: 26px 0 32px; border-top: 1px solid #f0e6cd55 }
+dt { font: 400 clamp(1.5rem, 2.2vw, 2.3rem)/1.1 OxideTitle, serif }
+dd { margin: 8px 0 0; max-width: 48ch }
+
+/* ---------------------------------------------------------------- what the GM sees, and what the players see */
+.table .words { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 20px clamp(28px, 6vw, 110px); align-items: end }
+.compare { --x: .62; position: relative; margin: clamp(34px, 4.6vw, 76px) calc(var(--side) * -1) 0; overflow: hidden }
 .compare img { width: 100% }
 .over, .tear { --at: calc(30px + (100% - 60px) * var(--x)); display: block; position: absolute; inset: 0; clip-path: polygon(var(--at) 0, calc(var(--at) + 1.1%) 9%, calc(var(--at) - .4%) 17%, calc(var(--at) + .5%) 28%, calc(var(--at) - 1%) 39%, calc(var(--at) + .9%) 47%, calc(var(--at) + .1%) 60%, calc(var(--at) + 1.2%) 71%, calc(var(--at) - .7%) 82%, calc(var(--at) + .4%) 91%, calc(var(--at) - .3%) 100%, 100% 100%, 100% 0) }
 .tear { background: var(--gold); transform: translateX(-9px) }
-.compare .slip { position: absolute; top: 9%; font-size: clamp(1rem, 1.5vw, 1.5rem) }
-.compare .left { left: 7% }
-.compare .right { right: 3.4% }
+.tag { position: absolute; top: 20%; padding: 9px 22px 10px; background: var(--ink); clip-path: var(--cut); font-weight: 700; font-size: clamp(1rem, 1.4vw, 1.5rem); line-height: 1.2 }
+.tag.left { left: var(--side) }
+.tag.right { right: var(--side) }
 .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: none; cursor: ew-resize; touch-action: pan-y }
 .compare input::-webkit-slider-thumb { appearance: none; width: 60px; height: 60px; background: url(icon-d20.svg) center / contain no-repeat }
 .compare input::-moz-range-thumb { border: 0; width: 60px; height: 60px; background: url(icon-d20.svg) center / contain no-repeat }
 .compare input:focus-visible { outline-offset: -8px }
-.under { margin-top: 26px }
 
-/* ---------------------------------------------------------------- the cast */
-.edge { height: clamp(46px, 7.5vw, 120px); margin-bottom: -1px; background: center / 100% 100% no-repeat; position: relative; z-index: 1 }
-.wall { background-image: url(edge-wall.svg) }
-/* Here the sheet above hangs over the wall and over the next sheet. */
-.hang { background-image: url(edge-hang.svg); margin-bottom: calc(-1 * clamp(46px, 7.5vw, 120px)); z-index: 5 }
+/* ---------------------------------------------------------------- the classes, and the shadows they throw */
+.edge { height: clamp(46px, 7.5vw, 120px); margin-bottom: -1px; background: center / 100% 100% no-repeat; position: relative; z-index: 3 }
+.hang { background-image: url(edge-hang.svg); margin-bottom: calc(-1 * clamp(46px, 7.5vw, 120px)) }
 .sheet-edge { background-image: url(edge-sheet.svg); background-color: var(--paper) }
-.cast { background: var(--paper); padding: 0; min-height: max(760px, 100svh); display: grid; grid-template-columns: minmax(0, 1fr) clamp(430px, 38vw, 700px); overflow: hidden }
-.stage { position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 6vw 5.2svh 3.5vw }
-.floor { position: absolute; left: 0; right: -20vw; bottom: -2px; height: 12svh; background: var(--shade); clip-path: polygon(0 22%, 17% 6%, 31% 17%, 52% 0, 70% 14%, 88% 4%, 100% 12%, 100% 100%, 0 100%) }
-.figure { position: relative; width: min(20%, 21svh); margin: 0 -2%; transform-origin: 50% 100%; transition: transform 420ms var(--out) }
-.figure > img { position: relative; z-index: 2; width: 100%; filter: saturate(.8) brightness(.82); transition: filter 220ms }
-.figure > .shadow { position: absolute; z-index: 1; left: 0; bottom: 0; filter: none; transform-origin: 50% 100%; transform: scale(1.35) skewX(-7deg); transition: transform 620ms cubic-bezier(.3, 1.25, .5, 1) }
-.floor { z-index: 1 }
-.figure.on > img { filter: none; transform: scale(1.22); transform-origin: 50% 100%; z-index: 3 }
-.figure.on > .shadow { transform: scale(1.85) skewX(-5deg) translateX(-7%) }
-.figure.on:first-child > .shadow { transform: scale(1.85) skewX(5deg) translateX(12%) }
-.sheet { position: relative; z-index: 4; background: var(--ink); padding: clamp(100px, 10vw, 170px) var(--side) 50px 40px; display: flex; flex-direction: column; justify-content: center }
-.sheet::before, .sheet::after { content: ""; position: absolute; top: -2px; bottom: -2px; right: 100%; z-index: -1 }
-.sheet::before { width: 6.4vw; background: var(--gold); clip-path: polygon(0 0, 30% 9%, 26% 15%, 58% 27%, 52% 34%, 76% 46%, 70% 58%, 88% 66%, 78% 74%, 92% 84%, 84% 100%, 100% 100%, 100% 0) }
-.sheet::after { right: calc(100% - 2px); width: 5vw; background: var(--ink); clip-path: polygon(14% 0, 40% 8%, 34% 17%, 66% 25%, 60% 37%, 86% 48%, 78% 57%, 100% 69%, 84% 80%, 98% 90%, 88% 100%, 100% 100%, 100% 0) }
-.names { margin-top: 28px }
-.names button { font-size: clamp(1.45rem, 2.3vw, 2.4rem); line-height: 1.62 }
-.names .on { transform: scale(1.08) }
-.names .strip { height: calc(1.88 * clamp(1.45rem, 2.3vw, 2.4rem)); width: 300px }
-.about { display: grid; margin-top: 26px }
-.about p { grid-area: 1 / 1; visibility: hidden }
-.about .on { visibility: visible }
-html:not(.js) .about p { grid-area: auto; visibility: visible }
-html:not(.js) .about p + p { margin-top: 14px }
+.cast { background: var(--paper); color: var(--ink); overflow: hidden; padding-bottom: 30px; padding-top: clamp(110px, 12vw, 210px) }
+.cast > h2 { position: relative; z-index: 1; margin-left: 51.3%; font-size: clamp(1.7rem, 2.4vw, 2.6rem) }
+.who { position: relative; min-height: min(78svh, 58vw) }
+.who article { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; visibility: hidden }
+.who .on { visibility: visible }
+.figure { position: relative; height: 100%; display: flex; justify-content: center; align-items: flex-end }
+.figure img { position: relative; height: 92%; width: auto; max-width: none }
+.figure .shadow { position: absolute; bottom: 0; left: 50%; transform: translateX(-64%) scale(1.45) skewX(7deg); transform-origin: 50% 100%; transition: transform 700ms var(--out) }
+.who article:not(.on) .shadow { transform: translateX(-54%) scale(1.02) skewX(2deg); transition: none }
+.said { position: relative; padding: 0 0 6svh }
+.said h3 { font-size: clamp(2.8rem, 6.4vw, 7.4rem); line-height: .98 }
+.said p { margin-top: 26px; max-width: 42ch }
+.pick { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 3px solid var(--ink); margin-top: -3px; background: var(--paper) }
+.pick button { display: flex; align-items: center; gap: 14px; min-height: 92px; padding: 10px 8px; border: 0; background: none; text-align: left; font-weight: 700; font-size: 1.0625rem; line-height: 1.2; cursor: pointer; transition: background-color 160ms, color 160ms }
+.pick img { flex: none; width: 56px; height: 72px; object-fit: cover; object-position: 50% 0 }
+.pick [aria-pressed=false]:hover { background: #101e1c1c }
+.pick [aria-pressed=true] { background: var(--ink); color: var(--paper) }
+.pick button:focus-visible { outline: 3px solid var(--ink2); outline-offset: -5px }
+html:not(.js) .who article { position: relative; visibility: visible; min-height: 60vw }
+html:not(.js) .pick { display: none }
 
 /* ---------------------------------------------------------------- stories */
-.stories h2 { max-width: 14ch }
-.stories article { position: relative; width: min(100%, 1240px); margin-top: clamp(44px, 6vw, 100px) }
-.stories article:nth-of-type(2) { margin-left: auto }
-.stories img { width: 100%; clip-path: polygon(0 1.6%, 99.4% 0, 100% 97%, .8% 100%) }
-.stories article:nth-of-type(2) img { clip-path: polygon(.7% 0, 100% 2%, 99.2% 100%, 0 97.6%) }
-.stories article > div { position: absolute; left: -1.2%; bottom: -34px; width: min(560px, 88%); padding: 30px 40px 32px; background: var(--top); clip-path: polygon(0 9px, 100% 0, 98.6% 100%, .8% calc(100% - 7px)) }
-.stories article:nth-of-type(2) > div { left: auto; right: -1.2% }
-.stories h3 { font-size: clamp(1.8rem, 3.2vw, 3.2rem) }
-.stories article p { margin-top: 12px }
-.long { color: var(--gold); font-weight: 700 }
+.covers { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(56px, 7vw, 130px) clamp(20px, 3vw, 56px); margin-top: clamp(40px, 5vw, 90px) }
+.covers article { grid-column: span 6 }
+.covers article:nth-child(odd):not(:first-child) { margin-top: clamp(0px, 8vw, 150px) }
+.covers article:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end }
+.covers article:first-child img { grid-column: 1 / 9; margin-left: calc(var(--side) * -1); width: calc(100% + var(--side)); max-width: none }
+.covers article:first-child > div { grid-column: 9 / -1 }
+.covers img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover }
+.covers article:not(:first-child) > div { margin-top: 24px }
+.covers article:first-child h3 { font-size: clamp(2.2rem, 4.2vw, 4.8rem) }
+.covers p { margin-top: 12px; max-width: 48ch }
+.covers .long { color: var(--gold); font-weight: 700 }
 
-/* ---------------------------------------------------------------- dice */
-.dice { background: var(--paper); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px clamp(20px, 5vw, 90px); align-items: center; padding-top: 40px; padding-bottom: 40px }
-.throw { position: relative }
-.throw canvas { width: 100%; max-width: 680px; margin: auto; display: block; cursor: pointer }
-.result { position: absolute; left: 0; right: 0; bottom: 0; margin: auto; max-width: none; text-align: center; font: 800 clamp(1.6rem, 3vw, 3rem)/1.1 Cinzel, serif }
-.dice p + p { margin-top: 14px }
-.dice .call { margin: 26px 0 0 -14px }
-html:not(.js) .throw, html:not(.js) .dice .call { display: none }
+/* ---------------------------------------------------------------- fifth edition */
+.fifth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: stretch; gap: 0; padding: 0; background: var(--top) }
+.fifth .words { order: -1; align-self: center; padding: clamp(60px, 7vw, 130px) clamp(28px, 5vw, 90px) clamp(60px, 7vw, 130px) var(--side) }
+.fifth h2 { font-size: clamp(2.1rem, 3.9vw, 4.4rem) }
+.fifth img { width: 100%; height: 100%; min-height: 46vw; object-fit: cover }
 
-/* ---------------------------------------------------------------- create, and the packs */
-.create > p { margin-top: 20px }
-.cards { list-style: none; padding: 0; margin-top: clamp(34px, 4vw, 60px); display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: clamp(16px, 1.8vw, 30px) }
-.cards li { position: relative; display: flex; flex-direction: column; min-width: 0 }
-.print { position: relative; display: block; clip-path: polygon(0 1%, 100% 0, 99.4% 100%, .4% 100%); height: clamp(190px, 21vw, 340px) }
-.print img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-.print img + img { opacity: 0; transition: opacity 160ms }
-.cards div { flex: 1; margin-top: -26px; position: relative; background: var(--top); padding: 28px 28px 30px; overflow-wrap: anywhere; clip-path: polygon(0 13px, 100% 0, 99.2% 100%, .6% calc(100% - 5px)); transition: background-color 160ms, color 160ms }
-.cards h2 { font-size: clamp(1.6rem, 2.4vw, 2.3rem) }
-.cards p { margin-top: 10px }
-.cards .long { color: inherit }
-.cards li:hover div { background: var(--gold); color: var(--ink) }
-.cards li:hover .print img + img { opacity: 1 }
-.create .more { margin-top: 34px }
+/* ---------------------------------------------------------------- a film as wide as the page, with words on it */
+.wide { min-height: 100svh; display: flex; align-items: flex-end; isolation: isolate; overflow: hidden; padding-bottom: clamp(56px, 11svh, 140px) }
+.dice .words { max-width: min(620px, 46vw) }
+.last::before { background: linear-gradient(0deg, #101e1c, #101e1c66 50%, #101e1c00) }
+.last .words img { width: clamp(280px, 46vw, 820px) }
+.last h2 { margin-top: 20px; color: var(--gold) }
 
-/* ---------------------------------------------------------------- a page of paper */
-.needs { padding-top: 0 }
-.page { background: var(--paper); color: var(--ink); max-width: 1180px; margin: auto; padding: clamp(34px, 5.4vw, 84px) clamp(24px, 6vw, 96px) clamp(40px, 6vw, 92px); clip-path: polygon(0 .8%, 99.3% 0, 100% 99%, .7% 100%); transform: rotate(-.5deg) }
-.page h2 + p { margin-top: 20px }
-.page p + p { margin-top: 12px }
-table { width: 100%; margin-top: 30px; border-collapse: collapse; table-layout: fixed }
-th, td { text-align: left; vertical-align: top; padding: 13px 22px 13px 0; border-bottom: 1px solid #0f1e1a40 }
-thead td, thead th { border-bottom: 3px solid var(--ink) }
-thead th { font: 800 1.5rem/1.2 Cinzel, serif }
-tbody th { font-weight: 700 }
-col:first-child { width: 19% }
-.note { margin-top: 24px; color: var(--ink2); font-size: 1.0625rem; max-width: 78ch }
+/* ---------------------------------------------------------------- create */
+.create { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px clamp(28px, 6vw, 120px); align-items: start }
+.create dl { border-top: 3px solid var(--paper) }
+.create dl div { padding: 26px 0 28px; border-bottom: 1px solid #f0e6cd55 }
 
-/* ---------------------------------------------------------------- the end */
-.last { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%); gap: 20px; padding-top: 20px; padding-bottom: 0; align-items: end; overflow: hidden }
-.last .words { padding-bottom: 80px }
-.last .call { margin: 26px 0 14px -14px; font-size: clamp(1.7rem, 3.2vw, 3.2rem) }
-.last h3 { font-size: 1.5rem; margin-top: 34px }
-.last h3 + p { margin-top: 8px }
-.last > img { width: 100%; max-width: 760px; justify-self: end; margin-right: calc(var(--side) * -.6) }
-.sum { margin-top: 26px; color: var(--bone2); font-size: 1rem }
-footer { background: var(--top); padding: 30px var(--side) 40px; font-size: 1.0625rem; color: var(--bone2) }
-footer p { max-width: none }
+/* ---------------------------------------------------------------- the first version */
+.try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 60px clamp(28px, 6vw, 120px); align-items: start; padding-top: clamp(60px, 7vw, 130px) }
+.try h2 { font-size: clamp(2rem, 3.4vw, 3.8rem) }
+.try .call { margin: 14px 0 12px }
+.try h3 { font-size: clamp(1.5rem, 2.2vw, 2.3rem) }
+.sum { margin-top: 20px; color: var(--bone2); font-size: 1rem }
+table { width: 100%; margin: 22px 0 20px; border-collapse: collapse; table-layout: fixed; font-size: 1.125rem }
+th, td { text-align: left; vertical-align: top; padding: 12px 20px 12px 0; border-bottom: 1px solid #f0e6cd40 }
+thead td, thead th { border-bottom: 2px solid var(--paper) }
+thead th, tbody th { font-weight: 700 }
+col:first-child { width: 20% }
+footer { padding: 34px var(--side) 44px; font-size: 1.0625rem; color: var(--bone2); border-top: 1px solid #f0e6cd30 }
+footer p { max-width: 100ch }
 footer p + p { margin-top: 8px }
 footer p:last-child a { margin-right: 20px; display: inline-block; padding: 10px 0 }
 
 /* ---------------------------------------------------------------- the list of packs */
 .bar { display: flex; justify-content: space-between; align-items: center; padding: 28px var(--side) }
 .bar img { width: clamp(170px, 20vw, 300px) }
-.bar .slip { background: var(--top) }
 .library { padding-top: 40px }
 .library h1 { font-size: clamp(2.3rem, 5.4vw, 6rem) }
 .library h1 + p { margin-top: 20px }
-.library .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)) }
-.library .cards a { display: inline-block; margin-top: 14px; font-weight: 700; padding: 6px 0 }
+.cards { list-style: none; padding: 0; margin-top: clamp(34px, 4vw, 60px); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: clamp(16px, 1.8vw, 30px) }
+.cards li { min-width: 0; background: var(--top) }
+.print { display: block; position: relative; height: 240px; overflow: hidden }
+.print img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: clip-path 420ms var(--out) }
+.print img:last-child { clip-path: inset(0 0 0 100%) }
+.cards li:hover .print img:last-child, .cards li:focus-within .print img:last-child { clip-path: inset(0) }
+.cards div { padding: 24px 26px 28px; overflow-wrap: anywhere }
+.cards h2 { font-size: 1.9rem }
+.cards p { margin-top: 10px }
+.cards a { display: inline-block; margin-top: 12px; padding: 8px 0; font-weight: 700; color: var(--gold) }
+.yours { padding-top: 0 }
 
-@media (max-aspect-ratio: 6/5) {
-  /* Upright: the wall and the table above, the sheet with the menu below. */
-  .scene { --k: calc(100vw / 1290); position: relative; height: calc(900 * var(--k)) }
-  .sky, .panel, .sheet-left { display: none }
-  .menu { --k: clamp(.74px, .2vw, 1.2px); height: auto; margin-top: 0; padding: 0 var(--side) 30px }
-  .menu::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 3px); height: 44px; background: url(edge-sheet.svg) center / 100% 100% no-repeat; pointer-events: none }
-  .logo { width: min(74vw, 420px); padding-top: 6px }
-  .menu h1 { width: auto; font-size: 1.1875rem; margin: 12px 0 26px }
-  .version { width: auto; font-size: 1.0625rem; margin-top: 14px }
-  .tongue { top: 12px; right: 12px }
-  .table { padding-top: 60px }
-  .table .words, .dice, .last { grid-template-columns: minmax(0, 1fr) }
-  .compare { margin-left: calc(var(--side) * -.6); margin-right: calc(var(--side) * -.6) }
-  .compare img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 88% 50% }
-  .cast { grid-template-columns: minmax(0, 1fr); min-height: 0 }
-  .stage { height: min(112vw, 70svh); padding: 0 }
-  .figure, .figure:first-child { position: absolute; left: 0; right: 0; bottom: 22px; width: max-content; height: 62%; margin: auto; visibility: hidden }
-  .figure > img { height: 100%; width: auto; max-width: none }
-  .figure.on { visibility: visible }
-  .figure.on > img { transform: none }
-  .figure.on > .shadow, .figure.on:first-child > .shadow { transform: scale(1.5) skewX(-6deg) translateX(-12%) }
-  .floor { right: 0; height: 60px }
-  .sheet { padding: 24px var(--side) 50px }
-  .names button { line-height: 44px }
-  .sheet::before, .sheet::after { display: none }
-  .stories article { margin-top: 34px }
-  .stories article > div, .stories article:nth-of-type(2) > div { position: relative; left: 0; right: auto; bottom: 26px; width: 94%; padding: 24px 24px 26px }
-  .cards { grid-template-columns: minmax(0, 1fr) }
-  .print { height: 52vw }
-  .last .words { padding-bottom: 20px }
-  .last > img { max-width: 420px }
+@media (max-width: 1160px) {
+  .head { height: 64px }
+  .head nav { display: none }
 }
-@media (max-height: 520px) and (min-aspect-ratio: 6/5) {
-  .menu h1, .version { font-size: 12px }
-  .menu h1 { margin: 4px 0 8px }
-  .version { margin-top: 4px }
+@media (max-aspect-ratio: 6/5) {
+  .hero::before, .wide::before { background: linear-gradient(0deg, #101e1c 12%, #101e1ce6 38%, #101e1c00 72%) }
+  .pitch, .dice .words { max-width: none }
+  .logo { width: min(82vw, 520px) }
+  .hold { position: static; order: 2; align-self: flex-start; margin-top: 10px }
+  .hero { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding-bottom: 26px }
+  .screen { margin-left: calc(var(--side) * -1); margin-right: calc(var(--side) * -1) }
+  .world > .words, .table .words, .fifth, .create, .try { grid-template-columns: minmax(0, 1fr) }
+  .compare img { aspect-ratio: 1; object-fit: cover; object-position: 88% 50% }
+  .cast > h2 { margin: 0 0 24px }
+  .who { min-height: 0; display: grid }
+  .who article { position: relative; inset: auto; grid-area: 1 / 1; grid-template-columns: minmax(0, 1fr); align-items: start }
+  .figure { height: 104vw }
+  .said { padding: 26px 0 30px }
+  .said p { margin-top: 14px }
+  .figure::after { content: ""; position: absolute; left: calc(var(--side) * -1); right: calc(var(--side) * -1); bottom: 0; border-bottom: 3px solid var(--ink) }
+  .pick { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0 }
+  .pick button { flex-direction: column; justify-content: flex-start; gap: 6px; text-align: center; font-size: 1rem }
+  .covers article, .covers article:first-child { grid-column: 1 / -1; display: block }
+  .covers article:nth-child(odd):not(:first-child) { margin-top: 0 }
+  .covers img, .covers article:first-child img { margin: 0 calc(var(--side) * -1); width: calc(100% + 2 * var(--side)); max-width: none }
+  .covers article > div { margin-top: 20px }
+  .tv, .phone { display: flex; flex-direction: column; align-items: stretch; gap: 24px; margin-top: 60px }
+  .set, .second .set { margin: 0 calc(var(--side) * -1); border-left-width: 0; border-right-width: 0 }
+  .second .set img { aspect-ratio: 8 / 9; object-fit: cover; object-position: 100% 0 }
+  .dice > img, .dice > .back { height: 64% }
+  .hand { width: min(74vw, 340px) }
+  .hand { align-self: center }
+  .phone .words { padding: 0 }
+  .reasons dl { grid-template-columns: minmax(0, 1fr) }
+  .live .pips { right: auto; left: var(--side); bottom: 26px }
+  .live .shot figcaption { padding-bottom: 74px }
+  .figure .shadow { transform: translateX(-66%) scale(1.08) skewX(7deg) }
+  .fifth .words { order: 0; padding: 36px var(--side) 60px }
+  .fifth img { min-height: 0; aspect-ratio: 3 / 2 }
 }
 @media (max-width: 600px) {
   body { font-size: 1.1875rem }
@@ -214,19 +273,9 @@ footer p:last-child a { margin-right: 20px; display: inline-block; padding: 10px
   table, tbody, thead, tr { display: block }
   thead tr, tbody tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px }
   thead td { display: none }
-  tbody tr { border-bottom: 1px solid #0f1e1a40; padding: 10px 0 }
-  tbody th { grid-column: 1 / -1; color: var(--ink2) }
+  tbody tr { border-bottom: 1px solid #f0e6cd40; padding: 10px 0 }
+  tbody th { grid-column: 1 / -1; color: var(--bone2) }
   tbody th, tbody td { border: 0; padding: 2px 0 }
-  thead th { font-size: 1.125rem }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0s !important } }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth }
-  @supports (animation-timeline: view()) {
-    .stories article > div { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 90% }
-    .stories article:nth-of-type(2) > div { --from: 90px }
-    .last > img { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80% }
-  }
-}
-@keyframes slide { from { transform: translateX(var(--from, -90px)) rotate(-2deg) } }
-@keyframes rise { from { transform: translateY(45%) } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }

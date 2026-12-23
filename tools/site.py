@@ -49,24 +49,13 @@ def row(pack, w, lang, root):
     return f'<li><span class="print">{pictures}</span><div><h2>{said(pack["name"], lang)}</h2><p>{said(pack["description"], lang)}</p><p class="long">{by}, {escape(pack["license"])}</p>{file}</div></li>'
 
 
-# The picture of the menu of the game, from the back to the front.
-ORDER = "corner shadow-knight shadow-witch shadow-archer shadow-giant shadow-goblin pool ground chairs big master woman table boy man books-left books-right".split()
-
-
-def piece(name, at, root):
-    """One of them, in parts of the 1672 x 941 of the whole."""
-    x, y, w, h, px, py = at
-    style = f"left:{x / 16.72:.3f}%;top:{y / 9.41:.3f}%;width:{w / 16.72:.3f}%;height:{h / 9.41:.3f}%;transform-origin:{(px - x) / w:.2%} {(py - y) / h:.2%}"
-    return f'<img class="piece" data-piece="{name}" src="{root}files/menu/{name}.webp" alt="" style="{style}">'
-
-
 def main(out, release):
     packs = json.loads((out / "listing/index.json").read_text(encoding="utf-8"))["packs"]
     new = released(release.read_text(encoding="utf-8"))
     if new:
         (out / "version.json").write_text(json.dumps(new), encoding="utf-8")
     shutil.copytree(HERE / "files", out / "files", dirs_exist_ok=True)
-    pieces, cast = json.loads(read("pieces.json")), json.loads(read("cast.json"))
+    cast = json.loads(read("cast.json"))
     folder = {"en": "", "it": "it/"}
     for lang, w in json.loads(read("words.json")).items():
         other = "it" if lang == "en" else "en"
@@ -79,13 +68,21 @@ def main(out, release):
             v["packs"] = "\n".join(row(p, w, lang, root) for p in packs) or f'<li><div><p>{w["packs_none"]}</p></div></li>'
             v["more_packs"] = w["more_packs"].format(listing="listing/")
             v["needs"] = "\n".join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in w["needs"])
-            v["pieces"] = "\n".join(piece(n, pieces[n], root) for n in ORDER) + f'\n<div class="sheet-left" data-slides></div><img class="panel" data-slides src="{root}files/menu/panel.webp" alt="">'
-            v["figures"] = "".join(f'<div class="figure{" on" * (i == 0)}" data-id="{c["id"]}"><img class="shadow" src="{root}files/cast/{c["id"]}-shadow.webp" width="{c["w"]}" height="{c["h"]}" alt="" loading="lazy"><img src="{root}files/cast/{c["id"]}.webp" width="{c["w"]}" height="{c["h"]}" alt="" loading="lazy"></div>' for i, c in enumerate(cast))
-            v["names"] = "\n".join(f'<button type="button"{" class=on" * (i == 0)} data-id="{c["id"]}">{c["name"][lang]}</button>' for i, c in enumerate(cast))
-            v["abouts"] = "\n".join(f'<p data-id="{c["id"]}">{c["text"][lang]}</p>' for c in cast)
-            v["setup"], v["sum"], v["get_small"] = "https://github.com/thadoom/oxide20/releases", "", w["soon"]
+            v["heroes"] = "\n".join(f'<article data-id="{c["id"]}"{" class=on" * (i == 0)}><div class="figure"><img class="shadow" src="{root}files/cast/{c["id"]}-shadow.webp" width="{c["w"]}" height="{c["h"]}" alt="" loading="lazy"><img src="{root}files/cast/{c["id"]}.webp" width="{c["w"]}" height="{c["h"]}" alt="" loading="lazy"></div><div class="said"><h3>{c["name"][lang]}</h3><p>{c["text"][lang]}</p></div></article>' for i, c in enumerate(cast))
+            v["names"] = "\n".join(f'<button type="button" data-id="{c["id"]}" aria-pressed="{str(i == 0).lower()}"><img src="{root}files/cast/{c["id"]}.webp" width="{c["w"]}" height="{c["h"]}" alt="" loading="lazy"><span>{c["name"][lang]}</span></button>' for i, c in enumerate(cast))
+            v["shots"] = "\n".join(f'<figure class="shot" data-id="{n}"><div class="in"><img src="{root}files/film/{n}.webp" srcset="{root}files/film/{n}-800.webp 800w, {root}files/film/{n}.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy"><video src="{root}files/film/{n}.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><figcaption><h3>{name}</h3><p>{text}</p></figcaption></figure>' for n, name, text in w["shots"])
+            v["pips"] = '<li><svg viewBox="0 0 100 112"><path d="M50 2 97 29v54L50 110 3 83V29z"/></svg></li>' * len(w["shots"])
+            v["stories"] = "\n".join(f'<article><img src="{root}files/story/{n}.webp" srcset="{root}files/story/{n}-800.webp 800w, {root}files/story/{n}.webp 1200w" sizes="(max-aspect-ratio: 6/5) 100vw, {60 if i == 0 else 45}vw" width="1200" height="800" alt="{alt}" loading="lazy"><div><h3>{name}</h3><p>{text}</p><p class="long">{long}</p></div></article>' for i, (n, name, text, long, alt) in enumerate(w["stories"]))
+            v["phone_pictures"] = "".join(f'<img{" class=on" * (i == 0)} src="{root}files/phone/{lang}-{i}.webp" width="780" height="1688" alt="{alt}" loading="lazy">' for i, (_, alt) in enumerate(w["phone_tabs"]))
+            v["phone_buttons"] = "".join(f'<button type="button" aria-pressed="{str(i == 0).lower()}">{name}</button>' for i, (name, _) in enumerate(w["phone_tabs"]))
+            v["reasons"] = "\n".join(f"<div><dt>{name}</dt><dd>{text}</dd></div>" for name, text in w["reasons"])
+            v["about"] = json.dumps({"@context": "https://schema.org", "@type": "VideoGame", "name": "Oxide20", "description": w["description"], "url": SITE + path, "image": SITE + "files/share.jpg", "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "genre": "Role-playing game", "inLanguage": ["en", "it"], "author": {"@type": "Person", "name": "thaDoom", "url": "https://github.com/thadoom"}, "trailer": {"@type": "VideoObject", "name": w["trailer_label"], "description": w["description"], "thumbnailUrl": SITE + "files/film/trailer.webp", "contentUrl": f"{SITE}files/film/trailer-{lang}.mp4", "uploadDate": "2026-12-23", "duration": "PT59S"}}, ensure_ascii=False)
+            v["setup"], v["sum"], v["get"], v["get_small"] = "https://github.com/thadoom/oxide20/releases", "", w["get_none"], ""
+            # Only the first version is this far behind the page.
+            v["try_note"] = w["try_note"] if new and new["version"].startswith("0.1.") else ""
             if new:
-                v["get_small"] = w["get_small"].format(version=new["version"], mb=-(-new["size"] // (1 << 20)))
+                v["get"] = w["get"].format(version=new["version"])
+                v["get_small"] = w["get_small"].format(mb=-(-new["size"] // (1 << 20)))
                 v["setup"] = f'https://github.com/thadoom/oxide20/releases/download/v{new["version"]}/{SETUP}'
                 v["sum"] = f'<p class="sum">{w["sum"]} <code>{new["sha256"]}</code></p>'
             v["main"] = Template(read(kind + ".html")).substitute(v)
