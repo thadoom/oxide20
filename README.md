@@ -4,9 +4,9 @@ A tabletop role-playing game for a GM and a few players over the internet, with 
 
 **Pre-alpha.** Windows 10 and 11, free, no account. [Download](https://github.com/thadoom/oxide20/releases/latest), or see the [site](https://thadoom.github.io/oxide20/) with pictures and requirements.
 
-[![The dragon of The Dragon's Share reads its book of accounts in front of the heroes. Click to watch the teaser.](pictures/teaser-en.webp)](https://thadoom.github.io/oxide20/files/film/trailer-en.mp4)
+[![A twenty-sided die stops on 20 and a sun of gilded paper opens behind it. Click to watch the teaser.](pictures/teaser-en.webp)](https://thadoom.github.io/oxide20/files/film/trailer-en.mp4)
 
-The picture opens the teaser: a little over a minute, all filmed in the game as it is today.
+The picture opens the teaser: just under a minute, all filmed in the game as it is today.
 
 [Italiano](#in-italiano)
 
@@ -81,9 +81,9 @@ Un gioco di ruolo da tavolo per un Master e qualche giocatore, via internet, con
 
 **Pre-alpha.** Windows 10 e 11, gratis, senza account. [Scarica](https://github.com/thadoom/oxide20/releases/latest), oppure guarda il [sito](https://thadoom.github.io/oxide20/it/) con le immagini e i requisiti.
 
-[![Il drago della Parte del drago legge il libro dei conti davanti agli eroi. Clicca per vedere il teaser.](pictures/teaser-it.webp)](https://thadoom.github.io/oxide20/files/film/trailer-it.mp4)
+[![Un dado da venti si ferma sul 20 e dietro si apre un sole di carta dorata. Clicca per vedere il teaser.](pictures/teaser-it.webp)](https://thadoom.github.io/oxide20/files/film/trailer-it.mp4)
 
-L'immagine apre il teaser: poco più di un minuto, girato tutto nel gioco com'è oggi.
+L'immagine apre il teaser: poco meno di un minuto, girato tutto nel gioco com'è oggi.
 
 ### Porta la tua IA
 
