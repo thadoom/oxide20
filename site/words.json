@@ -7,11 +7,11 @@
   "h1": "A tabletop role-playing game for you and your friends, each in your own home. Your AI can write the maps, the characters and the stories.",
   "get": "Download {version}",
   "get_small": "{mb} MB, for 64-bit Windows 10 and 11.",
-  "hero_alt": "In a hall of rock, a paper dragon with glasses reads its book of accounts on a heap of silver. Four small heroes stand in front of it.",
+  "hero_alt": "In a hall of rock, a paper dragon with glasses reads its book of accounts on a floor of silver coins. The heroes watch it from the left.",
   "gm_title": "The GM sees who is hiding",
   "gm_text": "It is the same fight on two screens. Drag the die to the right: there is someone the players do not know about.",
   "gm_more": "What a hero cannot see is never even sent to their player's computer.",
-  "gm_alt": "The scene as the GM sees it: three paper heroes, some creatures and a veiled figure hidden from the players.",
+  "gm_alt": "A fight in the courtroom as the GM sees it: three heroes, two hounds, a clerk, and an angel the players cannot see yet. The creatures to add are at the bottom.",
   "stories_title": "Five stories to play",
   "more_packs": "When it is ready you send it to the others. <a href=\"{listing}\">Here are the packs made by players</a>.",
   "needs_id": "requirements",
@@ -73,7 +73,7 @@
   "yours_send": "Then send it on GitHub, <a href=\"https://github.com/thadoom/oxide20#add-your-pack\">as explained here</a>. A person reads every pack before it goes in.",
   "nav_cast": "Characters",
   "nav_stories": "Stories",
-  "player_alt": "The same scene as a player sees it: the veiled figure is not there.",
+  "player_alt": "The same fight as a player sees it: the angel is not there, and at the bottom are the cards of what the hero can do.",
   "gm_label": "GM",
   "player_label": "Players",
   "compare_label": "How much of the GM's screen is shown",
@@ -94,7 +94,7 @@
   "told": "One of you tells the story. The rest of you walk into it.",
   "trailer_label": "Oxide20 trailer",
   "trailer_play": "Watch the trailer",
-  "trailer_note": "Pre-alpha, 74 seconds, with music. Every scene was filmed inside the game as it is today.",
+  "trailer_note": "Pre-alpha, 59 seconds, with music. Every scene was filmed inside the game as it is today.",
   "film_title": "The GM says it, and it happens on the table",
   "film_stop": "Stop the videos",
   "film_go": "Play the videos",
@@ -116,8 +116,8 @@
    ],
    [
     "flood",
-    "The archive floods",
-    "The water takes the room one square at a time, and it hurts whoever is still in the middle."
+    "The river rises",
+    "The water takes the village one stretch at a time, and it drags away whoever is still in the middle."
    ],
    [
     "angel",
@@ -178,7 +178,7 @@
   "nav_world": "The world",
   "nav_fifth": "Fifth edition",
   "film_text": "The world is cut out of paper, on a 3D table that you all see together. Here are six things that can happen in one evening.",
-  "dice_alt": "A twenty-sided die stops on 20 in front of the heroes and a golden circle lights up.",
+  "dice_alt": "A twenty-sided die stops on 20 in front of the heroes and a sun of gilded paper opens behind it.",
   "try_title": "There is already a first version",
   "nav_why": "Why play it",
   "why_title": "PC, phone, TV: play with the screens you already have",
@@ -201,10 +201,10 @@
   ],
   "tv_title": "The map goes on the TV",
   "tv_text": "When you are all in the same room, the GM opens a second window on the TV or the projector. It shows only what the heroes can see.",
-  "tv_alt": "The window for the TV: the fight on the sand, with the turns at the top and none of the GM's tools.",
+  "tv_alt": "The window for the TV: the fight in the courtroom, with the turns at the top and none of the GM's tools.",
   "second_title": "The GM spreads out on a second screen",
   "second_text": "Creatures, turns, scene, record: any sheet can leave the table and become a window. Next time it opens where the GM left it.",
-  "second_alt": "The GM's second screen: the list of creatures on the left, the turn order with hit points on the right.",
+  "second_alt": "The GM's second screen: the creatures on the left, the turn order with hit points on the right.",
   "reasons_title": "The rest of the evening",
   "reasons": [
    [
@@ -241,11 +241,11 @@
   "h1": "Un gioco di ruolo da tavolo per te e i tuoi amici, ognuno a casa sua. La tua IA può scrivere mappe, personaggi e storie.",
   "get": "Scarica la {version}",
   "get_small": "{mb} MB, per Windows 10 e 11 a 64 bit.",
-  "hero_alt": "Dentro una sala di roccia, un drago di carta con gli occhiali legge il libro dei conti sopra un mucchio d'argento. Davanti a lui ci sono quattro piccoli eroi.",
+  "hero_alt": "Dentro una sala di roccia, un drago di carta con gli occhiali legge il libro dei conti sopra un pavimento di monete d'argento. Gli eroi lo guardano da sinistra.",
   "gm_title": "Il Master vede chi si nasconde",
   "gm_text": "È lo stesso scontro, su due schermi. Trascina il dado verso destra: c'è qualcuno che i giocatori non sanno di avere vicino.",
   "gm_more": "Quello che un eroe non vede non viene nemmeno spedito al computer di chi lo gioca.",
-  "gm_alt": "La scena vista dal Master: tre eroi di carta, alcune creature e una figura velata, nascosta ai giocatori.",
+  "gm_alt": "Uno scontro in tribunale visto dal Master: tre eroi, due cani, un cancelliere e un angelo che i giocatori ancora non vedono. In basso ci sono le creature da aggiungere.",
   "stories_title": "Cinque storie da giocare",
   "more_packs": "Quando è pronta la mandi agli altri. <a href=\"{listing}\">Ecco i pacchetti fatti dai giocatori</a>.",
   "needs_id": "requisiti",
@@ -307,7 +307,7 @@
   "yours_send": "Poi mandalo su GitHub, <a href=\"https://github.com/thadoom/oxide20#aggiungi-il-tuo-pacchetto\">come spiegato qui</a>. Ogni pacchetto viene letto da una persona prima di entrare.",
   "nav_cast": "Personaggi",
   "nav_stories": "Storie",
-  "player_alt": "La stessa scena vista da un giocatore: la figura velata non c'è.",
+  "player_alt": "Lo stesso scontro visto da un giocatore: l'angelo non c'è, e in basso ci sono le carte con quello che l'eroe può fare.",
   "gm_label": "Master",
   "player_label": "Giocatori",
   "compare_label": "Quanto schermo del Master si vede",
@@ -328,7 +328,7 @@
   "told": "Uno di voi racconta la storia. Gli altri ci finiscono dentro.",
   "trailer_label": "Trailer di Oxide20",
   "trailer_play": "Guarda il trailer",
-  "trailer_note": "Pre-alpha, 74 secondi, con la musica. Tutte le scene sono girate dentro il gioco com'è oggi.",
+  "trailer_note": "Pre-alpha, 59 secondi, con la musica. Tutte le scene sono girate dentro il gioco com'è oggi.",
   "film_title": "Il Master lo dice, e sul tavolo succede",
   "film_stop": "Ferma i video",
   "film_go": "Fai ripartire i video",
@@ -350,8 +350,8 @@
    ],
    [
     "flood",
-    "Si allaga l'archivio",
-    "L'acqua prende la stanza una casella alla volta, e chi è rimasto in mezzo si fa male."
+    "Il fiume esce dagli argini",
+    "L'acqua si prende il paese un pezzo alla volta e trascina via chi è rimasto in mezzo."
    ],
    [
     "angel",
@@ -360,8 +360,8 @@
    ],
    [
     "reader",
-    "Il Lettore si sveglia",
-    "È un pesciolino d'argento alto quanto gli scaffali. I libri li ha mangiati lui."
+    "La Lettrice si sveglia",
+    "È un pesciolino d'argento alto quanto gli scaffali. I libri li ha mangiati lei."
    ]
   ],
   "stories_text": "La più corta dura un'ora, la più lunga una quindicina.",
@@ -412,7 +412,7 @@
   "nav_world": "Il mondo",
   "nav_fifth": "Quinta edizione",
   "film_text": "Il mondo è di carta ritagliata, su un tavolo 3D che vedete tutti insieme. Queste sono sei cose che possono capitare in una sera.",
-  "dice_alt": "Un dado da venti si ferma sul 20 davanti agli eroi e si accende un cerchio d'oro.",
+  "dice_alt": "Un dado da venti si ferma sul 20 davanti agli eroi e dietro si apre un sole di carta dorata.",
   "try_title": "C'è già una prima versione",
   "nav_why": "Perché giocarci",
   "why_title": "Il PC, il telefono, la TV: giocate con quello che avete in casa",
@@ -435,10 +435,10 @@
   ],
   "tv_title": "La mappa va sulla TV",
   "tv_text": "Quando siete nella stessa stanza, il Master apre una seconda finestra sul televisore o sul proiettore. Ci si vede solo quello che vedono gli eroi.",
-  "tv_alt": "La finestra per la TV: lo scontro sulla sabbia, con i turni in alto e senza gli strumenti del Master.",
+  "tv_alt": "La finestra per la TV: lo scontro in tribunale, con i turni in alto e senza gli strumenti del Master.",
   "second_title": "Il Master si allarga sul secondo schermo",
   "second_text": "Creature, turni, scena, verbale: ogni foglio può uscire dal tavolo e diventare una finestra. La volta dopo la ritrova dove l'aveva lasciata.",
-  "second_alt": "Il secondo schermo del Master: a sinistra l'elenco delle creature, a destra l'ordine dei turni con i punti ferita.",
+  "second_alt": "Il secondo schermo del Master: a sinistra le creature, a destra l'ordine dei turni con i punti ferita.",
   "reasons_title": "Il resto della serata",
   "reasons": [
    [

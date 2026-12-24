@@ -236,6 +236,7 @@ footer p:last-child a { margin-right: 20px; display: inline-block; padding: 10px
   .pitch, .dice .words { max-width: none }
   .logo { width: min(82vw, 520px) }
   .hold { position: static; order: 2; align-self: flex-start; margin-top: 10px }
+  .hero picture img, .hero .back { object-position: 100% 50% }
   .hero { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding-bottom: 26px }
   .screen { margin-left: calc(var(--side) * -1); margin-right: calc(var(--side) * -1) }
   .world > .words, .table .words, .fifth, .create, .try { grid-template-columns: minmax(0, 1fr) }
