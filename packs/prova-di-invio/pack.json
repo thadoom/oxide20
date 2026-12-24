@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "prova-di-invio",
+  "version": "1",
+  "name": {
+    "it": "Prova di invio"
+  },
+  "description": {
+    "it": "Un convento sotto il lago, e chi ci prega ancora."
+  },
+  "author": "Nadia",
+  "license": "CC BY 4.0",
+  "requires": [],
+  "stats": {},
+  "skills": {},
+  "damage_types": {},
+  "conditions": {},
+  "traits": {},
+  "abilities": {},
+  "items": {},
+  "lineages": {},
+  "classes": {},
+  "origins": {},
+  "creatures": {},
+  "tiles": {},
+  "props": {},
+  "maps": {},
+  "events": {},
+  "stories": {},
+  "vfx": {},
+  "sounds": {},
+  "dice": {},
+  "without": [],
+  "lang": {}
+}
