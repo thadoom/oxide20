@@ -49,7 +49,7 @@ There are five stories to play, all in English and Italian, and the fifth editio
 
 ## What is in the download today
 
-The public version is 0.1.0. It has the AI, the voice chat and three of the five stories. The phone, the window for the TV, the other two stories and the look you see in the teaser come with the next version. It is a pre-alpha: expect bugs, and [open an issue](https://github.com/thadoom/oxide20/issues) when you find one.
+The public version is 0.2.0. It has everything on this page: the AI, the voice chat, the phone, the window for the TV, the five stories and the look you see in the teaser. It cannot play with 0.1.0, so everybody at the table needs the new one. It is a pre-alpha: expect bugs, and [open an issue](https://github.com/thadoom/oxide20/issues) when you find one.
 
 This repository holds the installers (under Releases), the site, and the packs made by players: in the game they are under Create, Library, and on the site in [the list of packs](https://thadoom.github.io/oxide20/listing/).
 
@@ -124,7 +124,7 @@ Ci sono cinque storie da giocare, tutte in italiano e in inglese, e le regole de
 
 ### Cosa c'è oggi nel download
 
-La versione pubblica è la 0.1.0. Ha l'IA, la chat vocale e tre delle cinque storie. Il telefono, la finestra per la TV, le altre due storie e l'aspetto che vedi nel teaser arrivano con la prossima versione. È una pre-alpha: aspettati dei bug, e [apri una issue](https://github.com/thadoom/oxide20/issues) quando ne trovi uno.
+La versione pubblica è la 0.2.0. Ha tutto quello che leggi in questa pagina: l'IA, la chat vocale, il telefono, la finestra per la TV, le cinque storie e l'aspetto che vedi nel teaser. Non può giocare con la 0.1.0, quindi al tavolo serve la nuova per tutti. È una pre-alpha: aspettati dei bug, e [apri una issue](https://github.com/thadoom/oxide20/issues) quando ne trovi uno.
 
 Qui ci sono gli installer (in Releases), il sito e i pacchetti fatti dai giocatori: nel gioco sono in Crea, Libreria, e sul sito [nell'elenco dei pacchetti](https://thadoom.github.io/oxide20/it/listing/).
 
