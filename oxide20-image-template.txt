@@ -7,6 +7,7 @@ Scrivi dopo i due punti, in italiano va bene. Lascia vuoto quello che non ti int
 - Colours of your story, three to five / Colori della tua storia, da tre a cinque:
 - What must NOT be in the pictures / Cosa NON ci deve essere nelle immagini:
 - Also a cover for the story? yes or no / Anche una copertina per la storia? sì o no:
+- Also the four poses, attack, spell, hit and down? yes or no / Anche le quattro pose, attacco, incantesimo, colpito e a terra? sì o no:
 
 You can stop here. Everything below is for the AI. / Puoi fermarti qui. Il resto è per l'IA.
 
@@ -46,6 +47,17 @@ What makes a figure work on the table:
 - An object with an ambiguous name is described by its shape and its use. "A punch" becomes pliers or a fist: write "a ticket punch, a small hand tool that bites round holes in tickets".
 - No blood in close-up, no nudity, no real people, no characters or logos of other games, films or books.
 
+# Poses, only if asked
+
+The game can show the same figure in four more pictures: when it attacks, casts a spell, is hit, and when it is down. Make them after the standing one, in the same chat, one at a time:
+
+    Same character, same clothes, same size, feet in the same place, same style, same size of the image in pixels, fully transparent background. Now [attacking / casting a spell / hit and bending in pain, no blood / lying on the ground].
+
+- Every pose has the same width and height in pixels as the standing picture, and the body keeps its scale. With another size the figure jumps when the picture changes.
+- Leave some empty space around the standing figure too: a raised arm goes there.
+- The names are the id of the entry and the pose: `my-golem-attack.png`, `my-golem-cast.png`, `my-golem-hurt.png`, `my-golem-down.png`.
+- Only some of them is fine. For the others the game uses the standing picture. A pose without a standing picture is an error.
+
 # Cover of the story, only if asked
 
     Landscape format 16:9. A theatre made of layers of cut paper, engraved line work tinted with gouache: [THE PLACE WHERE THE STORY BEGINS, WHO IS THERE, ONE STRANGE THING THAT MAKES YOU WANT TO KNOW MORE]. One clear light. Colours: [THE SAME COLOURS]. The important things in the middle, away from the borders. No title, no text, no letters, no logo.
@@ -71,4 +83,8 @@ Each picture goes in a folder `art` next to `pack.json`, and its entry gets one 
 
     "art": "art/my-golem.png"
 
-`creatures`, `classes`, `lineages`, `props`, `tiles` and `stories` can have it. Give the complete `pack.json` with these fields added and nothing else changed, only for the pictures that were really made. If the person will send the pictures to somebody else, say that this step is optional.
+Poses go next to it, only for `creatures`, `classes` and `lineages`:
+
+    "poses": {"attack": "art/my-golem-attack.png", "cast": "art/my-golem-cast.png", "hurt": "art/my-golem-hurt.png", "down": "art/my-golem-down.png"}
+
+`creatures`, `classes`, `lineages`, `props`, `tiles` and `stories` can have `art`. Give the complete `pack.json` with these fields added and nothing else changed, only for the pictures that were really made. If the person will send the pictures to somebody else, say that this step is optional.
