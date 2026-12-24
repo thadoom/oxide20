@@ -1,10 +1,57 @@
 # Oxide20
 
-A tabletop role-playing game for a GM and a few players, over the internet. To download it, see pictures and system requirements: **https://thadoom.github.io/oxide20/**
+A tabletop role-playing game for a GM and a few players over the internet, with an MCP server inside: your own AI can write the maps, the characters and the adventures.
 
-This repository holds the installers (under Releases), the site, and the packs: stories, creatures and rules made by players. In the game they are under Create, Library, and on the site in [the list of packs](https://thadoom.github.io/oxide20/listing/).
+**Pre-alpha.** Windows 10 and 11, free, no account. [Download](https://github.com/thadoom/oxide20/releases/latest), or see the [site](https://thadoom.github.io/oxide20/) with pictures and requirements.
+
+[![The dragon of The Dragon's Share reads its book of accounts in front of the heroes. Click to watch the teaser.](pictures/teaser-en.webp)](https://thadoom.github.io/oxide20/files/film/trailer-en.mp4)
+
+The picture opens the teaser: a little over a minute, all filmed in the game as it is today.
 
 [Italiano](#in-italiano)
+
+## Bring your own AI
+
+Oxide20 has an MCP server inside. MCP is the way programs like Claude Desktop and Claude Code use other programs, so your AI can work in the game by itself. As far as I know, this is the first tabletop RPG with an MCP server inside the game. I looked in December 2026: [MythX](https://github.com/protoLabsAI/mythx-mcp) and [Facet](https://github.com/fulcrum-tech-services/facet) are RPGs you play as text in the chat with the AI, Foundry VTT has add-ons made by other people, and Tabletop Simulator 2.0 has its own server but is a table without RPG rules. If you know an earlier one, [tell me](https://github.com/thadoom/oxide20/issues) and I will correct this.
+
+You ask for "an adventure for four friends, one evening, set in a lighthouse", and the AI:
+
+- reads the rules of the game, then writes maps, creatures, classes, items, heroes and whole stories;
+- looks at a picture of each map it made, to find the rooms nobody can reach;
+- has the game play every fight forty times, to see whether the heroes can win;
+- saves the result, which the game refuses if something in it is wrong.
+
+In the game open Create, then "With your AI": a button connects Claude Desktop, and for the others there is a line to copy. If your AI does not know MCP, "Copy and paste" gives you a request for any chat and checks the answer.
+
+![The page of the game where you write an idea and take the request to your AI](pictures/ai-en.webp)
+
+### Where your things go
+
+What you and your AI make stays on your PC, in `Documents\Oxide20`. The game does not send it to me, and I do not train any AI with it. It leaves your PC when you decide so: the people who join your table receive the packs you play with, and a pack gets into this library only if you send it.
+
+The chat with your AI is another matter. What it reads and writes goes to the company that runs it, under the settings of your account there.
+
+The game has no AI of its own and works without one.
+
+## One table, several screens
+
+- **Phone.** Scan a code and your sheet opens in the browser of your phone, with the bag, the journal and the dice. No app: the phone only has to be on the same network as the PC.
+- **TV or second screen.** The GM opens a second window for the TV or the projector. It shows what the heroes can see and nothing else.
+- **At a distance.** The others join with a code. Everything goes through an encrypted relay, so nobody at the table sees your IP address. Voice chat is in the game.
+
+<img src="pictures/phone-en.webp" width="260" alt="A character sheet on a phone: hit points, defence, abilities and the button to end the turn">
+
+## At the table
+
+The world is cut paper on a 3D table, with rivers, weather and light that the GM changes during the game. The GM's computer decides every result, and hidden creatures are never sent to the players' computers. Dice are locked with a hash before the roll, so not even the GM can choose a number. With Ctrl+Z the GM takes back the last thing that happened.
+
+There are five stories to play, all in English and Italian, and the fifth edition rules from the SRD 5.1 for your own campaign, up to level 10. You can bring maps drawn elsewhere: from `.dd2vtt` and `.uvtt` files the walls, doors and lights come too.
+
+## What is in the download today
+
+The public version is 0.1.0. It has the AI, the voice chat and three of the five stories. The phone, the window for the TV, the other two stories and the look you see in the teaser come with the next version. It is a pre-alpha: expect bugs, and [open an issue](https://github.com/thadoom/oxide20/issues) when you find one.
+
+This repository holds the installers (under Releases), the site, and the packs made by players: in the game they are under Create, Library, and on the site in [the list of packs](https://thadoom.github.io/oxide20/listing/).
 
 ## Add your pack
 
@@ -30,9 +77,56 @@ A pack holds data, not programs. To report one, open an issue.
 
 ## In italiano
 
-Un gioco di ruolo da tavolo per un Master e qualche giocatore, via internet. Per scaricarlo, vedere le immagini e i requisiti: **https://thadoom.github.io/oxide20/it/**
+Un gioco di ruolo da tavolo per un Master e qualche giocatore, via internet, con un server MCP dentro: la tua IA può scrivere le mappe, i personaggi e le avventure.
 
-Qui ci sono gli installer (in Releases), il sito e i pacchetti: storie, creature e regole fatte dai giocatori. Nel gioco sono in Crea, Libreria, e sul sito [nell'elenco dei pacchetti](https://thadoom.github.io/oxide20/it/listing/).
+**Pre-alpha.** Windows 10 e 11, gratis, senza account. [Scarica](https://github.com/thadoom/oxide20/releases/latest), oppure guarda il [sito](https://thadoom.github.io/oxide20/it/) con le immagini e i requisiti.
+
+[![Il drago della Parte del drago legge il libro dei conti davanti agli eroi. Clicca per vedere il teaser.](pictures/teaser-it.webp)](https://thadoom.github.io/oxide20/files/film/trailer-it.mp4)
+
+L'immagine apre il teaser: poco più di un minuto, girato tutto nel gioco com'è oggi.
+
+### Porta la tua IA
+
+Oxide20 ha dentro un server MCP. MCP è il modo in cui programmi come Claude Desktop e Claude Code usano altri programmi, quindi la tua IA può lavorare nel gioco da sola. Per quanto ne so, è il primo gioco di ruolo da tavolo con un server MCP dentro il gioco. Ho guardato a dicembre 2026: [MythX](https://github.com/protoLabsAI/mythx-mcp) e [Facet](https://github.com/fulcrum-tech-services/facet) sono giochi di ruolo che si giocano come testo nella chat con l'IA, Foundry VTT ha componenti aggiuntivi fatti da altri, e Tabletop Simulator 2.0 ha un server suo ma è un tavolo senza regole di gioco di ruolo. Se ne conosci uno arrivato prima, [dimmelo](https://github.com/thadoom/oxide20/issues) e correggo.
+
+Tu chiedi "un'avventura per quattro amici, una serata, ambientata in un faro", e l'IA:
+
+- legge le regole del gioco, poi scrive mappe, creature, classi, oggetti, eroi e storie intere;
+- guarda un'immagine di ogni mappa che ha fatto, per trovare le stanze dove non si arriva;
+- fa giocare al gioco ogni scontro quaranta volte, per vedere se gli eroi possono vincere;
+- salva il risultato, che il gioco rifiuta se dentro c'è qualcosa di sbagliato.
+
+Nel gioco apri Crea, poi "Con la tua IA": un pulsante collega Claude Desktop, e per gli altri programmi c'è una riga da copiare. Se la tua IA non conosce MCP, "Copia e incolla" ti dà una richiesta per qualsiasi chat e controlla la risposta.
+
+![La pagina del gioco dove scrivi un'idea e prendi la richiesta per la tua IA](pictures/ai-it.webp)
+
+#### Dove finiscono le tue cose
+
+Quello che fate tu e la tua IA resta sul tuo PC, in `Documenti\Oxide20`. Il gioco non me lo manda, e io non ci addestro nessuna IA. Esce dal tuo PC quando lo decidi tu: chi entra al tuo tavolo riceve i pacchetti con cui giocate, e un pacchetto arriva in questa libreria solo se lo mandi.
+
+La chat con la tua IA è un'altra cosa. Quello che legge e scrive va all'azienda che la gestisce, secondo le impostazioni del tuo account da loro.
+
+Il gioco non ha un'IA sua e funziona anche senza.
+
+### Un tavolo, più schermi
+
+- **Telefono.** Inquadri un codice e la tua scheda si apre nel browser del telefono, con lo zaino, il diario e i dadi. Non c'è un'app: basta che il telefono sia sulla stessa rete del PC.
+- **TV o secondo schermo.** Il Master apre una seconda finestra per la TV o il proiettore. Mostra quello che vedono gli eroi e nient'altro.
+- **A distanza.** Gli altri entrano con un codice. Tutto passa da un relay cifrato, quindi nessuno al tavolo vede il tuo indirizzo IP. La chat vocale è nel gioco.
+
+<img src="pictures/phone-it.webp" width="260" alt="Una scheda sul telefono: punti ferita, difesa, caratteristiche e il pulsante per finire il turno">
+
+### Al tavolo
+
+Il mondo è di carta ritagliata su un tavolo 3D, con fiumi, tempo e luce che il Master cambia durante la partita. Ogni risultato lo decide il computer del Master, e le creature nascoste non vengono mai spedite ai computer dei giocatori. I dadi vengono chiusi con un'impronta prima del tiro, quindi nemmeno il Master può scegliere un numero. Con Ctrl+Z il Master annulla l'ultima cosa successa.
+
+Ci sono cinque storie da giocare, tutte in italiano e in inglese, e le regole della quinta edizione dall'SRD 5.1 per la tua campagna, fino al livello 10. Puoi portare mappe disegnate altrove: dai file `.dd2vtt` e `.uvtt` arrivano anche muri, porte e luci.
+
+### Cosa c'è oggi nel download
+
+La versione pubblica è la 0.1.0. Ha l'IA, la chat vocale e tre delle cinque storie. Il telefono, la finestra per la TV, le altre due storie e l'aspetto che vedi nel teaser arrivano con la prossima versione. È una pre-alpha: aspettati dei bug, e [apri una issue](https://github.com/thadoom/oxide20/issues) quando ne trovi uno.
+
+Qui ci sono gli installer (in Releases), il sito e i pacchetti fatti dai giocatori: nel gioco sono in Crea, Libreria, e sul sito [nell'elenco dei pacchetti](https://thadoom.github.io/oxide20/it/listing/).
 
 ### Aggiungi il tuo pacchetto
 
