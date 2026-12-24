@@ -6,7 +6,7 @@ A tabletop role-playing game for a GM and a few players over the internet, with 
 
 [![A twenty-sided die stops on 20 and a sun of gilded paper opens behind it. Click to watch the teaser.](pictures/teaser-en.webp)](https://thadoom.github.io/oxide20/files/film/trailer-en.mp4)
 
-The picture opens the teaser: just under a minute, all filmed in the game as it is today.
+The picture opens the teaser: just under a minute, all filmed in the game, version 0.2.0. The menu is different now.
 
 [Italiano](#in-italiano)
 
@@ -49,7 +49,7 @@ There are five stories to play, all in English and Italian, and the fifth editio
 
 ## What is in the download today
 
-The public version is 0.2.0. It has everything on this page: the AI, the voice chat, the phone, the window for the TV, the five stories and the look you see in the teaser. It cannot play with 0.1.0, so everybody at the table needs the new one. It is a pre-alpha: expect bugs, and [open an issue](https://github.com/thadoom/oxide20/issues) when you find one.
+The public version is 0.3.0. It has everything on this page: the AI, the voice chat, the phone, the window for the TV and the five stories. It adds a waiting room, so friends join before the story begins, and a new menu. It cannot play with 0.2.1 or older, so everybody at the table needs the new one. It is a pre-alpha: expect bugs, and [open an issue](https://github.com/thadoom/oxide20/issues) when you find one.
 
 This repository holds the installers (under Releases), the site, and the packs made by players: in the game they are under Create, Library, and on the site in [the list of packs](https://thadoom.github.io/oxide20/listing/).
 
@@ -83,7 +83,7 @@ Un gioco di ruolo da tavolo per un Master e qualche giocatore, via internet, con
 
 [![Un dado da venti si ferma sul 20 e dietro si apre un sole di carta dorata. Clicca per vedere il teaser.](pictures/teaser-it.webp)](https://thadoom.github.io/oxide20/files/film/trailer-it.mp4)
 
-L'immagine apre il teaser: poco meno di un minuto, girato tutto nel gioco com'è oggi.
+L'immagine apre il teaser: poco meno di un minuto, girato tutto nel gioco, versione 0.2.0. Il menu adesso è diverso.
 
 ### Porta la tua IA
 
@@ -124,7 +124,7 @@ Ci sono cinque storie da giocare, tutte in italiano e in inglese, e le regole de
 
 ### Cosa c'è oggi nel download
 
-La versione pubblica è la 0.2.0. Ha tutto quello che leggi in questa pagina: l'IA, la chat vocale, il telefono, la finestra per la TV, le cinque storie e l'aspetto che vedi nel teaser. Non può giocare con la 0.1.0, quindi al tavolo serve la nuova per tutti. È una pre-alpha: aspettati dei bug, e [apri una issue](https://github.com/thadoom/oxide20/issues) quando ne trovi uno.
+La versione pubblica è la 0.3.0. Ha tutto quello che leggi in questa pagina: l'IA, la chat vocale, il telefono, la finestra per la TV e le cinque storie. In più ha una stanza d'attesa, così gli amici entrano prima che la storia cominci, e un menu nuovo. Non può giocare con la 0.2.1 o con quelle prima, quindi al tavolo serve la nuova per tutti. È una pre-alpha: aspettati dei bug, e [apri una issue](https://github.com/thadoom/oxide20/issues) quando ne trovi uno.
 
 Qui ci sono gli installer (in Releases), il sito e i pacchetti fatti dai giocatori: nel gioco sono in Crea, Libreria, e sul sito [nell'elenco dei pacchetti](https://thadoom.github.io/oxide20/it/listing/).
 
