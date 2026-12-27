@@ -166,6 +166,8 @@ html:not(.js) .pick { display: none }
 .covers { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(56px, 7vw, 130px) clamp(20px, 3vw, 56px); margin-top: clamp(40px, 5vw, 90px) }
 .covers article { grid-column: span 6 }
 .covers article:nth-child(odd):not(:first-child) { margin-top: clamp(0px, 8vw, 150px) }
+/* The sixth is alone in its row: in the middle. */
+.covers article:nth-child(6) { grid-column: 4 / span 6 }
 .covers article:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end }
 .covers article:first-child img { grid-column: 1 / 9; margin-left: calc(var(--side) * -1); width: calc(100% + var(--side)); max-width: none }
 .covers article:first-child > div { grid-column: 9 / -1 }
@@ -250,7 +252,7 @@ footer p:last-child a { margin-right: 20px; display: inline-block; padding: 10px
   .figure::after { content: ""; position: absolute; left: calc(var(--side) * -1); right: calc(var(--side) * -1); bottom: 0; border-bottom: 3px solid var(--ink) }
   .pick { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0 }
   .pick button { flex-direction: column; justify-content: flex-start; gap: 6px; text-align: center; font-size: 1rem }
-  .covers article, .covers article:first-child { grid-column: 1 / -1; display: block }
+  .covers article, .covers article:first-child, .covers article:nth-child(6) { grid-column: 1 / -1; display: block }
   .covers article:nth-child(odd):not(:first-child) { margin-top: 0 }
   .covers img, .covers article:first-child img { margin: 0 calc(var(--side) * -1); width: calc(100% + 2 * var(--side)); max-width: none }
   .covers article > div { margin-top: 20px }

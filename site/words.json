@@ -13,7 +13,7 @@
   "gm_text": "It is the same fight on two screens. Drag the die to the right: there is someone the players do not know about.",
   "gm_more": "What a hero cannot see is never even sent to their player's computer.",
   "gm_alt": "A fight in the courtroom as the GM sees it: three heroes, two hounds, a clerk, and an angel the players cannot see yet. The creatures to add are at the bottom.",
-  "stories_title": "Five stories to play",
+  "stories_title": "Six stories to play",
   "more_packs": "When it is ready you send it to the others. <a href=\"{listing}\">Here are the packs made by players</a>.",
   "needs_id": "requirements",
   "needs_title": "What computer it needs",
@@ -61,7 +61,7 @@
   "sum": "SHA-256 of the installer:",
   "update_text": "The menu tells you when a new version is out, and your characters stay in Documents\\Oxide20.",
   "footer": "Oxide20 is made by <a href=\"https://github.com/thadoom\">thaDoom</a>. To report a problem, <a href=\"https://github.com/thadoom/oxide20/issues\">open an issue</a>.",
-  "licences": "The fifth edition rules come from the System Reference Document 5.1 by Wizards of the Coast, CC BY 4.0. Icons from game-icons.net, CC BY 3.0. The fonts Oxide Title and Oxide Text were drawn for the game. The illustrations were generated with ChatGPT.",
+  "licences": "The fifth edition rules come from the System Reference Documents 5.1 and 5.2.1 by Wizards of the Coast, CC BY 4.0. The Night Blade is adapted from The Village of Whitesparrow and The Night Blade by Michael E. Shea of <a href=\"https://slyflourish.com\">SlyFlourish.com</a>, CC BY 4.0. Icons from game-icons.net, CC BY 3.0. The fonts Oxide Title and Oxide Text were drawn for the game. The illustrations were generated with ChatGPT.",
   "packs_page_title": "Packs for Oxide20",
   "packs_description": "Stories, creatures and rules made by players of Oxide20, to download from inside the game.",
   "packs_title": "Packs made by players",
@@ -95,7 +95,7 @@
   "told": "One of you tells the story. The rest of you walk into it.",
   "trailer_label": "Oxide20 trailer",
   "trailer_play": "Watch the trailer",
-  "trailer_note": "Pre-alpha, 59 seconds, with music. Every scene was filmed inside the game as it is today.",
+  "trailer_note": "Pre-alpha, 59 seconds, with music. Every scene was filmed inside the game, version 0.2.0: the menu and the screens at the table are different now.",
   "film_title": "The GM says it, and it happens on the table",
   "film_stop": "Stop the videos",
   "film_go": "Play the videos",
@@ -131,46 +131,53 @@
     "It is a silverfish as tall as the shelves. The missing books are inside it."
    ]
   ],
-  "stories_text": "The shortest takes an hour, the longest about fifteen.",
+  "stories_text": "The shortest takes an hour, the longest about fifteen. You can play all of them with or without a GM.",
   "stories": [
    [
     "dragons-share",
-    "The Dragon's Share",
+    "The Fifth Plinth",
     "Every autumn the town of Gramercy sends a cart of food up the mountain, to thank the four heroes who killed the dragon. There are four statues in the square, and five plinths.",
-    "Fifth edition campaign, levels 1 to 5, 10 to 15 hours",
-    "A dragon with glasses reads an enormous book in front of six small figures with lanterns."
+    "Fifth edition campaign, levels 1 to 5, 10 to 15 hours, seven endings",
+    "A green dragon with square glasses leans over the black shapes of a party and its cart."
    ],
    [
     "hearing-zero",
     "Hearing Zero",
     "You wake up in a waiting room with ticket number zero and a file with no last page. Outside, God has already been found guilty.",
     "Levels 1 to 3, two or three hours, four endings",
-    "A man with a candle for a head waits on a bench, his feet in the water and a red ticket in his hand."
+    "A man with a candle for a head runs through the water and holds out a red ticket. Behind him, somebody without a head raises a gavel."
    ],
    [
     "eleven-years",
     "Eleven years without the sea",
     "You have a letter to deliver before midnight. The addressee is the Sea, which has kept away for eleven years.",
     "Level 2, one evening",
-    "Four travellers seen from behind in a desert, with a half-buried anchor and a lighthouse far away."
+    "Four travellers run up a slope with a letter, under a wave as tall as the sky and the beam of a lighthouse."
    ],
    [
     "stonedry-vale",
     "Stonedry Vale",
     "A river that rises every evening, bandits who want your boots, and somebody very big who is taking the dam apart one stone at a time.",
     "Fifth edition, levels 1 to 3, four or five hours",
-    "A giant sitting on a dam hugs a stone, and below him the water carries away a table laid for dinner."
+    "A giant lifts a stone out of a dam while people run across a bridge over the flood."
    ],
    [
     "missing-hour",
     "The missing hour",
     "Three o'clock should come after two. Not tonight: somebody has borrowed the hour in between and has not returned it.",
     "Level 1, about an hour, three puzzles and a fight",
-    "An old woman under a bell holds a light in her hands, and a black cat leaps over the city at night."
+    "An old woman under a bell holds up a lantern, and a black cat leaps across a purple sky."
+   ],
+   [
+    "whitesparrow",
+    "The Night Blade",
+    "A black stone hand in the middle of a village, and a ruined tower wrapped in weed that bites. The sheriff wants Ralavaz, who is back after ten years.",
+    "Fifth edition, levels 1 to 3, three or four hours, seven endings",
+    "A figure in a golden mask holds a dagger among thorns. Behind it are a man reaching out and a ruined tower."
    ]
   ],
   "fifth_title": "Your fifth edition campaign, on this table",
-  "fifth_text": "The rules are already in, from level 1 to 10: twelve classes, nine peoples, spells with slots, concentration, rests and 54 monsters. The game does the maths.",
+  "fifth_text": "The rules are already in, both 5e from 2014 and 5.5e from 2024, from level 1 to 10: twelve classes, nine peoples, all the SRD spells up to level 5, concentration, rests and more than fifty monsters. The game does the maths.",
   "fifth_more": "Take one of the four maps that come with it or draw your own, put the monsters down and give your group the code.",
   "fifth_alt": "A party with torches opens a stone door. The tail of a dragon lies across the threshold.",
   "last_text": "The Steam page is not open yet. Until then you can try the public one, for free.",
@@ -248,7 +255,7 @@
   "gm_text": "È lo stesso scontro, su due schermi. Trascina il dado verso destra: c'è qualcuno che i giocatori non sanno di avere vicino.",
   "gm_more": "Quello che un eroe non vede non viene nemmeno spedito al computer di chi lo gioca.",
   "gm_alt": "Uno scontro in tribunale visto dal Master: tre eroi, due cani, un cancelliere e un angelo che i giocatori ancora non vedono. In basso ci sono le creature da aggiungere.",
-  "stories_title": "Cinque storie da giocare",
+  "stories_title": "Sei storie da giocare",
   "more_packs": "Quando è pronta la mandi agli altri. <a href=\"{listing}\">Ecco i pacchetti fatti dai giocatori</a>.",
   "needs_id": "requisiti",
   "needs_title": "Che computer serve",
@@ -296,7 +303,7 @@
   "sum": "SHA-256 dell'installer:",
   "update_text": "Quando esce una versione nuova te lo dice il menu, e i tuoi personaggi restano in Documenti\\Oxide20.",
   "footer": "Oxide20 è fatto da <a href=\"https://github.com/thadoom\">thaDoom</a>. Per segnalare un problema <a href=\"https://github.com/thadoom/oxide20/issues\">apri una issue</a>.",
-  "licences": "Le regole della quinta edizione vengono dal System Reference Document 5.1 di Wizards of the Coast, CC BY 4.0. Icone di game-icons.net, CC BY 3.0. I caratteri Oxide Title e Oxide Text sono disegnati per il gioco. Le illustrazioni sono state generate con ChatGPT.",
+  "licences": "Le regole della quinta edizione vengono dai System Reference Document 5.1 e 5.2.1 di Wizards of the Coast, CC BY 4.0. La Lama Notturna è adattata da The Village of Whitesparrow e The Night Blade di Michael E. Shea di <a href=\"https://slyflourish.com\">SlyFlourish.com</a>, CC BY 4.0. Icone di game-icons.net, CC BY 3.0. I caratteri Oxide Title e Oxide Text sono disegnati per il gioco. Le illustrazioni sono state generate con ChatGPT.",
   "packs_page_title": "Pacchetti per Oxide20",
   "packs_description": "Storie, creature e regole fatte dai giocatori di Oxide20, da scaricare dentro il gioco.",
   "packs_title": "Pacchetti fatti dai giocatori",
@@ -330,7 +337,7 @@
   "told": "Uno di voi racconta la storia. Gli altri ci finiscono dentro.",
   "trailer_label": "Trailer di Oxide20",
   "trailer_play": "Guarda il trailer",
-  "trailer_note": "Pre-alpha, 59 secondi, con la musica. Tutte le scene sono girate dentro il gioco com'è oggi.",
+  "trailer_note": "Pre-alpha, 59 secondi, con la musica. Tutte le scene sono girate dentro il gioco, versione 0.2.0: il menu e le schermate del tavolo adesso sono diversi.",
   "film_title": "Il Master lo dice, e sul tavolo succede",
   "film_stop": "Ferma i video",
   "film_go": "Fai ripartire i video",
@@ -366,46 +373,53 @@
     "È un pesciolino d'argento alto quanto gli scaffali. I libri li ha mangiati lei."
    ]
   ],
-  "stories_text": "La più corta dura un'ora, la più lunga una quindicina.",
+  "stories_text": "La più corta dura un'ora, la più lunga una quindicina. Si giocano tutte con o senza Master.",
   "stories": [
    [
     "dragons-share",
-    "La parte del drago",
+    "Il quinto piedistallo",
     "Ogni autunno il paese di Granmercé manda in montagna un carro di roba da mangiare, per ringraziare i quattro eroi che hanno ucciso il drago. In piazza ci sono quattro statue, e cinque piedistalli.",
-    "Campagna di quinta edizione, livelli da 1 a 5, da 10 a 15 ore",
-    "Un drago con gli occhiali legge un libro enorme davanti a sei piccole figure con le lanterne."
+    "Campagna di quinta edizione, livelli da 1 a 5, da 10 a 15 ore, sette finali",
+    "Un drago verde con gli occhiali quadrati si china sulle sagome nere di un gruppo di eroi e del loro carro."
    ],
    [
     "hearing-zero",
     "Udienza Zero",
     "Vi svegliate in una sala d'attesa col biglietto numero zero e un fascicolo a cui manca l'ultima pagina. Fuori, Dio è già stato giudicato colpevole.",
     "Livelli da 1 a 3, due o tre ore, quattro finali",
-    "Un uomo con una candela al posto della testa aspetta su una panca, con i piedi nell'acqua e un biglietto rosso in mano."
+    "Un uomo con una candela al posto della testa corre nell'acqua e porge un biglietto rosso. Dietro di lui qualcuno senza testa alza un martelletto."
    ],
    [
     "eleven-years",
     "Undici anni senza mare",
     "Avete una lettera da consegnare entro mezzanotte. Il destinatario è il Mare, che da undici anni sta lontano.",
     "Livello 2, una serata",
-    "Quattro viaggiatori di spalle in un deserto, con un'ancora mezza sepolta e un faro in fondo."
+    "Quattro viaggiatori corrono su un pendio con una lettera, sotto un'onda alta come il cielo e il fascio di luce di un faro."
    ],
    [
     "stonedry-vale",
     "La valle di Pietrasecca",
     "Un fiume che sale ogni sera, banditi che vogliono i vostri stivali, e qualcuno di molto grosso che smonta la diga una pietra alla volta.",
     "Quinta edizione, livelli da 1 a 3, quattro o cinque ore",
-    "Un gigante seduto su una diga abbraccia una pietra, e sotto di lui l'acqua porta via una tavola apparecchiata."
+    "Un gigante toglie una pietra da una diga mentre della gente corre su un ponte sopra la piena."
    ],
    [
     "missing-hour",
     "L'ora che manca",
     "Dopo le due di notte dovrebbero venire le tre. Stanotte no: qualcuno ha preso in prestito l'ora in mezzo e non l'ha resa.",
     "Livello 1, circa un'ora, tre enigmi e un combattimento",
-    "Una vecchia sotto una campana tiene in mano una luce, e un gatto nero salta sopra la città di notte."
+    "Una vecchia sotto una campana alza una lanterna, e un gatto nero salta in un cielo viola."
+   ],
+   [
+    "whitesparrow",
+    "La Lama Notturna",
+    "Una mano di pietra nera in mezzo a un villaggio, e una torre in rovina avvolta da un rovo che morde. Lo sceriffo vuole Ralavaz, tornato dopo dieci anni.",
+    "Quinta edizione, livelli da 1 a 3, tre o quattro ore, sette finali",
+    "Una figura con una maschera d'oro impugna un pugnale tra i rovi. Dietro ci sono un uomo che tende la mano e una torre in rovina."
    ]
   ],
   "fifth_title": "La tua campagna di quinta edizione, su questo tavolo",
-  "fifth_text": "Le regole sono già dentro, dal livello 1 al 10: dodici classi, nove popoli, incantesimi con gli slot, concentrazione, riposi e 54 mostri. I conti li fa il gioco.",
+  "fifth_text": "Le regole sono già dentro, sia la 5e del 2014 sia la 5.5e del 2024, dal livello 1 al 10: dodici classi, nove popoli, tutti gli incantesimi dell'SRD fino al livello 5, concentrazione, riposi e più di cinquanta mostri. I conti li fa il gioco.",
   "fifth_more": "Scegli una delle quattro mappe pronte oppure disegna la tua, metti giù i mostri e dai il codice al gruppo.",
   "fifth_alt": "Un gruppo di avventurieri con le torce apre un portone di pietra. Sulla soglia c'è la coda di un drago.",
   "last_text": "La pagina su Steam non è ancora aperta. Intanto puoi provare quella pubblica, gratis.",
