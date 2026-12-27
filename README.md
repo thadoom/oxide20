@@ -6,7 +6,9 @@ A tabletop role-playing game for a GM and a few players over the internet, with 
 
 [![A twenty-sided die stops on 20 and a sun of gilded paper opens behind it. Click to watch the teaser.](pictures/teaser-en.webp)](https://thadoom.github.io/oxide20/files/film/trailer-en.mp4)
 
-The picture opens the teaser: just under a minute, all filmed in the game, version 0.2.0. The menu is different now.
+The picture opens the teaser: just under a minute, all filmed in the game, version 0.2.0. The menu and the screens at the table are different now: the other pictures on this page are from 0.5.1.
+
+![The main menu: a paper heroine on a drawbridge, a golden die behind her back and the city in front of her](pictures/menu-en.webp)
 
 <a href="https://discord.gg/9DBsmCFhP7"><img src="pictures/discord-en.webp" width="300" alt="Join us on Discord"></a>
 
@@ -25,9 +27,9 @@ You ask for "an adventure for four friends, one evening, set in a lighthouse", a
 - has the game play every fight forty times, to see whether the heroes can win;
 - saves the result, which the game refuses if something in it is wrong.
 
-In the game open Create, then "With your AI": a button connects Claude Desktop, and for the others there is a line to copy. If your AI does not know MCP, "Copy and paste" gives you a request for any chat and checks the answer.
+In the game open Create, then "Get help", and choose your AI. ChatGPT, Gemini and Claude can be linked. With any other chat you copy the request, paste the answer back, and the game checks it.
 
-![The page of the game where you write an idea and take the request to your AI](pictures/ai-en.webp)
+![The page of the game where you choose your AI, write an idea and copy the request](pictures/ai-en.webp)
 
 ### Where your things go
 
@@ -43,17 +45,23 @@ The game has no AI of its own and works without one.
 - **TV or second screen.** The GM opens a second window for the TV or the projector. It shows what the heroes can see and nothing else.
 - **At a distance.** The others join with a code. Everything goes through an encrypted relay, so nobody at the table sees your IP address. Voice chat is in the game.
 
-<img src="pictures/phone-en.webp" width="260" alt="A character sheet on a phone: hit points, defence, abilities and the button to end the turn">
+<img src="pictures/phone-en.webp" width="260" alt="A character sheet on a phone: hit points, armor class, abilities and what the hero can do">
 
 ## At the table
 
 The world is cut paper on a 3D table, with rivers, weather and light that the GM changes during the game. The GM's computer decides every result, and hidden creatures are never sent to the players' computers. Dice are locked with a hash before the roll, so not even the GM can choose a number. With Ctrl+Z the GM takes back the last thing that happened.
 
-There are five stories to play, all in English and Italian, and the fifth edition rules from the SRD 5.1 for your own campaign, up to level 10. You can bring maps drawn elsewhere: from `.dd2vtt` and `.uvtt` files the walls, doors and lights come too.
+The same fight, first as the GM sees it and then as a player does. The angel is still hidden, so the player's computer knows nothing about it.
+
+![The GM's screen: the tools on the left, the creatures to add at the bottom, and a see-through angel the players cannot see](pictures/gm-en.webp)
+
+![The player's screen: no angel, and at the bottom the hero's cards and the button to end the turn](pictures/player-en.webp)
+
+There are six stories to play, all in English and Italian, and the fifth edition rules for your own campaign, both 5e (2014, SRD 5.1) and 5.5e (2024, SRD 5.2.1), with all the SRD spells up to level 5. You can bring maps drawn elsewhere: from `.dd2vtt` and `.uvtt` files the walls, doors and lights come too.
 
 ## What is in the download today
 
-The public version is 0.3.0. It has everything on this page: the AI, the voice chat, the phone, the window for the TV and the five stories. It adds a waiting room, so friends join before the story begins, and a new menu. It cannot play with 0.2.1 or older, so everybody at the table needs the new one. It is a pre-alpha: expect bugs, and tell me on [Discord](https://discord.gg/9DBsmCFhP7) or [open an issue](https://github.com/thadoom/oxide20/issues) when you find one.
+The public version is 0.5.1. It has everything on this page: the AI, the voice chat, the phone, the window for the TV and the six stories. What changed is written in the [releases](https://github.com/thadoom/oxide20/releases). It cannot play with 0.4.1 or older, so everybody at the table needs the new one. It is a pre-alpha: expect bugs, and tell me on [Discord](https://discord.gg/9DBsmCFhP7) or [open an issue](https://github.com/thadoom/oxide20/issues) when you find one.
 
 This repository holds the installers (under Releases), the site, and the packs made by players: in the game they are under Create, Library, and on the site in [the list of packs](https://thadoom.github.io/oxide20/listing/).
 
@@ -87,7 +95,9 @@ Un gioco di ruolo da tavolo per un Master e qualche giocatore, via internet, con
 
 [![Un dado da venti si ferma sul 20 e dietro si apre un sole di carta dorata. Clicca per vedere il teaser.](pictures/teaser-it.webp)](https://thadoom.github.io/oxide20/files/film/trailer-it.mp4)
 
-L'immagine apre il teaser: poco meno di un minuto, girato tutto nel gioco, versione 0.2.0. Il menu adesso è diverso.
+L'immagine apre il teaser: poco meno di un minuto, girato tutto nel gioco, versione 0.2.0. Il menu e le schermate del tavolo adesso sono diversi: le altre immagini di questa pagina sono della 0.5.1.
+
+![Il menu principale: un'eroina di carta su un ponte levatoio, un dado d'oro dietro la schiena e la città davanti](pictures/menu-it.webp)
 
 <a href="https://discord.gg/9DBsmCFhP7"><img src="pictures/discord-it.webp" width="275" alt="Vieni su Discord"></a>
 
@@ -104,9 +114,9 @@ Tu chiedi "un'avventura per quattro amici, una serata, ambientata in un faro", e
 - fa giocare al gioco ogni scontro quaranta volte, per vedere se gli eroi possono vincere;
 - salva il risultato, che il gioco rifiuta se dentro c'è qualcosa di sbagliato.
 
-Nel gioco apri Crea, poi "Con la tua IA": un pulsante collega Claude Desktop, e per gli altri programmi c'è una riga da copiare. Se la tua IA non conosce MCP, "Copia e incolla" ti dà una richiesta per qualsiasi chat e controlla la risposta.
+Nel gioco apri Crea, poi "Fatti aiutare", e scegli la tua IA. ChatGPT, Gemini e Claude si possono collegare. Con qualsiasi altra chat copi la richiesta, incolli la risposta e il gioco la controlla.
 
-![La pagina del gioco dove scrivi un'idea e prendi la richiesta per la tua IA](pictures/ai-it.webp)
+![La pagina del gioco dove scegli la tua IA, scrivi un'idea e copi la richiesta](pictures/ai-it.webp)
 
 #### Dove finiscono le tue cose
 
@@ -122,17 +132,23 @@ Il gioco non ha un'IA sua e funziona anche senza.
 - **TV o secondo schermo.** Il Master apre una seconda finestra per la TV o il proiettore. Mostra quello che vedono gli eroi e nient'altro.
 - **A distanza.** Gli altri entrano con un codice. Tutto passa da un relay cifrato, quindi nessuno al tavolo vede il tuo indirizzo IP. La chat vocale è nel gioco.
 
-<img src="pictures/phone-it.webp" width="260" alt="Una scheda sul telefono: punti ferita, difesa, caratteristiche e il pulsante per finire il turno">
+<img src="pictures/phone-it.webp" width="260" alt="Una scheda sul telefono: punti ferita, classe armatura, caratteristiche e quello che l'eroe sa fare">
 
 ### Al tavolo
 
 Il mondo è di carta ritagliata su un tavolo 3D, con fiumi, tempo e luce che il Master cambia durante la partita. Ogni risultato lo decide il computer del Master, e le creature nascoste non vengono mai spedite ai computer dei giocatori. I dadi vengono chiusi con un'impronta prima del tiro, quindi nemmeno il Master può scegliere un numero. Con Ctrl+Z il Master annulla l'ultima cosa successa.
 
-Ci sono cinque storie da giocare, tutte in italiano e in inglese, e le regole della quinta edizione dall'SRD 5.1 per la tua campagna, fino al livello 10. Puoi portare mappe disegnate altrove: dai file `.dd2vtt` e `.uvtt` arrivano anche muri, porte e luci.
+Lo stesso scontro, prima come lo vede il Master e poi come lo vede un giocatore. L'angelo è ancora nascosto, quindi il computer del giocatore non ne sa niente.
+
+![Lo schermo del Master: gli strumenti a sinistra, le creature da aggiungere in basso e un angelo trasparente che i giocatori non vedono](pictures/gm-it.webp)
+
+![Lo schermo del giocatore: l'angelo non c'è, e in basso ci sono le carte dell'eroe e il pulsante per finire il turno](pictures/player-it.webp)
+
+Ci sono sei storie da giocare, tutte in italiano e in inglese, e le regole della quinta edizione per la tua campagna, sia 5e (2014, SRD 5.1) sia 5.5e (2024, SRD 5.2.1), con tutti gli incantesimi dell'SRD fino al livello 5. Puoi portare mappe disegnate altrove: dai file `.dd2vtt` e `.uvtt` arrivano anche muri, porte e luci.
 
 ### Cosa c'è oggi nel download
 
-La versione pubblica è la 0.3.0. Ha tutto quello che leggi in questa pagina: l'IA, la chat vocale, il telefono, la finestra per la TV e le cinque storie. In più ha una stanza d'attesa, così gli amici entrano prima che la storia cominci, e un menu nuovo. Non può giocare con la 0.2.1 o con quelle prima, quindi al tavolo serve la nuova per tutti. È una pre-alpha: aspettati dei bug, e quando ne trovi uno dimmelo su [Discord](https://discord.gg/9DBsmCFhP7) o [apri una issue](https://github.com/thadoom/oxide20/issues).
+La versione pubblica è la 0.5.1. Ha tutto quello che leggi in questa pagina: l'IA, la chat vocale, il telefono, la finestra per la TV e le sei storie. Che cosa è cambiato è scritto nelle [release](https://github.com/thadoom/oxide20/releases). Non può giocare con la 0.4.1 o con quelle prima, quindi al tavolo serve la nuova per tutti. È una pre-alpha: aspettati dei bug, e quando ne trovi uno dimmelo su [Discord](https://discord.gg/9DBsmCFhP7) o [apri una issue](https://github.com/thadoom/oxide20/issues).
 
 Qui ci sono gli installer (in Releases), il sito e i pacchetti fatti dai giocatori: nel gioco sono in Crea, Libreria, e sul sito [nell'elenco dei pacchetti](https://thadoom.github.io/oxide20/it/listing/).
 
