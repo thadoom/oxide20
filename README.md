@@ -61,7 +61,7 @@ There are six stories to play, all in English and Italian, and the fifth edition
 
 ## What is in the download today
 
-The public version is 0.5.1. It has everything on this page: the AI, the voice chat, the phone, the window for the TV and the six stories. What changed is written in the [releases](https://github.com/thadoom/oxide20/releases). It cannot play with 0.4.1 or older, so everybody at the table needs the new one. It is a pre-alpha: expect bugs, and tell me on [Discord](https://discord.gg/9DBsmCFhP7) or [open an issue](https://github.com/thadoom/oxide20/issues) when you find one.
+The public version is 0.5.2. It has everything on this page: the AI, the voice chat, the phone, the window for the TV and the six stories. What changed is written in the [releases](https://github.com/thadoom/oxide20/releases). It cannot play with 0.5.1 or older, so everybody at the table needs the new one. It is a pre-alpha: expect bugs, and tell me on [Discord](https://discord.gg/9DBsmCFhP7) or [open an issue](https://github.com/thadoom/oxide20/issues) when you find one.
 
 This repository holds the installers (under Releases), the site, and the packs made by players: in the game they are under Create, Library, and on the site in [the list of packs](https://thadoom.github.io/oxide20/listing/).
 
@@ -148,7 +148,7 @@ Ci sono sei storie da giocare, tutte in italiano e in inglese, e le regole della
 
 ### Cosa c'è oggi nel download
 
-La versione pubblica è la 0.5.1. Ha tutto quello che leggi in questa pagina: l'IA, la chat vocale, il telefono, la finestra per la TV e le sei storie. Che cosa è cambiato è scritto nelle [release](https://github.com/thadoom/oxide20/releases). Non può giocare con la 0.4.1 o con quelle prima, quindi al tavolo serve la nuova per tutti. È una pre-alpha: aspettati dei bug, e quando ne trovi uno dimmelo su [Discord](https://discord.gg/9DBsmCFhP7) o [apri una issue](https://github.com/thadoom/oxide20/issues).
+La versione pubblica è la 0.5.2. Ha tutto quello che leggi in questa pagina: l'IA, la chat vocale, il telefono, la finestra per la TV e le sei storie. Che cosa è cambiato è scritto nelle [release](https://github.com/thadoom/oxide20/releases). Non può giocare con la 0.5.1 o con quelle prima, quindi al tavolo serve la nuova per tutti. È una pre-alpha: aspettati dei bug, e quando ne trovi uno dimmelo su [Discord](https://discord.gg/9DBsmCFhP7) o [apri una issue](https://github.com/thadoom/oxide20/issues).
 
 Qui ci sono gli installer (in Releases), il sito e i pacchetti fatti dai giocatori: nel gioco sono in Crea, Libreria, e sul sito [nell'elenco dei pacchetti](https://thadoom.github.io/oxide20/it/listing/).
 
@@ -180,10 +180,11 @@ Un pacchetto contiene dati, non programmi. Per segnalarne uno apri una issue.
 
 ```powershell
 $env:RUSTFLAGS = "--remap-path-prefix=$HOME=home"
+$env:OXIDE20_PUBLIC = "1"
 cargo build --release -p ordalia-core --bin ordalia-pack --target-dir target/pack-public
 ```
 
-The first line keeps the name of your user folder out of the program. The result is in `target/pack-public/release`.
+The first line keeps the name of your user folder out of the program. The second leaves out the pictures and the stories of the game. The result is in `target/pack-public/release`.
 
 Merge with Squash: the author of the first commit in a folder owns its `id`. After a merge the packs are published on GitHub Pages in a few minutes.
 
