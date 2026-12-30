@@ -1,0 +1,19 @@
+{
+  "id": "blood-of-traitors",
+  "version": "1.0.0",
+  "name": {
+    "en": "The Blood of Traitors",
+    "it": "Il sangue dei traditori"
+  },
+  "description": {
+    "en": "Three hundred years ago four guards killed the queen. You are their descendants, and the city still makes you pay for it. A 5.5e campaign in four acts, from level 1 to 10, with or without a GM. Needs Oxide20 0.5.5 or later.",
+    "it": "Trecento anni fa quattro guardie uccisero la regina. Voi siete i loro discendenti, e la città ve lo fa pagare ancora. Campagna 5.5e in quattro atti, dal livello 1 al 10, con o senza Master. Serve Oxide20 0.5.5 o più recente."
+  },
+  "author": "thaDoom",
+  "license": "All rights reserved",
+  "requires": [
+    "modern",
+    "ordalia"
+  ],
+  "table": "66d842d844e540cf1f6e03727f9fab73f0d7de618bdaba9332549b1630282d4f"
+}

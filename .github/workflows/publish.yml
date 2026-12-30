@@ -24,6 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - run: tools/ordalia-pack.exe library packs out/listing
+      - run: python tools/sealed.py out/listing
       - name: The last release
         env:
           GH_TOKEN: ${{ github.token }}
