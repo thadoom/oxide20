@@ -1,6 +1,7 @@
 <header class="head">
 <a class="brand" href="#top" aria-label="Oxide20"><img src="${root}files/logo.webp" width="900" height="264" alt=""></a>
-<nav aria-label="Oxide20"><a href="#trailer">$nav_trailer</a><a href="#world">$nav_world</a><a href="#why">$nav_why</a><a href="#cast">$nav_cast</a><a href="#stories">$nav_stories</a><a href="#fifth">$nav_fifth</a></nav>
+<nav aria-label="Oxide20"><a href="#trailer">$nav_trailer</a><a href="#world">$nav_world</a><a href="#stories">$nav_stories</a><a href="#cast">$nav_cast</a><a href="#fifth">$nav_fifth</a></nav>
+<a class="call get" href="#$try_id">$play_free</a>
 <a class="lang" href="${root}$other" hreflang="$other_lang" lang="$other_lang">$other_name</a>
 </header>
 
@@ -12,15 +13,15 @@
 </video>
 <div class="pitch">
 <img class="logo" src="${root}files/logo.webp" width="900" height="264" alt="Oxide20">
-<h1>$h1</h1>
-<p class="steam">$steam</p>
-<a class="call" href="#trailer" data-play><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16l13-8z"/></svg>$trailer_play</a>
+<h1>$told</h1>
+<p class="lead">$h1</p>
+<p class="acts"><a class="call" href="#$try_id">$play_free</a> <a class="call other" href="#trailer" data-play><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16l13-8z"/></svg>$trailer_play</a></p>
+<p class="small">$hero_small</p>
 </div>
 <button type="button" class="hold" data-go="$film_go" hidden>$film_stop</button>
 </section>
 
-<section class="trailer" id="trailer" aria-labelledby="told">
-<h2 id="told">$told</h2>
+<section class="trailer" id="trailer" aria-label="$trailer_label">
 <div class="screen">
 <img src="${root}files/film/trailer.webp" srcset="${root}files/film/trailer-800.webp 800w, ${root}files/film/trailer.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy">
 <video controls preload="none" poster="${root}files/film/trailer-800.webp" playsinline width="1920" height="1080" aria-label="$trailer_label">
@@ -44,40 +45,11 @@ $shots
 </div></div>
 </section>
 
-<section class="why" id="why">
-<h2>$why_title</h2>
-<div class="tv">
-<div class="set"><img src="${root}files/tv-$lang.webp" srcset="${root}files/tv-$lang-800.webp 800w, ${root}files/tv-$lang.webp 1600w" sizes="(max-aspect-ratio: 6/5) 100vw, 75vw" width="1600" height="900" alt="$tv_alt" loading="lazy"></div>
-<div class="words"><h3>$tv_title</h3><p>$tv_text</p></div>
+<section class="stories" id="stories">
+<div class="words"><h2>$stories_title</h2><p>$stories_text</p></div>
+<div class="covers" tabindex="0" role="group" aria-label="$stories_title">
+$stories
 </div>
-<div class="phone">
-<div class="hand">$phone_pictures</div>
-<div class="words"><h3>$phone_title</h3><p>$phone_text</p>
-<div class="turnover" role="group" aria-label="$phone_label">$phone_buttons</div></div>
-</div>
-<div class="tv second">
-<div class="set"><img src="${root}files/second-$lang.webp" srcset="${root}files/second-$lang-800.webp 800w, ${root}files/second-$lang.webp 1600w" sizes="(max-aspect-ratio: 6/5) 100vw, 84vw" width="1600" height="900" alt="$second_alt" loading="lazy"></div>
-<div class="words"><h3>$second_title</h3><p>$second_text</p></div>
-</div>
-</section>
-
-<section class="table">
-<div class="words"><h2>$gm_title</h2><p>$gm_text</p></div>
-<div class="compare">
-<img src="${root}files/gm-$lang.webp" srcset="${root}files/gm-$lang-800.webp 800w, ${root}files/gm-$lang.webp 1600w" sizes="100vw" width="1600" height="900" alt="$gm_alt" loading="lazy">
-<span class="tag left" aria-hidden="true">$gm_label</span>
-<div class="tear"></div>
-<div class="over"><img src="${root}files/player-$lang.webp" srcset="${root}files/player-$lang-800.webp 800w, ${root}files/player-$lang.webp 1600w" sizes="100vw" width="1600" height="900" alt="$player_alt" loading="lazy"><span class="tag right" aria-hidden="true">$player_label</span></div>
-<input type="range" min="0" max="100" value="62" aria-label="$compare_label">
-</div>
-<p class="under">$gm_more</p>
-</section>
-
-<section class="reasons">
-<h2>$reasons_title</h2>
-<dl>
-$reasons
-</dl>
 </section>
 
 <div class="edge hang" aria-hidden="true"></div>
@@ -92,22 +64,41 @@ $names
 </section>
 <div class="edge sheet-edge" aria-hidden="true"></div>
 
-<section class="stories" id="stories">
-<div class="words"><h2>$stories_title</h2><p>$stories_text</p></div>
-<div class="covers">
-$stories
-</div>
-</section>
-
 <section class="fifth" id="fifth">
 <img src="${root}files/story/fifth.webp" srcset="${root}files/story/fifth-800.webp 800w, ${root}files/story/fifth.webp 1200w" sizes="(max-aspect-ratio: 6/5) 100vw, 60vw" width="1200" height="800" alt="$fifth_alt" loading="lazy">
 <div class="words"><h2>$fifth_title</h2><p>$fifth_text</p><p>$fifth_more</p></div>
 </section>
 
-<section class="wide dice">
-<img src="${root}files/film/crit.webp" srcset="${root}files/film/crit-800.webp 800w, ${root}files/film/crit.webp 1600w" sizes="100vw" width="1280" height="720" alt="$dice_alt" loading="lazy">
-<video class="back" src="${root}files/film/crit.mp4" muted playsinline preload="none" aria-hidden="true"></video>
-<div class="words"><h2>$dice_title</h2><p>$dice_text</p></div>
+<section class="table">
+<div class="words"><h2>$gm_title</h2><p>$gm_text</p></div>
+<div class="compare">
+<img src="${root}files/gm-$lang.webp" srcset="${root}files/gm-$lang-800.webp 800w, ${root}files/gm-$lang.webp 1600w" sizes="100vw" width="1600" height="900" alt="$gm_alt" loading="lazy">
+<span class="tag left" aria-hidden="true">$gm_label</span>
+<div class="tear"></div>
+<div class="over"><img src="${root}files/player-$lang.webp" srcset="${root}files/player-$lang-800.webp 800w, ${root}files/player-$lang.webp 1600w" sizes="100vw" width="1600" height="900" alt="$player_alt" loading="lazy"><span class="tag right" aria-hidden="true">$player_label</span></div>
+<input type="range" min="0" max="100" value="62" aria-label="$compare_label">
+</div>
+<p class="under">$gm_more</p>
+</section>
+
+<section class="why" id="why">
+<h2>$why_title</h2>
+<div class="tv">
+<div class="set"><img src="${root}files/tv-$lang.webp" srcset="${root}files/tv-$lang-800.webp 800w, ${root}files/tv-$lang.webp 1600w" sizes="(max-aspect-ratio: 6/5) 100vw, 75vw" width="1600" height="900" alt="$tv_alt" loading="lazy"></div>
+<div class="words"><h3>$tv_title</h3><p>$tv_text</p></div>
+</div>
+<div class="phone">
+<div class="hand">$phone_pictures</div>
+<div class="words"><h3>$phone_title</h3><p>$phone_text</p>
+<div class="turnover" role="group" aria-label="$phone_label">$phone_buttons</div></div>
+</div>
+</section>
+
+<section class="reasons">
+<h2>$reasons_title</h2>
+<dl>
+$reasons
+</dl>
 </section>
 
 <section class="create" id="create">
@@ -119,17 +110,17 @@ $stories
 </dl>
 </section>
 
-<section class="wide last">
+<section class="wide last" id="$try_id">
 <img src="${root}files/film/end.webp" srcset="${root}files/film/end-800.webp 800w, ${root}files/film/end.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy">
-<div class="words"><img src="${root}files/logo.webp" width="900" height="264" alt="Oxide20" loading="lazy"><h2>$steam</h2></div>
+<div class="words"><h2>$try_title</h2><p>$last_text</p>
+<p class="acts"><a class="call" href="$setup">$get</a></p>
+<p class="small">$get_small</p></div>
 </section>
 
-<section class="try" id="$try_id">
+<section class="try">
 <div class="words">
-<h2>$try_title</h2>
-<p>$last_text $try_note</p>
-<p><a class="call" href="$setup">$get</a></p>
-<p class="small">$get_small $install_warning $update_text</p>
+<h3>$install_title</h3>
+<p>$install_warning</p><p>$update_text</p>
 $sum
 </div>
 <div class="needs" id="$needs_id">

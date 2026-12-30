@@ -21,7 +21,7 @@ button { font: inherit; color: inherit }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 5px }
 img { display: block; max-width: 100%; height: auto }
 code { font: 500 .9em/1.5 Consolas, monospace; overflow-wrap: anywhere }
-section { position: relative; padding: clamp(80px, 11vw, 200px) var(--side) }
+section { position: relative; padding: clamp(68px, 8vw, 150px) var(--side) }
 .words h2 + p { margin-top: 24px }
 .words p + p { margin-top: 14px }
 .small { font-size: 1.0625rem; color: var(--bone2) }
@@ -51,17 +51,21 @@ html:not(.js) .back, html:not(.js) .shot video { display: none }
 /* The words need a dark ground whatever the film shows. */
 .hero::before, .wide::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #101e1ce0, #101e1c99 34%, #101e1c00 62%), linear-gradient(0deg, #101e1c, #101e1c00 26%) }
 .pitch { max-width: min(640px, 46vw) }
-.logo { width: clamp(280px, 40vw, 700px) }
-.hero h1 { margin-top: clamp(18px, 3svh, 36px); font: 500 clamp(1.25rem, 1.75vw, 2rem)/1.4 OxideText, sans-serif; max-width: 26ch; text-wrap: pretty }
-.steam { margin-top: 14px; color: var(--gold); font: 400 clamp(1.7rem, 2.6vw, 3rem)/1.1 OxideTitle, serif }
-.pitch .call { margin-top: clamp(22px, 4svh, 44px) }
+.logo { width: clamp(250px, 29vw, 520px) }
+.hero h1 { margin-top: clamp(18px, 3.4svh, 40px); font-size: clamp(2.1rem, 3.9vw, 4.6rem); max-width: 17ch }
+.lead { margin-top: clamp(12px, 2svh, 22px); max-width: 44ch }
+.acts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(20px, 3.4svh, 38px); max-width: none }
+.acts + .small { margin-top: 14px }
+.other { background: var(--top); color: var(--paper) }
+.other:hover, .other:focus-visible { color: var(--ink) }
+.get { visibility: hidden; white-space: nowrap; font-size: 1.25rem; padding: .6em 1.1em .64em }
+.head.on .get { visibility: visible }
 .hold { position: absolute; right: var(--side); bottom: clamp(20px, 5svh, 56px); padding: 11px 0; border: 0; background: none; font-size: 1.0625rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer }
 .hold:hover { color: var(--gold) }
 
 /* ---------------------------------------------------------------- the trailer */
 .trailer { padding-top: clamp(60px, 7vw, 130px) }
-.trailer h2 { font-size: clamp(2.5rem, 6.6vw, 7.6rem); max-width: 15ch }
-.screen { position: relative; margin: clamp(34px, 5vw, 84px) auto 0; background: #0a1211; aspect-ratio: 16 / 9; max-width: calc((100svh - 110px) * 16 / 9) }
+.screen { position: relative; margin: 0 auto; background: #0a1211; aspect-ratio: 16 / 9; max-width: calc((100svh - 110px) * 16 / 9) }
 .screen > img, .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
 .play { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; border: 0; background: none; cursor: pointer }
 .play[hidden] { display: none }
@@ -100,7 +104,7 @@ html:not(.js) .back, html:not(.js) .shot video { display: none }
 .pips svg { display: block; width: 18px; fill: none; stroke: var(--paper); stroke-width: 9; overflow: visible }
 .pips .on svg { fill: var(--gold); stroke: var(--gold) }
 
-/* ---------------------------------------------------------------- the TV, the phone and the second screen */
+/* ---------------------------------------------------------------- the TV and the phone */
 .why { overflow: hidden }
 .why h2 { max-width: 19ch }
 .tv, .phone { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 56px); align-items: end }
@@ -122,8 +126,6 @@ html:not(.js) .back, html:not(.js) .shot video { display: none }
 .turnover [aria-pressed=true] { background: var(--paper); color: var(--ink) }
 .turnover button:focus-visible { outline-offset: -7px }
 html:not(.js) .turnover { display: none }
-.second .set { grid-column: 3 / -1; margin: 0 calc(var(--side) * -1) 0 0; border-left-width: clamp(6px, .8vw, 14px); border-right-width: 0 }
-.second .words { grid-column: 3 / 9; grid-row: 2; padding-top: 34px }
 .reasons dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 6vw, 120px); margin-top: clamp(30px, 4vw, 70px) }
 .reasons h2 { font-size: clamp(2rem, 3.4vw, 3.8rem) }
 .reasons dl div { padding: 26px 0 32px; border-top: 1px solid #f0e6cd55 }
@@ -172,9 +174,8 @@ html:not(.js) .pick { display: none }
 /* ---------------------------------------------------------------- stories */
 .covers { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(56px, 7vw, 130px) clamp(20px, 3vw, 56px); margin-top: clamp(40px, 5vw, 90px) }
 .covers article { grid-column: span 6 }
-.covers article:nth-child(odd):not(:first-child) { margin-top: clamp(0px, 8vw, 150px) }
-/* The sixth is alone in its row: in the middle. */
-.covers article:nth-child(6) { grid-column: 4 / span 6 }
+/* One, then two, then three in a row. */
+.covers article:nth-child(n+4) { grid-column: span 4 }
 .covers article:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end }
 .covers article:first-child img { grid-column: 1 / 9; margin-left: calc(var(--side) * -1); width: calc(100% + var(--side)); max-width: none }
 .covers article:first-child > div { grid-column: 9 / -1 }
@@ -192,10 +193,9 @@ html:not(.js) .pick { display: none }
 
 /* ---------------------------------------------------------------- a film as wide as the page, with words on it */
 .wide { min-height: 100svh; display: flex; align-items: flex-end; isolation: isolate; overflow: hidden; padding-bottom: clamp(56px, 11svh, 140px) }
-.dice .words { max-width: min(620px, 46vw) }
 .last::before { background: linear-gradient(0deg, #101e1c, #101e1c66 50%, #101e1c00) }
-.last .words img { width: clamp(280px, 46vw, 820px) }
-.last h2 { margin-top: 20px; color: var(--gold) }
+.last { scroll-margin-top: -90px }
+.last h2 { font-size: clamp(2.8rem, 7vw, 8rem) }
 
 /* ---------------------------------------------------------------- create */
 .create { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px clamp(28px, 6vw, 120px); align-items: start }
@@ -204,9 +204,9 @@ html:not(.js) .pick { display: none }
 
 /* ---------------------------------------------------------------- the first version */
 .try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 60px clamp(28px, 6vw, 120px); align-items: start; padding-top: clamp(60px, 7vw, 130px) }
-.try h2 { font-size: clamp(2rem, 3.4vw, 3.8rem) }
-.try .call { margin: 14px 0 12px }
 .try h3 { font-size: clamp(1.5rem, 2.2vw, 2.3rem) }
+.try h3 + p { margin-top: 18px }
+.try p + p { margin-top: 14px }
 .sum { margin-top: 20px; color: var(--bone2); font-size: 1rem }
 table { width: 100%; margin: 22px 0 20px; border-collapse: collapse; table-layout: fixed; font-size: 1.125rem }
 th, td { text-align: left; vertical-align: top; padding: 12px 20px 12px 0; border-bottom: 1px solid #f0e6cd40 }
@@ -242,10 +242,11 @@ footer p:last-child a { margin-right: 20px; display: inline-block; padding: 10px
 }
 @media (max-aspect-ratio: 6/5) {
   .hero::before, .wide::before { background: linear-gradient(0deg, #101e1c 12%, #101e1ce6 38%, #101e1c00 72%) }
-  .pitch, .dice .words { max-width: none }
-  .logo { width: min(82vw, 520px) }
+  .pitch { max-width: none }
+  .logo { width: min(64vw, 420px) }
   .hold { position: static; order: 2; align-self: flex-start; margin-top: 10px }
-  .hero picture img, .hero .back { object-position: 100% 50% }
+  /* The words take the lower half: the dragon moves up. */
+  .hero picture img, .hero .back { object-position: 100% 50%; top: -10svh }
   .hero { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding-bottom: 26px }
   .screen { margin-left: calc(var(--side) * -1); margin-right: calc(var(--side) * -1) }
   .world > .words, .table .words, .fifth, .create, .try { grid-template-columns: minmax(0, 1fr) }
@@ -259,14 +260,14 @@ footer p:last-child a { margin-right: 20px; display: inline-block; padding: 10px
   .figure::after { content: ""; position: absolute; left: calc(var(--side) * -1); right: calc(var(--side) * -1); bottom: 0; border-bottom: 3px solid var(--ink) }
   .pick { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0 }
   .pick button { flex-direction: column; justify-content: flex-start; gap: 6px; text-align: center; font-size: 1rem }
-  .covers article, .covers article:first-child, .covers article:nth-child(6) { grid-column: 1 / -1; display: block }
-  .covers article:nth-child(odd):not(:first-child) { margin-top: 0 }
-  .covers img, .covers article:first-child img { margin: 0 calc(var(--side) * -1); width: calc(100% + 2 * var(--side)); max-width: none }
+  /* On a phone the covers are a strip to swipe. */
+  .covers { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 34px calc(var(--side) * -1) 0; padding: 0 var(--side) 14px; scroll-padding: 0 var(--side) }
+  .covers article, .covers article:first-child { flex: 0 0 min(80vw, 520px); display: block; scroll-snap-align: start }
+  .covers article:first-child img { margin: 0; width: 100% }
+  .covers article:first-child h3 { font-size: clamp(1.7rem, 2.7vw, 3rem) }
   .covers article > div { margin-top: 20px }
   .tv, .phone { display: flex; flex-direction: column; align-items: stretch; gap: 24px; margin-top: 60px }
-  .set, .second .set { margin: 0 calc(var(--side) * -1); border-left-width: 0; border-right-width: 0 }
-  .second .set img { aspect-ratio: 8 / 9; object-fit: cover; object-position: 100% 0 }
-  .dice > img, .dice > .back { height: 64% }
+  .set { margin: 0 calc(var(--side) * -1); border-left-width: 0; border-right-width: 0 }
   .hand { width: min(74vw, 340px) }
   .hand { align-self: center }
   .phone .words { padding: 0 }
@@ -279,6 +280,8 @@ footer p:last-child a { margin-right: 20px; display: inline-block; padding: 10px
 }
 @media (max-width: 600px) {
   body { font-size: 1.1875rem }
+  .brand img { width: 124px }
+  .get { font-size: 1.15rem; padding: .55em .9em .6em }
   /* Three columns would be too thin: the name of the row goes above its values. */
   table, tbody, thead, tr { display: block }
   thead tr, tbody tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px }
