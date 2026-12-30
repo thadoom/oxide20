@@ -57,11 +57,11 @@ The same fight, first as the GM sees it and then as a player does. The angel is 
 
 ![The player's screen: no angel, and at the bottom the hero's cards and the button to end the turn](pictures/player-en.webp)
 
-There are six stories to play, all in English and Italian, and the fifth edition rules for your own campaign, both 5e (2014, SRD 5.1) and 5.5e (2024, SRD 5.2.1), with all the SRD spells up to level 5. You can bring maps drawn elsewhere: from `.dd2vtt` and `.uvtt` files the walls, doors and lights come too.
+There are six stories to play, all in English and Italian, and the fifth edition rules for your own campaign, both 5e (2014, SRD 5.1) and 5.5e (2024, SRD 5.2.1), from level 1 to 20, with every class, spell, monster and magic item of the SRD. You can draw maps in the game, or bring them from elsewhere: from Dungeondraft projects and from `.dd2vtt` and `.uvtt` files the walls, doors and lights come too.
 
 ## What is in the download today
 
-The public version is 0.5.3. It has everything on this page: the AI, the voice chat, the phone, the window for the TV and the six stories. What changed is written in the [releases](https://github.com/thadoom/oxide20/releases). It cannot play with 0.5.1 or older, so everybody at the table needs the new one. It is a pre-alpha: expect bugs, and tell me on [Discord](https://discord.gg/9DBsmCFhP7) or [open an issue](https://github.com/thadoom/oxide20/issues) when you find one.
+The public version is 0.5.5. It has everything on this page: the AI, the voice chat, the phone, the window for the TV and the six stories. What changed is written in the [releases](https://github.com/thadoom/oxide20/releases). It cannot play with 0.5.3 or older, so everybody at the table needs the new one. It is a pre-alpha: expect bugs, and tell me on [Discord](https://discord.gg/9DBsmCFhP7) or [open an issue](https://github.com/thadoom/oxide20/issues) when you find one.
 
 This repository holds the installers (under Releases), the site, and the packs made by players: in the game they are under Create, Library, and on the site in [the list of packs](https://thadoom.github.io/oxide20/listing/).
 
@@ -144,11 +144,11 @@ Lo stesso scontro, prima come lo vede il Master e poi come lo vede un giocatore.
 
 ![Lo schermo del giocatore: l'angelo non c'è, e in basso ci sono le carte dell'eroe e il pulsante per finire il turno](pictures/player-it.webp)
 
-Ci sono sei storie da giocare, tutte in italiano e in inglese, e le regole della quinta edizione per la tua campagna, sia 5e (2014, SRD 5.1) sia 5.5e (2024, SRD 5.2.1), con tutti gli incantesimi dell'SRD fino al livello 5. Puoi portare mappe disegnate altrove: dai file `.dd2vtt` e `.uvtt` arrivano anche muri, porte e luci.
+Ci sono sei storie da giocare, tutte in italiano e in inglese, e le regole della quinta edizione per la tua campagna, sia 5e (2014, SRD 5.1) sia 5.5e (2024, SRD 5.2.1), dal livello 1 al 20, con tutte le classi, gli incantesimi, i mostri e gli oggetti magici dell'SRD. Le mappe le disegni nel gioco, oppure le porti da fuori: dai progetti di Dungeondraft e dai file `.dd2vtt` e `.uvtt` arrivano anche muri, porte e luci.
 
 ### Cosa c'è oggi nel download
 
-La versione pubblica è la 0.5.3. Ha tutto quello che leggi in questa pagina: l'IA, la chat vocale, il telefono, la finestra per la TV e le sei storie. Che cosa è cambiato è scritto nelle [release](https://github.com/thadoom/oxide20/releases). Non può giocare con la 0.5.1 o con quelle prima, quindi al tavolo serve la nuova per tutti. È una pre-alpha: aspettati dei bug, e quando ne trovi uno dimmelo su [Discord](https://discord.gg/9DBsmCFhP7) o [apri una issue](https://github.com/thadoom/oxide20/issues).
+La versione pubblica è la 0.5.5. Ha tutto quello che leggi in questa pagina: l'IA, la chat vocale, il telefono, la finestra per la TV e le sei storie. Che cosa è cambiato è scritto nelle [release](https://github.com/thadoom/oxide20/releases). Non può giocare con la 0.5.3 o con quelle prima, quindi al tavolo serve la nuova per tutti. È una pre-alpha: aspettati dei bug, e quando ne trovi uno dimmelo su [Discord](https://discord.gg/9DBsmCFhP7) o [apri una issue](https://github.com/thadoom/oxide20/issues).
 
 Qui ci sono gli installer (in Releases), il sito e i pacchetti fatti dai giocatori: nel gioco sono in Crea, Libreria, e sul sito [nell'elenco dei pacchetti](https://thadoom.github.io/oxide20/it/listing/).
 
