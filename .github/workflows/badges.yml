@@ -1,0 +1,26 @@
+# Goes in .github/workflows of the public repository, with badges.py and glyphs.json in tools/.
+name: badges
+on:
+  schedule: [{ cron: '17 * * * *' }]
+  workflow_dispatch:
+  release: { types: [published] }
+permissions:
+  contents: write
+concurrency: badges
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      # On a branch of their own, so that main does not fill with numbers. A commit only when one has changed.
+      - run: |
+          python3 tools/badges.py "$RUNNER_TEMP/badges"
+          if git rev-parse -q --verify origin/badges; then git switch badges; else git switch --orphan badges; fi
+          cp "$RUNNER_TEMP"/badges/*.svg .
+          git add -- *.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name=badges -c user.email=badges@users.noreply.github.com commit -qm badges
+          git push -q origin badges
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
