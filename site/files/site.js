@@ -105,4 +105,23 @@ function cast() {
   }));
 }
 
-if ($(".hero")) [films, head, trailer, world, phone, compare, cast].forEach(f => f());
+// ---------------------------------------------------------------- how many are interested, from GitHub, now and every two minutes
+
+function live() {
+  const ask = path => fetch("https://api.github.com/repos/thadoom/oxide20" + path).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  const put = (what, n) => { const x = $(`[data-live=${what}]`); x.textContent = n.toLocaleString(document.documentElement.lang); x.parentNode.hidden = !n };
+  const look = async () => {
+    if (document.hidden) return;
+    try {
+      const [all, repo] = await Promise.all([ask("/releases?per_page=100"), ask("")]);
+      put("downloads", all.flatMap(r => r.assets).filter(a => a.name === "Oxide20-Setup.exe").reduce((n, a) => n + a.download_count, 0));
+      put("stars", repo.stargazers_count);
+      $(".live-now dl").hidden = false;
+    } catch { /* GitHub does not answer: the words are enough. */ }
+  };
+  look();
+  setInterval(look, 120000);
+  document.addEventListener("visibilitychange", look);
+}
+
+if ($(".hero")) [live, films, head, trailer, world, phone, compare, cast].forEach(f => f());
