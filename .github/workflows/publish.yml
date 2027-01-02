@@ -4,14 +4,20 @@ on:
     branches: [main]
   # After a new release of the game: `installer/release.ps1` starts it.
   workflow_dispatch:
+  # A vote: the stars in the index are counted again.
+  issue_comment:
+    types: [created, edited, deleted]
 permissions:
   contents: read
+  issues: read
   pages: write
   id-token: write
 concurrency:
   group: pages
 jobs:
   publish:
+    # Comments elsewhere change nothing.
+    if: github.event_name != 'issue_comment' || github.event.issue.number == 2
     runs-on: windows-latest
     environment:
       name: github-pages
@@ -25,6 +31,12 @@ jobs:
           persist-credentials: false
       - run: tools/ordalia-pack.exe library packs out/listing
       - run: python tools/sealed.py out/listing
+      - name: The votes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues/2/comments?per_page=100" --jq '.[] | {user: .user.login, body: .body} | @json' > votes.jsonl
+          python tools/votes.py out/listing votes.jsonl
       - name: The last release
         env:
           GH_TOKEN: ${{ github.token }}
