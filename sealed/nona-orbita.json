@@ -1,0 +1,16 @@
+{
+  "id": "nona-orbita",
+  "version": "2.2.0",
+  "name": {
+    "en": "Ninth orbit • The choir of the living",
+    "it": "Nona orbita • Il coro dei vivi"
+  },
+  "description": {
+    "en": "For 3 or 4 players, one evening, with or without a GM. Four worlds sewn together, a Cantor who listens to footsteps, a route back home. The clues lie far apart: split up and tell each other what you read. Needs Oxide20 0.5.5 or later.",
+    "it": "Per 3 o 4 giocatori, una serata, con o senza Master. Quattro mondi cuciti insieme, un Cantore che ascolta i passi, una rotta per tornare a casa. Gli indizi stanno lontani fra loro: dividetevi e raccontatevi ciò che leggete. Serve Oxide20 0.5.5 o più recente."
+  },
+  "author": "Matth_Ego",
+  "license": "All rights reserved",
+  "requires": [],
+  "table": "a995155c596e409ac122f10f03f68c513dc05a45d6052a1ddf0c42c134de2fc1"
+}
